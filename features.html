@@ -100,6 +100,29 @@ dialog::backdrop { background:rgb(19 34 39 / 43%); }
 }
 </style>
 <link rel="stylesheet" href="./plan-navigation.css">
+<style id="feature-todo-styles">
+.toolbar .feature-todo-toggle { gap:6px; cursor:pointer; }
+.feature-todo-toggle input { width:1rem; height:1rem; margin:0; accent-color:#16545d; cursor:pointer; }
+.feature-todo-toggle input:focus-visible { outline:2px solid #16545d; outline-offset:3px; }
+.feature-todo-marker {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:24px; height:24px; margin-inline-start:5px; padding:0; vertical-align:middle;
+  border:1px solid #bbd6d0; border-radius:5px; background:#edf6f3; color:#245f54;
+}
+.feature-todo-marker::before {
+  content:''; width:7px; height:7px; border-radius:50%; background:currentColor;
+}
+.feature-todo-marker[data-feature-todo="planned"] {
+  border-color:#dfcaa3; background:#faf2e3; color:#795319;
+}
+.feature-todo-marker[data-feature-todo="planned"]::before {
+  border-radius:1px; transform:rotate(45deg);
+}
+.feature-todo-marker:hover { border-color:currentColor; }
+.feature-todo-issues { margin:14px 0 0; padding-inline-start:1.25em; }
+.feature-todo-issues a { color:#16545d; text-underline-offset:3px; }
+.feature-todo-issues li + li { margin-top:5px; }
+</style>
 </head>
 <body>
 <main>
@@ -116,6 +139,7 @@ dialog::backdrop { background:rgb(19 34 39 / 43%); }
     <label>模块 <select id="feature-module"><option value="">全部模块</option><option value="module-1">获客、注册与试用</option><option value="module-2">店铺经营与商品优化</option><option value="module-3">付费、团队与账号</option><option value="module-4">助手、插件与管理后台</option><option value="module-5">使用数据与运营分析</option></select></label>
     <output id="feature-count" aria-live="polite">64 项功能</output>
     <button class="text-button reset" id="clear-filters" type="button" hidden>清除筛选</button>
+    <label class="feature-todo-toggle" hidden><input type="checkbox" id="show-feature-todos" autocomplete="off">显示待办</label>
   </div>
   <div class="table-scroll" tabindex="0" role="region" aria-label="各端功能对照">
     <table class="feature-table" aria-label="当前功能及五端覆盖">
@@ -369,6 +393,177 @@ document.querySelector('.feature-table').addEventListener('click', event => {
   }
   dialog.showModal();
 });
+</script>
+<script id="feature-todo-script">
+(() => {
+  const channels = {
+    admin: '管理后台',
+    assistant: '站内助手',
+    chrome: 'Chrome 插件',
+    chatgpt: 'ChatGPT 插件',
+  };
+  const labels = {
+    improve: '待改进',
+    none: '无',
+    planned: '待做',
+  };
+  const reportTracking = {
+    status: 'improve',
+    detail: '沿用网页的报告权限，补查询生成状态和历史版本。回答应说明报告是否可读、引用的是哪一版，并提供对应报告入口。',
+  };
+  const todos = {
+    admin: {
+      B02: {
+        status: 'improve',
+        detail: '当外部步骤已实际完成但未回传结果时，允许有权限的后台人员补记该失败步骤并续跑。要求记录原因及操作审计。',
+        issues: [[2073, '标记失败步骤成功并续跑']],
+      },
+      D11: {
+        status: 'improve',
+        detail: '在 UAT 开通并验收小透和 ChatGPT 插件的按服务告警、脱敏日志查看与受控重启。用一次故障演练核对负责人的告警、操作权限和恢复结果。',
+        issues: [[2057, '插件与小透的排障、重启和告警权限']],
+      },
+      E04: {
+        status: 'planned',
+        detail: '做按公司的活跃和留存看板，以及注册、完成试用、首份报告可读、核款付费的转化漏斗。已有历史活跃聚合可供参考，各转化步骤用对应的业务结果对账。',
+      },
+    },
+    assistant: {
+      B07: reportTracking,
+      B08: reportTracking,
+      B12: {
+        status: 'improve',
+        detail: '补充探测结果的回答规则。手动和自动探测的结果分别说明。引用提及率时，同时给出分子、分母和样本范围。',
+        issues: [[2080, '补充探测比较与比率说明']],
+      },
+      B18: {
+        status: 'improve',
+        detail: '补充改动前后复测的解读规则。回答应说明读数和样本范围的变化，并提示仅凭两次读数无法判断变化是否由改动引起。',
+        issues: [[2080, '补充修复前后的效果表述']],
+      },
+    },
+    chrome: {
+    },
+    chatgpt: {
+      B13: {
+        status: 'improve',
+        detail: '补单个商品的数据门槛巡检结果查询。按授权店铺和站点返回最近一次巡检时间，区分达标、不达标、未判定和未巡检。',
+        issues: [[2076, '商品数据门槛巡检结果查询']],
+      },
+      B21: {
+        status: 'improve',
+        detail: '缩短任务面板首次打开、翻页和从详情返回列表的等待。记录各环节耗时，并以真实 ChatGPT 客户端复验。',
+        issues: [[2032, '商品和任务面板体验改进']],
+      },
+      D06: {
+        status: 'improve',
+        detail: '确认继续采用个人连接、按团队工作区分发，还是申请公开目录。若选择公开目录，确定发布主体、测试账号和审核材料负责人。',
+        issues: [[1383, '分发方式和公开上架准备']],
+      },
+      D07: {
+        status: 'improve',
+        detail: '修正同店同站点商品主图，减少商品及任务面板的打开和翻页等待。用实际 ChatGPT 客户端核对主图和原图链接是否一致，并复验面板耗时。',
+        issues: [[2032, '商品主图和面板体验']],
+      },
+    },
+  };
+
+  const table = document.querySelector('.feature-table');
+  const toggle = document.getElementById('show-feature-todos');
+  const toggleLabel = toggle.closest('label');
+  const readDialog = document.getElementById('read-dialog');
+  const readTitle = document.getElementById('read-title');
+  const readBody = document.getElementById('read-body');
+
+  const filterLabel = document.createElement('label');
+  filterLabel.textContent = '待办状态';
+  filterLabel.hidden = true;
+  const filter = document.createElement('select');
+  filter.dataset.columnFilter = 'todo-status';
+  filter.append(new Option('全部', ''));
+  for (const [status, text] of Object.entries(labels)) {
+    filter.append(new Option(text, status));
+  }
+  filterLabel.append(filter);
+  toggleLabel.after(filterLabel);
+  filter.addEventListener('change', () => {
+    filter.dataset.columnFilter = 'todo-' + filter.value;
+    applyFilters();
+  });
+  columnFilters.push(filter);
+  allFilters.push(filter);
+
+  const markers = [];
+  for (const { rows } of groups) {
+    for (const { row, coverage } of rows) {
+      let hasTodo = false;
+      for (const [channel, name] of Object.entries(channels)) {
+        const todo = todos[channel][row.id];
+        if (!todo) continue;
+
+        hasTodo = true;
+        coverage['todo-' + todo.status] = todo.status;
+        const marker = document.createElement('button');
+        marker.type = 'button';
+        marker.className = 'text-button feature-todo-marker';
+        marker.dataset.featureTodo = todo.status;
+        marker.dataset.todoChannel = channel;
+        marker.hidden = true;
+        marker.title = labels[todo.status];
+        marker.setAttribute('aria-haspopup', 'dialog');
+        marker.setAttribute('aria-label', row.dataset.title + ' · ' + name + ' · ' + marker.title);
+        row.querySelector('[data-channel="' + channel + '"]').append(marker);
+        markers.push(marker);
+      }
+      if (!hasTodo) coverage['todo-none'] = 'none';
+    }
+  }
+
+  toggle.checked = false;
+  toggleLabel.hidden = false;
+  toggle.addEventListener('change', () => {
+    const visible = toggle.checked;
+    for (const marker of markers) marker.hidden = !visible;
+    filterLabel.hidden = !visible;
+    if (!visible) filter.value = '';
+    applyFilters();
+  });
+  table.addEventListener('click', event => {
+    const button = event.target.closest('[data-feature-todo]');
+    if (!button) return;
+
+    const row = button.closest('tr');
+    const channel = button.dataset.todoChannel;
+    const todo = todos[channel][row.id];
+    readTitle.textContent = row.dataset.title + ' · 待办';
+
+    const context = document.createElement('p');
+    context.className = 'dialog-context';
+    context.textContent = channels[channel] + ' · ' + labels[todo.status];
+    const detail = document.createElement('p');
+    detail.className = 'description';
+    detail.textContent = todo.detail;
+    readBody.replaceChildren(context, detail);
+
+    if (todo.issues?.length) {
+      const list = document.createElement('ul');
+      list.className = 'feature-todo-issues';
+      list.setAttribute('aria-label', '相关 Issue');
+      for (const [number, title] of todo.issues) {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = 'https://github.com/hkaift-com/AlensX/issues/' + number;
+        link.textContent = '#' + number + ' ' + title;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        item.append(link);
+        list.append(item);
+      }
+      readBody.append(list);
+    }
+    readDialog.showModal();
+  });
+})();
 </script>
 </body>
 </html>
