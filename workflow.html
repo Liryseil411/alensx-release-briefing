@@ -3,47 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Alens.X 店铺授权 Workflow 的流程、前置条件和打印版。">
+  <meta name="description" content="Alens.X 店铺授权 Workflow 可视化流程图。">
   <meta name="robots" content="noindex">
   <title>店铺授权 Workflow · Alens.X</title>
   <link rel="stylesheet" href="./plan-navigation.css">
-  <style>
-    :root {
-      color-scheme: light;
-      --text:#17252e;
-      --muted:#435560;
-      --surface:#fff;
-      --border:#d9e2e5;
-      --accent:#16545d;
-      --accent-surface:#eef6f5;
-      --gate:#714e18;
-      font-family:"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;
-      color:var(--text);
-      background:#f6f8f9;
-    }
-    * { box-sizing:border-box; }
-    body { margin:0; font-size:16px; line-height:1.65; }
-    main { max-width:1130px; margin:auto; padding:12px 16px 48px; }
-    .workflow-panel { max-width:760px; }
-    h1 { margin:0 0 6px; font-size:clamp(1.625rem,4vw,2.125rem); line-height:1.3; }
-    h2 { margin:0 0 3px; font-size:1rem; line-height:1.5; }
-    .workflow-intro { margin:0; color:var(--muted); }
-    .workflow-links { display:flex; flex-wrap:wrap; gap:7px 15px; margin:14px 0 2px; }
-    .workflow-links a { color:var(--accent); font-weight:650; text-underline-offset:3px; }
-    .print-note { margin:3px 0 16px; color:var(--muted); font-size:.875rem; }
-    details { padding:12px 16px; background:var(--surface); border:1px solid var(--border); border-radius:7px; }
-    summary { width:fit-content; color:var(--accent); font-weight:650; cursor:pointer; }
-    :is(a,summary):focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-    .workflow-stages { list-style:none; margin:13px 0 0; padding:0; border-left:2px solid var(--border); }
-    .workflow-stages li { padding:0 0 13px 13px; }
-    .workflow-stages li:last-child { padding-bottom:0; }
-    .workflow-stages p { margin:0; color:var(--muted); }
-    .join { color:var(--gate); font-weight:650; }
-    @media (prefers-color-scheme:dark) {
-      :root { color-scheme:dark; --text:#e5eff0; --muted:#b6c7cb; --surface:#19272c; --border:#40565a;
-              --accent:#a8dedb; --accent-surface:#214248; --gate:#f0c780; background:#111d23; }
-    }
-  </style>
+  <link rel="stylesheet" href="./assets/authorization-workflow.css">
+  <script defer src="./assets/authorization-workflow.js"></script>
 </head>
 <body>
 <header class="plan-site-header">
@@ -54,41 +19,479 @@
     <a href="./workflow.html" aria-current="page">店铺授权 Workflow</a>
   </nav>
 </header>
-<main>
-<section class="workflow-panel" id="authorization-workflow" aria-labelledby="authorization-workflow-title">
+<main class="workflow-page" id="authorization-workflow" aria-labelledby="authorization-workflow-title">
+  <header class="workflow-header">
+    <div>
       <h1 id="authorization-workflow-title">店铺授权 Workflow</h1>
-      <p class="workflow-intro">开发分支流程。销售与广告接入可以独立完成，探测数据表准备和广告交集竞品列表等两路数据都就绪。</p>
-      <p class="workflow-links">
-        <a href="./assets/authorization-workflow-a3.pdf">打开 Workflow PDF</a>
-        <a href="https://app.diagrams.net/#G1YBEFWyPdJnZca9bfmhz-Vr8ecG9-zZ4X" target="_blank" rel="noopener noreferrer">查看详细 Draw.io 图（需权限）</a>
-      </p>
-      <p class="print-note">PDF 单页，取自原件第 1 页。</p>
-      <details open>
-        <summary>查看流程与前置条件</summary>
-        <ol class="workflow-stages">
-          <li>
-            <h2>1.1 SP 接入与 1.2 Ads 接入</h2>
-            <p>两路各自提交、查状态和接收完成回执。SP 完成可启动 2.1 目录同步和 2.2 销售透视。Ads 完成可启动 2.3 广告透视。</p>
-          </li>
-          <li>
-            <h2>2.4 探测数据表与 2.5 广告交集竞品列表</h2>
-            <p><span class="join">全部前置</span> 1.1 和 1.2 都成功。列表生成后可独立派发广告竞品爬取。</p>
-          </li>
-          <li>
-            <h2>3.1–7.1 目录、配置与开荒探测</h2>
-            <p>目录同步后抓取自家商品资料、补齐目录并同步因子。派生探测配置等目录同步和探测数据表。F1–F5 生成等派生配置、因子和竞品列表全部成功，再提交开荒探测。</p>
-          </li>
-          <li>
-            <h2>8.1–10.1 审计与全店竞品并行</h2>
-            <p>开荒探测完成后，全店竞品列表可独立派发爬取和 Q&amp;A。审计还要等自家商品资料和目录快照就绪，再逐条检查商品信息和顾客反馈。启用桌面 onboarding 时，审计还要等完成回执。</p>
-          </li>
-          <li>
-            <h2>11.1–12.1 透视、诊断与两份报告</h2>
-            <p>审计有产出后并行生成两块透视，再重建诊断、请求两份报告。两份本轮报告都就绪才完成。报告失败按规则重试。</p>
-          </li>
-        </ol>
-      </details>
+      <p class="workflow-intro">develop · 66a9b9cd0a</p>
+    </div>
+    <a class="workflow-pdf" href="./assets/authorization-workflow-a3.pdf">打开原图 PDF（单页）</a>
+  </header>
+  <ul class="workflow-legend" aria-label="流程图图例">
+    <li>从上到下阅读，同一行满足各自条件即可并行</li>
+    <li><span class="legend-line" aria-hidden="true"></span>直接前置</li>
+    <li><span class="legend-line is-conditional" aria-hidden="true"></span>启用 9.1 时走</li>
+    <li><strong class="legend-gate">全部前置</strong> 每项均需满足</li>
+    <li>点击步骤名称查看负责人、服务器、接口和时间</li>
+  </ul>
+  <div class="workflow-graph">
+    <svg class="workflow-edges" aria-hidden="true" focusable="false">
+      <defs>
+        <marker id="workflow-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 0 0 L 8 4 L 0 8 Z" fill="context-stroke"/>
+        </marker>
+      </defs>
+      <g class="workflow-paths"></g>
+    </svg>
+    <section class="workflow-stage" aria-labelledby="stage-1">
+      <h2 class="workflow-stage-title" id="stage-1">授权接入</h2>
+      <div class="workflow-row" style="--columns:2">
+        <article id="step-sp" class="workflow-step" data-gate="" data-from="">
+          <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">1.1</span> SP 数据接入</button></h3>
+          <p class="step-condition">SP 授权成功</p>
+          <ul class="step-methods" aria-label="执行方式"><li class="method-api">提交 / 查 API</li><li class="method-hook">Webhook</li></ul>
+          <p class="step-timing">约 10 秒首查，退避至 5 分钟</p>
+          <template>
+            <dl class="step-fields">
+                  <div><dt>负责人</dt><dd>Jerry</dd></div>
+                  <div><dt>服务器</dt><dd>192.168.2.123:8093</dd></div>
+                  <div><dt>API</dt><dd><code>POST /api/token_v1/create</code><br><code>POST /api/token_v1/status</code></dd></div>
+                  <div><dt>Webhook</dt><dd>POST <code>/internal/v1/workflow/webhooks/amazon_ingestion</code></dd></div>
+                  <div><dt>前置条件</dt><dd>SP 授权成功</dd></div>
+            </dl>
+            <div class="step-execution"><p>授权成功写 outbox 后派发。</p><p>约 10 秒首查，后续退避。</p><p>等另一侧授权时，每约 5 分钟查本地授权与接入状态。</p><p>轮询间隔依次为 10、20、40、80、160、300 秒，之后间隔 5 分钟。</p></div>
+          </template>
+        </article>
+        <article id="step-ads" class="workflow-step" data-gate="" data-from="">
+          <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">1.2</span> Ads 数据接入</button></h3>
+          <p class="step-condition">Ads 授权成功</p>
+          <ul class="step-methods" aria-label="执行方式"><li class="method-api">提交 / 查 API</li><li class="method-hook">Webhook</li></ul>
+          <p class="step-timing">约 10 秒首查，退避至 5 分钟</p>
+          <template>
+            <dl class="step-fields">
+                  <div><dt>负责人</dt><dd>Jerry</dd></div>
+                  <div><dt>服务器</dt><dd>192.168.2.123:8093</dd></div>
+                  <div><dt>API</dt><dd><code>POST /api/token_v1/create</code><br><code>POST /api/token_v1/status</code></dd></div>
+                  <div><dt>Webhook</dt><dd>POST <code>/internal/v1/workflow/webhooks/amazon_ingestion</code></dd></div>
+                  <div><dt>前置条件</dt><dd>Ads 授权成功</dd></div>
+            </dl>
+            <div class="step-execution"><p>各 Ads 授权按 ads_id 共享接入任务。</p><p>约 10 秒首查，后续退避。</p><p>等另一侧授权时，每约 5 分钟查本地授权与接入状态。</p><p>轮询间隔依次为 10、20、40、80、160、300 秒，之后间隔 5 分钟。</p></div>
+          </template>
+        </article>
+      </div>
     </section>
+    <section class="workflow-stage" aria-labelledby="stage-2">
+      <h2 class="workflow-stage-title" id="stage-2">接入后并行</h2>
+      <div class="workflow-row" style="--columns:5">
+        <article id="step-catalog" class="workflow-step" data-gate="" data-from="sp">
+          <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">2.1</span> 目录同步与快照</button></h3>
+          <p class="step-condition">仅等 1.1 成功</p>
+          <ul class="step-methods" aria-label="执行方式"><li class="method-db">查库</li></ul>
+          <p class="step-timing">读 SP 镜像，写在售目录和本轮快照</p>
+          <template>
+            <dl class="step-fields">
+                  <div><dt>负责人</dt><dd>AlensX 后端 / Jerry（上游）</dd></div>
+                  <div><dt>服务器</dt><dd>SP/Ads MySQL 默认 192.168.2.123:3306</dd></div>
+                  <div><dt>API</dt><dd>无</dd></div>
+                  <div><dt>Webhook</dt><dd>无</dd></div>
+                  <div><dt>前置条件</dt><dd>仅等 1.1 成功</dd></div>
+            </dl>
+            <div class="step-execution"><p>读 SP 镜像，写本地 PostgreSQL 在售目录，并发布本轮 ASIN × 站点快照。</p></div>
+          </template>
+        </article>
+        <article id="step-sales" class="workflow-step" data-gate="" data-from="sp">
+          <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">2.2</span> 销售透视</button></h3>
+          <p class="step-condition">仅等 1.1 成功</p>
+          <ul class="step-methods" aria-label="执行方式"><li class="method-db">查库</li></ul>
+          <p class="step-timing">查库计算销售透视</p>
+          <template>
+            <dl class="step-fields">
+                  <div><dt>负责人</dt><dd>AlensX 后端</dd></div>
+                  <div><dt>服务器</dt><dd>AlensX Worker / PostgreSQL</dd></div>
+                  <div><dt>API</dt><dd>无</dd></div>
+                  <div><dt>Webhook</dt><dd>无</dd></div>
+                  <div><dt>前置条件</dt><dd>仅等 1.1 成功</dd></div>
+            </dl>
+            <div class="step-execution"><p>SP 接入成功后查库计算销售透视。</p></div>
+          </template>
+        </article>
+        <article id="step-seed" class="workflow-step" data-gate="all" data-from="sp ads">
+          <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">2.4</span> 探测数据表准备</button></h3>
+          <p class="step-condition"><strong>全部前置</strong> 1.1 与 1.2 均成功</p>
+          <ul class="step-methods" aria-label="执行方式"><li class="method-db">查库</li></ul>
+          <p class="step-timing">全局一次 1 个 job。连接异常等 1 秒、2 秒重试</p>
+          <template>
+            <dl class="step-fields">
+                  <div><dt>负责人</dt><dd>AlensX 后端 / Jerry（上游）</dd></div>
+                  <div><dt>服务器</dt><dd>SP/Ads MySQL → Clean MySQL</dd></div>
+                  <div><dt>API</dt><dd>无</dd></div>
+                  <div><dt>Webhook</dt><dd>无</dd></div>
+                  <div><dt>前置条件</dt><dd><strong>全部前置</strong> 1.1 与 1.2 均成功</dd></div>
+            </dl>
+            <div class="step-execution"><p>等 1.1、1.2；全局同时 1 个 job。</p><p>表级连接异常等 1 秒、2 秒重试。</p></div>
+          </template>
+        </article>
+        <article id="step-ad-list" class="workflow-step" data-gate="all" data-from="sp ads">
+          <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">2.5</span> 广告交集竞品列表</button></h3>
+          <p class="step-condition"><strong>全部前置</strong> 1.1 与 1.2 均成功</p>
+          <ul class="step-methods" aria-label="执行方式"><li class="method-api">同步 API</li><li class="method-db">查库</li></ul>
+          <p class="step-timing">同步获取 SP 在售 ∩ Ads 在投竞品</p>
+          <template>
+            <dl class="step-fields">
+                  <div><dt>负责人</dt><dd>谢磊</dd></div>
+                  <div><dt>服务器</dt><dd>https://192.168.2.133:8768</dd></div>
+                  <div><dt>API</dt><dd><code>POST /competitors</code></dd></div>
+                  <div><dt>Webhook</dt><dd>无</dd></div>
+                  <div><dt>前置条件</dt><dd><strong>全部前置</strong> 1.1 与 1.2 均成功</dd></div>
+            </dl>
+            <div class="step-execution"><p>等 1.1、1.2；查 SP 在售 ∩ Ads 在投。</p><p>同步返回后写竞品表并准备爬取条目。</p></div>
+          </template>
+        </article>
+        <article id="step-ads-view" class="workflow-step" data-gate="" data-from="ads">
+          <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">2.3</span> 广告透视</button></h3>
+          <p class="step-condition">仅等 1.2 成功</p>
+          <ul class="step-methods" aria-label="执行方式"><li class="method-db">查库</li></ul>
+          <p class="step-timing">查库计算广告透视</p>
+          <template>
+            <dl class="step-fields">
+                  <div><dt>负责人</dt><dd>AlensX 后端</dd></div>
+                  <div><dt>服务器</dt><dd>AlensX Worker / PostgreSQL</dd></div>
+                  <div><dt>API</dt><dd>无</dd></div>
+                  <div><dt>Webhook</dt><dd>无</dd></div>
+                  <div><dt>前置条件</dt><dd>仅等 1.2 成功</dd></div>
+            </dl>
+            <div class="step-execution"><p>Ads 接入成功后查库计算广告透视。</p></div>
+          </template>
+        </article>
+      </div>
+    </section>
+    <section class="workflow-stage" aria-labelledby="stage-3">
+      <h2 class="workflow-stage-title" id="stage-3">目录、因子、配置与爬取</h2>
+      <div class="workflow-row" style="--columns:4">
+        <article id="step-conv" class="workflow-step" data-gate="" data-from="catalog">
+          <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">3.1</span> 自家商品 Conversion</button></h3>
+          <p class="step-condition">2.1 成功</p>
+          <ul class="step-methods" aria-label="执行方式"><li class="method-api">提交 API</li><li class="method-db">查库</li><li class="method-hook">Webhook</li></ul>
+          <p class="step-timing">每 60 秒查库。等待 18 小时提醒，受理后继续等结果</p>
+          <template>
+            <dl class="step-fields">
+                  <div><dt>负责人</dt><dd>Richard</dd></div>
+                  <div><dt>服务器</dt><dd>192.168.2.124:8123</dd></div>
+                  <div><dt>API</dt><dd><code>POST /amazon/api/fetch_product_conversion</code></dd></div>
+                  <div><dt>Webhook</dt><dd>POST <code>/internal/v1/workflow/webhooks/conversion</code></dd></div>
+                  <div><dt>前置条件</dt><dd>2.1 成功</dd></div>
+            </dl>
+            <div class="step-execution"><p>每 60 秒查 MongoDB，异常后等 120 秒。轮询查齐才成功，配置回执时可提前查库确认。</p><p>明确未受理的条目由同一 job 每 15 分钟重试，直到受理。已受理或受理状态未知的条目继续等结果。</p><p>等待 18 小时提醒，之后每 24 小时最多提醒一次。管理员可在核验至少一条已落地记录后手动完成。</p></div>
+          </template>
+        </article>
+        <article id="step-factor" class="workflow-step" data-gate="" data-from="catalog">
+          <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">5.1</span> 因子同步</button></h3>
+          <p class="step-condition">2.1 目录和快照就绪</p>
+          <ul class="step-methods" aria-label="执行方式"><li class="method-db">查库</li></ul>
+          <p class="step-timing">按本轮目录快照同步</p>
+          <template>
+            <dl class="step-fields">
+                  <div><dt>负责人</dt><dd>AlensX 后端</dd></div>
+                  <div><dt>服务器</dt><dd>AlensX Worker / PostgreSQL</dd></div>
+                  <div><dt>API</dt><dd>无</dd></div>
+                  <div><dt>Webhook</dt><dd>无</dd></div>
+                  <div><dt>前置条件</dt><dd>2.1 目录和快照就绪</dd></div>
+            </dl>
+            <div class="step-execution"><p>使用 2.1 发布的权威目录快照同步因子。已有在途任务若使用旧版同步，目录就绪仍可能等 4.1。</p></div>
+          </template>
+        </article>
+        <article id="step-derive" class="workflow-step" data-gate="all" data-from="catalog seed">
+          <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">3.2</span> 派生探测配置</button></h3>
+          <p class="step-condition"><strong>全部前置</strong> 2.4 数据就绪，2.1 已结束（失败时走 Ads 兜底）</p>
+          <ul class="step-methods" aria-label="执行方式"><li class="method-db">查库</li></ul>
+          <p class="step-timing">读取本轮批次并写探测配置</p>
+          <template>
+            <dl class="step-fields">
+                  <div><dt>负责人</dt><dd>AlensX 后端</dd></div>
+                  <div><dt>服务器</dt><dd>Clean MySQL / PostgreSQL</dd></div>
+                  <div><dt>API</dt><dd>无</dd></div>
+                  <div><dt>Webhook</dt><dd>无</dd></div>
+                  <div><dt>前置条件</dt><dd><strong>全部前置</strong> 2.4 数据就绪，2.1 已结束（失败时走 Ads 兜底）</dd></div>
+            </dl>
+            <div class="step-execution"><p>2.4 须有数值批次 ID。2.1 成功后按本轮快照派生。2.1 失败时可走 Ads 兜底。</p><p>读数据批次，写入探测配置。</p></div>
+          </template>
+        </article>
+        <article id="step-ad-crawl" class="workflow-step" data-gate="" data-from="ad-list">
+          <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">3.3</span> 广告竞品爬取派发</button></h3>
+          <p class="step-condition">2.5 成功</p>
+          <ul class="step-methods" aria-label="执行方式"><li class="method-api">提交 API</li><li class="method-hook">Webhook</li><li class="method-db">查库</li></ul>
+          <p class="step-timing">提交即放行。每 30 分钟查库，2 小时仍缺才补发</p>
+          <template>
+            <dl class="step-fields">
+                  <div><dt>负责人</dt><dd>Kent</dd></div>
+                  <div><dt>服务器</dt><dd>192.168.5.130:8000</dd></div>
+                  <div><dt>API</dt><dd><code>POST /api/crawl_webhook</code></dd></div>
+                  <div><dt>Webhook</dt><dd>POST <code>/internal/v1/competitor-crawl/webhook</code></dd></div>
+                  <div><dt>前置条件</dt><dd>2.5 成功</dd></div>
+            </dl>
+            <div class="step-execution"><p>来自 2.5 列表。提交后即可推进。</p><p>回调更新台账，后台按落库情况补偿。</p><p>每 30 分钟巡检 MongoDB。2 小时仍缺就补发 conversion，最多提交 3 次，24 小时结束。</p></div>
+          </template>
+        </article>
+      </div>
+    </section>
+    <section class="workflow-stage" aria-labelledby="stage-4">
+      <h2 class="workflow-stage-title" id="stage-4">目录补齐与探测词</h2>
+      <div class="workflow-row" style="--columns:2">
+        <article id="step-enrich" class="workflow-step" data-gate="all" data-from="conv">
+          <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">4.1</span> LLM 目录补齐</button></h3>
+          <p class="step-condition"><strong>全部前置</strong> 2.1 和 3.1 均成功</p>
+          <ul class="step-methods" aria-label="执行方式"><li class="method-db">查库</li><li class="method-api">按需 API</li></ul>
+          <p class="step-timing">补齐品牌和类目。因子同步、探测和审计可独立推进</p>
+          <template>
+            <dl class="step-fields">
+                  <div><dt>负责人</dt><dd>AlensX 后端</dd></div>
+                  <div><dt>服务器</dt><dd>MongoDB（ADS_CRAWL_MONGO_URI）</dd></div>
+                  <div><dt>API</dt><dd>按需调用环境中配置的 LLM</dd></div>
+                  <div><dt>Webhook</dt><dd>无</dd></div>
+                  <div><dt>前置条件</dt><dd>2.1 和 3.1 均成功</dd></div>
+            </dl>
+            <div class="step-execution"><p>读取 MongoDB 和 PostgreSQL，按需调用 LLM 提取品牌、回填类目。</p><p>本步骤为目录增强，审计及探测使用 2.1 发布的权威目录快照。</p></div>
+          </template>
+        </article>
+        <article id="step-words" class="workflow-step" data-gate="all" data-from="factor derive">
+          <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">6.1</span> 生成 F1–F5 探测词</button></h3>
+          <p class="step-condition"><strong>全部前置</strong> 2.5 列表、3.2 配置、5.1 因子均就绪</p>
+          <ul class="step-methods" aria-label="执行方式"><li class="method-db">查库</li><li class="method-api">按配置调 API</li></ul>
+          <p class="step-timing">按词族配置调用 LLM，F3 使用竞品品牌</p>
+          <template>
+            <dl class="step-fields">
+                  <div><dt>负责人</dt><dd>AlensX 后端</dd></div>
+                  <div><dt>服务器</dt><dd>AlensX Worker / PostgreSQL</dd></div>
+                  <div><dt>API</dt><dd>按词族配置调用 LLM</dd></div>
+                  <div><dt>Webhook</dt><dd>无</dd></div>
+                  <div><dt>前置条件</dt><dd><strong>全部前置</strong> 2.5 列表、3.2 配置、5.1 因子均就绪</dd></div>
+            </dl>
+            <div class="step-execution"><p>等 3.2 配置、5.1 因子、2.5 广告竞品列表。</p><p>F3 使用竞品品牌。</p></div>
+          </template>
+        </article>
+      </div>
+    </section>
+    <section class="workflow-stage" aria-labelledby="stage-7">
+      <h2 class="workflow-stage-title" id="stage-7">开荒探测</h2>
+      <div class="workflow-row" style="--columns:1">
+        <article id="step-probe" class="workflow-step" data-gate="all" data-from="words">
+          <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">7.1</span> 开荒 Impression</button></h3>
+          <p class="step-condition"><strong>全部前置</strong> 2.4 数据表、3.2 配置、6.1 探测词均就绪</p>
+          <ul class="step-methods" aria-label="执行方式"><li class="method-api">提交 / 查 API</li><li class="method-hook">Webhook</li></ul>
+          <p class="step-timing">约 10 秒首查。等待 18 小时提醒，已受理分片继续查询</p>
+          <template>
+            <dl class="step-fields">
+                  <div><dt>负责人</dt><dd>Richard</dd></div>
+                  <div><dt>服务器</dt><dd>192.168.2.124:8123</dd></div>
+                  <div><dt>API</dt><dd><code>POST /amazon/api/fetch_product_impression</code><br><code>GET /amazon/api/query_job_status</code></dd></div>
+                  <div><dt>Webhook</dt><dd>POST <code>/internal/v1/workflow/webhooks/probe_analysis</code></dd></div>
+                  <div><dt>前置条件</dt><dd><strong>全部前置</strong> 2.4 数据表、3.2 配置、6.1 探测词均就绪</dd></div>
+            </dl>
+            <div class="step-execution"><p>默认 400 条一片，约 10 秒首查。轮询间隔依次为 10、20、40、80、160、300 秒，之后间隔 5 分钟。</p><p>多片回执唤醒逐片汇总查询。单片可由回执收口。连续 6 轮查不到时记录状态并继续等待。</p><p>明确未受理的分片由同一 job 每 15 分钟续投，直到受理。受理状态未知的分片待对账或人工确认。</p><p>等待 18 小时提醒，重复提醒配置间隔 24 小时。手动完成前逐个 job 核验 MongoDB 问题答案是否齐全。</p></div>
+          </template>
+        </article>
+      </div>
+    </section>
+    <section class="workflow-stage" aria-labelledby="stage-8">
+      <h2 class="workflow-stage-title" id="stage-8">审计门槛与全店竞品</h2>
+      <div class="workflow-row" style="--columns:2">
+        <article id="step-quality" class="workflow-step" data-gate="all" data-from="probe">
+          <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">8.1</span> 审计质量门槛</button></h3>
+          <p class="step-condition"><strong>全部前置</strong> 2.1 目录快照、3.1 数据、7.1 探测均就绪</p>
+          <ul class="step-methods" aria-label="执行方式"><li class="method-db">查库</li></ul>
+          <p class="step-timing">逐条查 Listing 和 Customers Say。零条双达标时带警告收尾</p>
+          <template>
+            <dl class="step-fields">
+                  <div><dt>负责人</dt><dd>AlensX 后端</dd></div>
+                  <div><dt>服务器</dt><dd>PostgreSQL / MongoDB</dd></div>
+                  <div><dt>API</dt><dd>无</dd></div>
+                  <div><dt>Webhook</dt><dd>无</dd></div>
+                  <div><dt>前置条件</dt><dd><strong>全部前置</strong> 2.1 目录快照、3.1 数据、7.1 探测均就绪</dd></div>
+            </dl>
+            <div class="step-execution"><p>等 2.1 目录快照、3.1 Conversion 和 7.1 Impression。</p><p>逐条查 Listing 和 Customers Say。</p><p>零条双达标时带警告收尾。</p></div>
+          </template>
+        </article>
+        <article id="step-all-list" class="workflow-step" data-gate="" data-from="probe">
+          <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">8.2</span> 全店在售竞品列表</button></h3>
+          <p class="step-condition">7.1 成功</p>
+          <ul class="step-methods" aria-label="执行方式"><li class="method-api">同步 API</li><li class="method-db">查库</li></ul>
+          <p class="step-timing">同步获取 SP 在售全集的竞品，写库</p>
+          <template>
+            <dl class="step-fields">
+                  <div><dt>负责人</dt><dd>谢磊</dd></div>
+                  <div><dt>服务器</dt><dd>https://192.168.2.133:8768</dd></div>
+                  <div><dt>API</dt><dd><code>POST /competitors</code></dd></div>
+                  <div><dt>Webhook</dt><dd>无</dd></div>
+                  <div><dt>前置条件</dt><dd>7.1 成功</dd></div>
+            </dl>
+            <div class="step-execution"><p>7.1 成功后按 SP 在售全集取。</p><p>同步结果写竞品表，爬取和 Q&amp;A 各自推进。</p></div>
+          </template>
+        </article>
+      </div>
+    </section>
+    <section class="workflow-stage" aria-labelledby="stage-9">
+      <h2 class="workflow-stage-title" id="stage-9">可选回执、爬取与 Q&amp;A</h2>
+      <div class="workflow-row" style="--columns:3">
+        <article id="step-desktop" class="workflow-step" data-gate="conditional" data-from="quality">
+          <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">9.1</span> 桌面 onboarding</button></h3>
+          <p class="step-condition"><strong>条件放行</strong> 8.1 有双达标条目，且开关开启</p>
+          <ul class="step-methods" aria-label="执行方式"><li class="method-api">提交 API</li><li class="method-hook">Webhook</li><li class="method-db">查库</li></ul>
+          <p class="step-timing">默认关闭。开启后每 5 分钟查回执，24 小时提醒并继续等</p>
+          <template>
+            <dl class="step-fields">
+                  <div><dt>负责人</dt><dd>谢磊</dd></div>
+                  <div><dt>服务器</dt><dd>192.168.2.131:8767（可独立覆盖）</dd></div>
+                  <div><dt>API</dt><dd><code>POST /webhook/onboarding-ready</code></dd></div>
+                  <div><dt>Webhook</dt><dd>POST <code>/internal/v1/audit-onboarding/webhook</code></dd></div>
+                  <div><dt>前置条件</dt><dd><strong>条件放行</strong> 8.1 有双达标条目，且开关开启</dd></div>
+            </dl>
+            <div class="step-execution"><p>功能开关默认关闭。启用后每 5 分钟查本地信号，收到 deployed 放行，收到明确拒绝则失败。</p><p>明确未受理的请求由同一 job 每 15 分钟重试，直到受理。已发送或发送结果不明时继续等回调。</p><p>等待 24 小时提醒，之后每 24 小时最多提醒一次。管理员可手动完成。</p></div>
+          </template>
+        </article>
+        <article id="step-full-crawl" class="workflow-step" data-gate="" data-from="all-list">
+          <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">9.2</span> 全店竞品爬取派发</button></h3>
+          <p class="step-condition">8.2 成功</p>
+          <ul class="step-methods" aria-label="执行方式"><li class="method-api">提交 API</li><li class="method-hook">Webhook</li><li class="method-db">查库</li></ul>
+          <p class="step-timing">提交即放行。每 30 分钟查库，2 小时仍缺才补发</p>
+          <template>
+            <dl class="step-fields">
+                  <div><dt>负责人</dt><dd>Kent</dd></div>
+                  <div><dt>服务器</dt><dd>192.168.5.130:8000</dd></div>
+                  <div><dt>API</dt><dd><code>POST /api/crawl_webhook</code></dd></div>
+                  <div><dt>Webhook</dt><dd>POST <code>/internal/v1/competitor-crawl/webhook</code></dd></div>
+                  <div><dt>前置条件</dt><dd>8.2 成功</dd></div>
+            </dl>
+            <div class="step-execution"><p>来自 8.2 列表。提交后即可推进。</p><p>回调更新台账，后台按落库情况补偿。</p><p>每 30 分钟巡检 MongoDB。2 小时仍缺就补发 conversion，最多提交 3 次，24 小时结束。</p></div>
+          </template>
+        </article>
+        <article id="step-qa" class="workflow-step" data-gate="" data-from="all-list">
+          <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">9.3</span> 竞品 Q&amp;A</button></h3>
+          <p class="step-condition">8.2 成功</p>
+          <ul class="step-methods" aria-label="执行方式"><li class="method-api">提交 / 查 API</li><li class="method-hook">Webhook</li></ul>
+          <p class="step-timing">受理即放行。回执携带 job ID 时主动查 API 核验</p>
+          <template>
+            <dl class="step-fields">
+                  <div><dt>负责人</dt><dd>Richard</dd></div>
+                  <div><dt>服务器</dt><dd>192.168.2.124:8123</dd></div>
+                  <div><dt>API</dt><dd><code>POST /amazon/api/run_probe</code><br><code>GET /amazon/api/find_alexa_questions_by_job_id</code></dd></div>
+                  <div><dt>Webhook</dt><dd>POST <code>/internal/v1/probe/competitor-qa/webhook</code></dd></div>
+                  <div><dt>前置条件</dt><dd>8.2 成功</dd></div>
+            </dl>
+            <div class="step-execution"><p>来自 8.2 列表，受理即完成工作流步骤。</p><p>带 job ID 的回执会查 API 核验问题是否落地。</p><p>回执更新派发台账。</p></div>
+          </template>
+        </article>
+      </div>
+    </section>
+    <section class="workflow-stage" aria-labelledby="stage-10">
+      <h2 class="workflow-stage-title" id="stage-10">类目审计</h2>
+      <div class="workflow-row" style="--columns:1">
+        <article id="step-audit" class="workflow-step" data-gate="conditional" data-from="desktop">
+          <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">10.1</span> 类目审计</button></h3>
+          <p class="step-condition"><strong>条件放行</strong> 8.1 有双达标条目。若开启 9.1，再等 deployed</p>
+          <ul class="step-methods" aria-label="执行方式"><li class="method-api">提交 / 查 API</li><li class="method-hook">Webhook</li><li class="method-db">查库</li></ul>
+          <p class="step-timing">202 后等回执。30 分钟无回调则查 API，间隔至少 5 分钟，最长 6 小时</p>
+          <template>
+            <dl class="step-fields">
+                  <div><dt>负责人</dt><dd>谢磊</dd></div>
+                  <div><dt>服务器</dt><dd>192.168.2.131:8767</dd></div>
+                  <div><dt>API</dt><dd><code>POST /profile</code><br><code>GET /job/{job_id}（异步批次）</code></dd></div>
+                  <div><dt>Webhook</dt><dd>POST <code>/internal/v1/audit-batches/webhook</code></dd></div>
+                  <div><dt>前置条件</dt><dd><strong>条件放行</strong> 8.1 有双达标条目。若开启 9.1，再等 deployed</dd></div>
+            </dl>
+            <div class="step-execution"><p>默认 50 个 ASIN 一片，200 直接存结果。</p><p>202 等回执，30 分钟无回调后查 API。</p><p>同一批次间隔至少 5 分钟，最长 6 小时。</p><p>在途限额等 5 秒额外短重试 1 次。</p><p>无 job ID 的待投批次约每 60 秒按原快照补投。</p><p>重派前查库。低于 80% 重跑全量，80% 至不足 100% 补缺，100% 收口。</p></div>
+          </template>
+        </article>
+      </div>
+    </section>
+    <section class="workflow-stage" aria-labelledby="stage-11">
+      <h2 class="workflow-stage-title" id="stage-11">审计产出后并行</h2>
+      <div class="workflow-row" style="--columns:2">
+        <article id="step-alens" class="workflow-step" data-gate="" data-from="audit">
+          <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">11.1</span> AlensX 透视</button></h3>
+          <p class="step-condition">10.1 有实际审计产出</p>
+          <ul class="step-methods" aria-label="执行方式"><li class="method-db">查库</li></ul>
+          <p class="step-timing">查审计结果生成透视</p>
+          <template>
+            <dl class="step-fields">
+                  <div><dt>负责人</dt><dd>AlensX 后端</dd></div>
+                  <div><dt>服务器</dt><dd>AlensX Worker / PostgreSQL</dd></div>
+                  <div><dt>API</dt><dd>无</dd></div>
+                  <div><dt>Webhook</dt><dd>无</dd></div>
+                  <div><dt>前置条件</dt><dd>10.1 有实际审计产出</dd></div>
+            </dl>
+            <div class="step-execution"><p>审计有实际产出后查库计算。</p></div>
+          </template>
+        </article>
+        <article id="step-visibility" class="workflow-step" data-gate="" data-from="audit">
+          <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">11.2</span> AI 可见性透视</button></h3>
+          <p class="step-condition">10.1 有实际审计产出</p>
+          <ul class="step-methods" aria-label="执行方式"><li class="method-db">查库</li></ul>
+          <p class="step-timing">查审计结果生成透视</p>
+          <template>
+            <dl class="step-fields">
+                  <div><dt>负责人</dt><dd>AlensX 后端</dd></div>
+                  <div><dt>服务器</dt><dd>AlensX Worker / PostgreSQL</dd></div>
+                  <div><dt>API</dt><dd>无</dd></div>
+                  <div><dt>Webhook</dt><dd>无</dd></div>
+                  <div><dt>前置条件</dt><dd>10.1 有实际审计产出</dd></div>
+            </dl>
+            <div class="step-execution"><p>与 11.1 并行，查审计数据计算。</p></div>
+          </template>
+        </article>
+      </div>
+    </section>
+    <section class="workflow-stage" aria-labelledby="stage-12">
+      <h2 class="workflow-stage-title" id="stage-12">诊断与报告</h2>
+      <div class="workflow-row" style="--columns:1">
+        <article id="step-post" class="workflow-step" data-gate="all" data-from="alens visibility">
+          <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">12.1</span> 重建诊断并请求报告</button></h3>
+          <p class="step-condition"><strong>全部前置</strong> 有可用审计产出，已创建的透视、竞品和阻塞任务均为终态</p>
+          <ul class="step-methods" aria-label="执行方式"><li class="method-db">查库</li><li class="method-api">提交 / 查 API</li><li class="method-hook">Webhook</li></ul>
+          <p class="step-timing">12 小时无回调主动拉一次。每份报告 error 最多再发 3 次</p>
+          <template>
+            <dl class="step-fields">
+                  <div><dt>负责人</dt><dd>AlensX 后端（重建） / 谢磊（报告）</dd></div>
+                  <div><dt>服务器</dt><dd>AlensX Worker / 192.168.2.131:8767</dd></div>
+                  <div><dt>API</dt><dd><code>POST /visibility</code><br><code>POST /seller-audit</code><br><code>GET /visibility</code><br><code>GET /seller-audit</code></dd></div>
+                  <div><dt>Webhook</dt><dd>POST <code>/internal/v1/audit-reports/webhook</code></dd></div>
+                  <div><dt>前置条件</dt><dd><strong>全部前置</strong> 有可用审计产出，已创建的透视、竞品和阻塞任务均为终态</dd></div>
+            </dl>
+            <div class="step-execution"><p>正常收尾等已创建的 4.1 目录补齐、透视、竞品及其他阻塞任务结束。用可用审计产出重建诊断，再请求两份报告。</p><p>回调后 GET 拉 Markdown 和 JSON。已接单 12 小时无回调，主动拉一次。</p><p>每份报告 error 最多额外重发 3 次。首次发现即可发，后两次至少等 15、30 分钟。</p></div>
+          </template>
+        </article>
+      </div>
+    </section>
+    <section class="workflow-stage" aria-labelledby="stage-13">
+      <h2 class="workflow-stage-title" id="stage-13">完成判定</h2>
+      <div class="workflow-row" style="--columns:1">
+        <article id="step-finish" class="workflow-step" data-gate="all" data-from="post">
+          <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog">两份报告均就绪</button></h3>
+          <p class="step-condition"><strong>全部前置</strong> 本轮 visibility 和 seller_audit 均 ready</p>
+          <ul class="step-methods" aria-label="执行方式"><li class="method-db">查库</li></ul>
+          <p class="step-timing">约每 5 分钟检查。报告重试耗尽则失败</p>
+          <template>
+            <dl class="step-fields">
+                  <div><dt>负责人</dt><dd>AlensX 后端</dd></div>
+                  <div><dt>服务器</dt><dd>AlensX Worker / PostgreSQL</dd></div>
+                  <div><dt>API</dt><dd>无</dd></div>
+                  <div><dt>Webhook</dt><dd>无</dd></div>
+                  <div><dt>前置条件</dt><dd><strong>全部前置</strong> 本轮 visibility 和 seller_audit 均 ready</dd></div>
+            </dl>
+            <div class="step-execution"><p>正常收尾的报告门槛默认开启，约每 5 分钟查本轮两份报告。</p><p>都 ready → succeeded。</p><p>尚未齐全 → waiting_reports。</p><p>报告错误重试耗尽 → failed。</p></div>
+          </template>
+        </article>
+      </div>
+    </section>
+  </div>
+  <p class="workflow-note">通用 job 最多执行 3 次（含首次），两次重派分别等 10 秒和 20 秒，通用时限 24 小时。3.1、7.1、9.1 走长等待规则。</p>
+  <dialog class="workflow-dialog" aria-labelledby="workflow-detail-title">
+    <div class="dialog-header">
+      <h2 id="workflow-detail-title"></h2>
+      <form method="dialog"><button class="dialog-close" type="submit" autofocus aria-label="关闭步骤详情">×</button></form>
+    </div>
+    <p class="dialog-note">服务器为代码默认值或组件名称，部署环境可覆盖。Webhook 地址以本环境 AlensX 后端为准。</p>
+    <div class="dialog-content"></div>
+  </dialog>
 </main>
 </body>
 </html>
