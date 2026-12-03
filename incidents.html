@@ -36,7 +36,7 @@
   .block { margin-top:24px }
   .focus-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px }
   .focus-card { padding:11px 14px; border-left:3px solid var(--open) }
-  .focus-card.pending { border-left-color:var(--partial) }
+  .focus-card.resolved { border-left-color:var(--fixed) }
   .focus-card p { margin-top:4px }
   .panel { padding:14px 16px }
   .toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:10px }
@@ -106,7 +106,7 @@
   <section class="block" aria-labelledby="focus-title">
     <h2 id="focus-title">重点事故</h2>
     <div class="focus-list">
-      <article class="focus-card pending"><h3>DNS 问题</h3><p class="note">影响和处置状态待确认。</p></article>
+      <article class="focus-card resolved"><h3>DNS 问题</h3><p class="note">IT 侧问题，已解决。</p></article>
       <article class="focus-card"><h3>探针结果数据源故障</h3><p class="note">部分报表返回错误或超时。</p></article>
       <article class="focus-card"><h3>商品快照数据源超时</h3><p class="note">商品快照请求受影响，容量线索待核实。</p></article>
     </div>
