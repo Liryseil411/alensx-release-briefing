@@ -68,6 +68,12 @@ select { appearance:none; min-width:0; max-width:100%; padding:5px 23px 5px 8px;
 .feature-row th + td { border-left:0; }
 .feature-name { display:block; overflow-wrap:anywhere; color:#173f45; }
 .feature-id { display:inline-block; margin-right:5px; color:#587178; font-weight:500; font-variant-numeric:tabular-nums; }
+.text-button.feature-write-marker {
+  display:inline-flex; align-items:center; min-height:24px; max-width:100%;
+  margin-top:4px; padding:1px 6px; border:1px solid #b7cfd9; border-radius:5px;
+  background:#edf5f8; color:#244f62; font-size:.75rem; font-weight:600; line-height:1.35;
+}
+.text-button.feature-write-marker:hover { border-color:currentColor; }
 .feature-brief { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; overflow-wrap:anywhere; color:#384c55; }
 .status-text[data-state="supported"] { color:#22554d; }
 .status-text[data-state="partial"], .status-text[data-state="conditional"] { color:#465662; }
@@ -365,12 +371,46 @@ const dialog = document.querySelector('#read-dialog');
 const dialogTitle = document.querySelector('#read-title');
 const dialogBody = document.querySelector('#read-body');
 const references = JSON.parse(document.querySelector('#references-data').textContent);
+const writeCandidateLabel = 'AI 写操作候选';
+const writeCandidates = {
+  "A07": "为指定商品和站点发起试用诊断，使用一次试用额度。",
+  "B09": "提交报告的纠错或补充，并同步至审计报告系统。",
+  "B13": "将所选商品的诊断问题批量设为同一状态。",
+  "B14": "登记或移除竞品。登记会启动数据采集并消耗额度。",
+  "B15": "为指定商品和站点添加或修改外部参考链接，供后续诊断或试用使用。",
+  "B19": "为商品分配负责人，同时调整子账号能查看的商品范围。",
+  "B20": "更新探测问题、运行频率或搜索联想词，供后续自动探测使用。",
+  "B21": "设排程会改变任务以后自动运行的时间和频率。\n\n立即运行会启动一次任务，消耗相应的免费额度或积分。",
+  "B22": "调整探测完成和新竞品提醒，或开关自己的每周竞品邮件。",
+  "B23": "批量导入品牌词、别名和场景词，或删除选定词条。",
+  "C04": "用一次性券码兑换套餐或积分。",
+  "C05": "完成当天签到并领取积分，每天只记一次。"
+};
+
+for (const id of Object.keys(writeCandidates)) {
+  const row = document.getElementById(id);
+  if (!row) continue;
+  const marker = document.createElement('button');
+  marker.type = 'button';
+  marker.className = 'text-button feature-write-marker';
+  marker.dataset.writeCandidate = '';
+  marker.textContent = writeCandidateLabel;
+  marker.setAttribute('aria-haspopup', 'dialog');
+  marker.setAttribute('aria-label', row.dataset.title + ' · ' + writeCandidateLabel);
+  row.querySelector('.feature-name').after(marker);
+}
 
 document.querySelector('.feature-table').addEventListener('click', event => {
-  const button = event.target.closest('button[data-feature-details], button[data-references]');
+  const button = event.target.closest('button[data-feature-details], button[data-references], button[data-write-candidate]');
   if (!button) return;
   const row = button.closest('tr');
-  if (button.hasAttribute('data-feature-details')) {
+  if (button.hasAttribute('data-write-candidate')) {
+    dialogTitle.textContent = row.dataset.title + ' · ' + writeCandidateLabel;
+    const description = document.createElement('p');
+    description.className = 'description';
+    description.textContent = writeCandidates[row.id];
+    dialogBody.replaceChildren(description);
+  } else if (button.hasAttribute('data-feature-details')) {
     dialogTitle.textContent = row.dataset.title;
     const template = document.getElementById('details-' + row.id);
     dialogBody.replaceChildren(template.content.cloneNode(true));
