@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Alens.X 店铺授权 Workflow 的流程、前置条件和打印版。">
+  <meta name="robots" content="noindex">
+  <title>店铺授权 Workflow · Alens.X</title>
+  <link rel="stylesheet" href="./plan-navigation.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --text:#17252e;
+      --muted:#435560;
+      --surface:#fff;
+      --border:#d9e2e5;
+      --accent:#16545d;
+      --accent-surface:#eef6f5;
+      --gate:#714e18;
+      font-family:"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;
+      color:var(--text);
+      background:#f6f8f9;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-size:16px; line-height:1.65; }
+    main { max-width:1130px; margin:auto; padding:12px 16px 48px; }
+    .workflow-panel { max-width:760px; }
+    h1 { margin:0 0 6px; font-size:clamp(1.625rem,4vw,2.125rem); line-height:1.3; }
+    h2 { margin:0 0 3px; font-size:1rem; line-height:1.5; }
+    .workflow-intro { margin:0; color:var(--muted); }
+    .workflow-links { display:flex; flex-wrap:wrap; gap:7px 15px; margin:14px 0 2px; }
+    .workflow-links a { color:var(--accent); font-weight:650; text-underline-offset:3px; }
+    .print-note { margin:3px 0 16px; color:var(--muted); font-size:.875rem; }
+    details { padding:12px 16px; background:var(--surface); border:1px solid var(--border); border-radius:7px; }
+    summary { width:fit-content; color:var(--accent); font-weight:650; cursor:pointer; }
+    :is(a,summary):focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    .workflow-stages { list-style:none; margin:13px 0 0; padding:0; border-left:2px solid var(--border); }
+    .workflow-stages li { padding:0 0 13px 13px; }
+    .workflow-stages li:last-child { padding-bottom:0; }
+    .workflow-stages p { margin:0; color:var(--muted); }
+    .join { color:var(--gate); font-weight:650; }
+    @media (prefers-color-scheme:dark) {
+      :root { color-scheme:dark; --text:#e5eff0; --muted:#b6c7cb; --surface:#19272c; --border:#40565a;
+              --accent:#a8dedb; --accent-surface:#214248; --gate:#f0c780; background:#111d23; }
+    }
+  </style>
+</head>
+<body>
+<header class="plan-site-header">
+  <nav class="site-nav" aria-label="网站导航">
+    <a href="./features.html">功能与计划</a>
+    <a href="./">版本发布</a>
+    <a href="./incidents.html">生产事故</a>
+    <a href="./workflow.html" aria-current="page">店铺授权 Workflow</a>
+  </nav>
+</header>
+<main>
+<section class="workflow-panel" id="authorization-workflow" aria-labelledby="authorization-workflow-title">
+      <h1 id="authorization-workflow-title">店铺授权 Workflow</h1>
+      <p class="workflow-intro">开发分支流程。销售与广告接入可以独立完成，探测数据表准备和广告交集竞品列表等两路数据都就绪。</p>
+      <p class="workflow-links">
+        <a href="./assets/authorization-workflow-a3.pdf#page=3">打开 A3 打印版（PDF）</a>
+        <a href="https://app.diagrams.net/#G1YBEFWyPdJnZca9bfmhz-Vr8ecG9-zZ4X" target="_blank" rel="noopener noreferrer">查看详细 Draw.io 图（需权限）</a>
+      </p>
+      <p class="print-note">PDF 原件共 7 页，A3 打印请选择第 3 页。</p>
+      <details open>
+        <summary>查看流程与前置条件</summary>
+        <ol class="workflow-stages">
+          <li>
+            <h2>1.1 SP 接入与 1.2 Ads 接入</h2>
+            <p>两路各自提交、查状态和接收完成回执。SP 完成可启动 2.1 目录同步和 2.2 销售透视。Ads 完成可启动 2.3 广告透视。</p>
+          </li>
+          <li>
+            <h2>2.4 探测数据表与 2.5 广告交集竞品列表</h2>
+            <p><span class="join">全部前置</span> 1.1 和 1.2 都成功。列表生成后可独立派发广告竞品爬取。</p>
+          </li>
+          <li>
+            <h2>3.1–7.1 目录、配置与开荒探测</h2>
+            <p>目录同步后抓取自家商品资料、补齐目录并同步因子。派生探测配置等目录同步和探测数据表。F1–F5 生成等派生配置、因子和竞品列表全部成功，再提交开荒探测。</p>
+          </li>
+          <li>
+            <h2>8.1–10.1 审计与全店竞品并行</h2>
+            <p>开荒探测完成后，全店竞品列表可独立派发爬取和 Q&amp;A。审计还要等自家商品资料和目录快照就绪，再逐条检查商品信息和顾客反馈。启用桌面 onboarding 时，审计还要等完成回执。</p>
+          </li>
+          <li>
+            <h2>11.1–12.1 透视、诊断与两份报告</h2>
+            <p>审计有产出后并行生成两块透视，再重建诊断、请求两份报告。两份本轮报告都就绪才完成。报告失败按规则重试。</p>
+          </li>
+        </ol>
+      </details>
+    </section>
+</main>
+</body>
+</html>

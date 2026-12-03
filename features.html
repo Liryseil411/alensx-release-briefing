@@ -98,20 +98,6 @@ dialog::backdrop { background:rgb(19 34 39 / 43%); }
   .feature-row td,.feature-row th,.feature-table thead th { padding-inline:8px; }
   .detail-channels > div,.evidence-list > div { grid-template-columns:1fr; gap:4px; }
 }
-.workflow-resource td { padding:12px; background:#f7fafb; border-bottom:1px solid #d8e3e4; }
-.workflow-panel { width:min(760px,calc(100vw - 64px)); max-width:100%; scroll-margin-top:100px; }
-.workflow-panel h2 { margin:0 0 4px; color:#173f45; font-size:1.15rem; }
-.workflow-intro { margin:0; color:#40555d; line-height:1.55; }
-.workflow-links { display:flex; flex-wrap:wrap; gap:8px 16px; margin:9px 0; }
-.workflow-links a { color:#16545d; font-weight:600; text-underline-offset:3px; }
-.workflow-panel summary { width:fit-content; padding:4px 0; color:#16545d; font-weight:600; cursor:pointer; }
-.workflow-panel summary:focus-visible { outline:2px solid #16545d; outline-offset:2px; }
-.workflow-stages { list-style:none; margin:8px 0 0; padding:0; border-left:2px solid #c4d9d9; }
-.workflow-stages li { padding:0 0 9px 12px; color:#344d54; line-height:1.55; }
-.workflow-stages li:last-child { padding-bottom:0; }
-.workflow-stages h3 { margin:0 0 2px; font-size:1rem; color:#173f45; }
-.workflow-stages p { margin:0; }
-.workflow-stages .join { color:#714e18; font-weight:600; }
 </style>
 <link rel="stylesheet" href="./plan-navigation.css">
 <style id="feature-todo-styles">
@@ -144,6 +130,7 @@ dialog::backdrop { background:rgb(19 34 39 / 43%); }
     <a href="./features.html" aria-current="page">功能与计划</a>
     <a href="./">版本发布</a>
     <a href="./incidents.html">生产事故</a>
+    <a href="./workflow.html">店铺授权 Workflow</a>
   </nav>
   <nav class="plan-subnav" aria-label="功能与计划栏目">
     <a href="./features.html" aria-current="page">当前功能</a>
@@ -216,43 +203,6 @@ dialog::backdrop { background:rgb(19 34 39 / 43%); }
 </tbody>
 <tbody data-module="module-4">
 <tr class="module-row"><th colspan="8" scope="rowgroup"><span>助手、插件与管理后台</span></th></tr>
-<tr class="workflow-resource">
-  <td colspan="8">
-    <section class="workflow-panel" id="authorization-workflow" aria-labelledby="authorization-workflow-title">
-      <h2 id="authorization-workflow-title">店铺授权 Workflow</h2>
-      <p class="workflow-intro">开发分支流程。销售与广告接入可以独立完成，探测数据表准备和广告交集竞品列表等两路数据都就绪。</p>
-      <p class="workflow-links">
-        <a href="./assets/authorization-workflow-a3.pdf">打开 A3 打印版（PDF）</a>
-        <a href="https://app.diagrams.net/#G1YBEFWyPdJnZca9bfmhz-Vr8ecG9-zZ4X" target="_blank" rel="noopener noreferrer">查看详细 Draw.io 图（需权限）</a>
-      </p>
-      <details>
-        <summary>查看流程与前置条件</summary>
-        <ol class="workflow-stages">
-          <li>
-            <h3>1.1 SP 接入与 1.2 Ads 接入</h3>
-            <p>两路各自提交、查状态和接收完成回执。SP 完成可启动 2.1 目录同步和 2.2 销售透视。Ads 完成可启动 2.3 广告透视。</p>
-          </li>
-          <li>
-            <h3>2.4 探测数据表与 2.5 广告交集竞品列表</h3>
-            <p><span class="join">全部前置</span> 1.1 和 1.2 都成功。列表生成后可独立派发广告竞品爬取。</p>
-          </li>
-          <li>
-            <h3>3.1–7.1 目录、配置与开荒探测</h3>
-            <p>目录同步后抓取自家商品资料、补齐目录并同步因子。派生探测配置等目录同步和探测数据表。F1–F5 生成等派生配置、因子和竞品列表全部成功，再提交开荒探测。</p>
-          </li>
-          <li>
-            <h3>8.1–10.1 审计与全店竞品并行</h3>
-            <p>开荒探测完成后，全店竞品列表可独立派发爬取和 Q&amp;A。审计还要等自家商品资料和目录快照就绪，再逐条检查商品信息和顾客反馈。启用桌面 onboarding 时，审计还要等完成回执。</p>
-          </li>
-          <li>
-            <h3>11.1–12.1 透视、诊断与两份报告</h3>
-            <p>审计有产出后并行生成两块透视，再重建诊断、请求两份报告。两份本轮报告都就绪才完成。报告失败按规则重试。</p>
-          </li>
-        </ol>
-      </details>
-    </section>
-  </td>
-</tr>
 <tr class="feature-row" id="D01" data-title="D01 随当前页面提问"><th scope="row"><button class="text-button feature-name" type="button" data-feature-details aria-haspopup="dialog" aria-label="查看 D01 随当前页面提问 的说明"><span class="feature-id">D01</span>随当前页面提问</button></th><td><span class="feature-brief">整页与侧栏可随业务场景带入商品、站点、页面或探测任务。</span></td><td data-channel="web" data-state="none" data-status="无直接入口" aria-label="无直接入口"><span class="empty-state" aria-hidden="true">—</span></td><td data-channel="admin" data-state="none" data-status="无直接入口" aria-label="无直接入口"><span class="empty-state" aria-hidden="true">—</span></td><td data-channel="assistant" data-state="supported" data-status="已支持"><span class="status-text" data-state="supported">已支持</span></td><td data-channel="chrome" data-state="partial" data-status="部分支持"><span class="status-text" data-state="partial">部分支持</span></td><td data-channel="chatgpt" data-state="partial" data-status="部分支持"><span class="status-text" data-state="partial">部分支持</span></td><td><button class="text-button reference-button" type="button" data-references="P11 P14 P16" aria-haspopup="dialog" aria-label="查看 D01 随当前页面提问 的 3 条依据">P11 +2</button></td></tr>
 <tr class="feature-row" id="D02" data-title="D02 页面操作卡"><th scope="row"><button class="text-button feature-name" type="button" data-feature-details aria-haspopup="dialog" aria-label="查看 D02 页面操作卡 的说明"><span class="feature-id">D02</span>页面操作卡</button></th><td><span class="feature-brief">按页面和权限确认后可发起探测、采集、可见性报告重生成及部分工作台操作。</span></td><td data-channel="web" data-state="none" data-status="无直接入口" aria-label="无直接入口"><span class="empty-state" aria-hidden="true">—</span></td><td data-channel="admin" data-state="none" data-status="无直接入口" aria-label="无直接入口"><span class="empty-state" aria-hidden="true">—</span></td><td data-channel="assistant" data-state="conditional" data-status="满足条件可用"><span class="status-text" data-state="conditional">满足条件可用</span></td><td data-channel="chrome" data-state="none" data-status="无直接入口" aria-label="无直接入口"><span class="empty-state" aria-hidden="true">—</span></td><td data-channel="chatgpt" data-state="partial" data-status="部分支持"><span class="status-text" data-state="partial">部分支持</span></td><td><button class="text-button reference-button" type="button" data-references="P11 P16" aria-haspopup="dialog" aria-label="查看 D02 页面操作卡 的 2 条依据">P11 +1</button></td></tr>
 <tr class="feature-row" id="D03" data-title="D03 亚马逊原页的商品助手"><th scope="row"><button class="text-button feature-name" type="button" data-feature-details aria-haspopup="dialog" aria-label="查看 D03 亚马逊原页的商品助手 的说明"><span class="feature-id">D03</span>亚马逊原页的商品助手</button></th><td><span class="feature-brief">自动识别商品与站点，页内叠加诊断、报告、改写预览。</span></td><td data-channel="web" data-state="none" data-status="无直接入口" aria-label="无直接入口"><span class="empty-state" aria-hidden="true">—</span></td><td data-channel="admin" data-state="none" data-status="无直接入口" aria-label="无直接入口"><span class="empty-state" aria-hidden="true">—</span></td><td data-channel="assistant" data-state="none" data-status="无直接入口" aria-label="无直接入口"><span class="empty-state" aria-hidden="true">—</span></td><td data-channel="chrome" data-state="supported" data-status="已支持"><span class="status-text" data-state="supported">已支持</span></td><td data-channel="chatgpt" data-state="none" data-status="无直接入口" aria-label="无直接入口"><span class="empty-state" aria-hidden="true">—</span></td><td><button class="text-button reference-button" type="button" data-references="P14" aria-haspopup="dialog" aria-label="查看 D03 亚马逊原页的商品助手 的 1 条依据">P14</button></td></tr>
