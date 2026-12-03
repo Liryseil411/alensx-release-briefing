@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Alens.X 生产事故与处理进度汇总。">
+<title>生产事故 · Alens.X</title>
+<link rel="stylesheet" href="./plan-navigation.css">
+<style>
+  :root {
+    --surface:#fff; --page:#f4f8f8; --text:#1c3439; --muted:#52646c;
+    --border:#d9e2e5; --accent:#16545d; --accent-surface:#eef6f5;
+    --fixed:#197b69; --partial:#ad731d; --open:#a44750; --grid:#e1eaeb;
+    font-family:system-ui,"Microsoft YaHei UI","PingFang SC",sans-serif;
+    color:var(--text); background:var(--page); line-height:1.55; color-scheme:light;
+  }
+  * { box-sizing:border-box }
+  body,h1,h2,h3,p,dl,dd { margin:0 }
+  button { font:inherit }
+  button:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+  main { max-width:1130px; padding:22px 16px 35px; margin:auto }
+  .page-heading { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:16px }
+  h1 { font-size:clamp(1.7rem,4vw,2.25rem); line-height:1.2 }
+  h2 { font-size:1.25rem; line-height:1.35; margin-bottom:12px }
+  h3 { font-size:1rem; line-height:1.35 }
+  .revision,.note { font-size:.875rem; color:var(--muted) }
+  .kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px }
+  .kpi,.panel,.focus-card { border:1px solid var(--border); border-radius:8px; background:var(--surface) }
+  .kpi { padding:10px 14px }
+  .kpi dt { font-size:.9rem; color:var(--muted); font-weight:600 }
+  .kpi dd { font-size:1.9rem; font-weight:750; line-height:1.28; font-variant-numeric:tabular-nums }
+  .kpi .note { margin-top:2px; font-size:.875rem; font-weight:400 }
+  .fixed { color:var(--fixed) }
+  .partial { color:var(--partial) }
+  .open { color:var(--open) }
+  .block { margin-top:24px }
+  .focus-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px }
+  .focus-card { padding:11px 14px; border-left:3px solid var(--open) }
+  .focus-card.pending { border-left-color:var(--partial) }
+  .focus-card p { margin-top:4px }
+  .panel { padding:14px 16px }
+  .toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:10px }
+  .legend { display:flex; align-items:center; flex-wrap:wrap; gap:4px 14px; color:var(--muted); font-size:.875rem }
+  .legend span { display:inline-flex; align-items:center; gap:6px }
+  .dot { width:9px; height:9px; border-radius:50%; background:currentColor }
+  .modes { display:flex; gap:3px; padding:3px; border:1px solid var(--border); border-radius:7px; background:var(--accent-surface) }
+  .modes button { min-height:32px; border:1px solid transparent; border-radius:4px; padding:3px 8px; background:transparent; color:var(--muted); cursor:pointer; font-size:.875rem }
+  .modes button[aria-pressed=true] { background:var(--surface); color:var(--accent); border-color:var(--border); font-weight:700 }
+  .chart-count { color:var(--muted); font-size:.875rem; margin-bottom:3px }
+  .chart-axis,.chart-row { display:grid; grid-template-columns:minmax(136px,23%) minmax(0,1fr) 35px; gap:10px; align-items:center }
+  .chart-axis { margin-top:10px; font-size:.8rem; text-align:right; color:var(--muted) }
+  .ticks { position:relative; height:20px }
+  .ticks span { position:absolute; transform:translateX(-50%) }
+  .chart-row { padding:5px 0; border-bottom:1px solid var(--grid); min-height:35px; font-size:.875rem }
+  .chart-row:last-child { border-bottom:0 }
+  .chart-label { font-weight:600 }
+  .chart-total { text-align:right; font-weight:720; font-variant-numeric:tabular-nums }
+  .plot { display:flex; align-items:center; height:24px; background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px); background-size:var(--step) 100%; border-right:1px solid var(--grid) }
+  .segment { height:14px; background:currentColor }
+  .segment:first-child { border-radius:3px 0 0 3px }
+  .segment:last-child { border-radius:0 3px 3px 0 }
+  .segment:only-child { border-radius:3px }
+  .table-panel { padding:0; overflow:auto }
+  table { width:100%; border-collapse:collapse; font-size:.9rem }
+  th,td { padding:8px 12px; border-bottom:1px solid var(--grid); text-align:right; font-variant-numeric:tabular-nums }
+  th:first-child { text-align:left }
+  thead th { background:var(--accent-surface); white-space:nowrap }
+  tbody tr:last-child>* { border-bottom:0 }
+  footer { margin-top:18px; color:var(--muted); font-size:.875rem }
+  @media (max-width:660px) {
+    main { padding-top:16px }
+    .kpis { grid-template-columns:repeat(2,minmax(0,1fr)) }
+    .focus-list { grid-template-columns:1fr }
+    .panel { padding:10px 12px }
+    .table-panel { padding:0 }
+    .chart-row,.chart-axis { grid-template-columns:91px minmax(0,1fr) 26px; gap:7px }
+    .chart-axis { font-size:.75rem }
+    th,td { padding:7px 6px }
+  }
+  @media print {
+    :root { background:#fff }
+    .modes { display:none }
+    .segment { print-color-adjust:exact }
+  }
+</style>
+</head>
+<body>
+<header class="plan-site-header">
+  <nav class="site-nav" aria-label="网站导航">
+    <a href="./features.html" aria-current="true">功能与计划</a>
+    <a href="./">版本发布</a>
+  </nav>
+  <nav class="plan-subnav" aria-label="功能与计划栏目">
+    <a href="./features.html">当前功能</a>
+    <a href="./todo.html">待办清单</a>
+    <a href="./incidents.html" aria-current="page">生产事故</a>
+  </nav>
+</header>
+<main>
+  <header class="page-heading">
+    <h1>生产事故与根治状态</h1>
+    <p class="revision">2026 年 12 月 2 日快照</p>
+  </header>
+  <dl class="kpis" aria-label="生产事故统计">
+    <div class="kpi"><dt>台账合计</dt><dd>80</dd><dd class="note">74 项急性事故 · 6 项安全治理</dd></div>
+    <div class="kpi"><dt>根治</dt><dd class="fixed">41</dd><dd class="note">51.25%</dd></div>
+    <div class="kpi"><dt>缓解</dt><dd class="partial">18</dd><dd class="note">22.5%</dd></div>
+    <div class="kpi"><dt>未根治</dt><dd class="open">21</dd><dd class="note">26.25%</dd></div>
+  </dl>
+  <section class="block" aria-labelledby="focus-title">
+    <h2 id="focus-title">重点事故</h2>
+    <div class="focus-list">
+      <article class="focus-card pending"><h3>DNS 问题</h3><p class="note">影响和处置状态待确认。</p></article>
+      <article class="focus-card"><h3>探针结果数据源故障</h3><p class="note">部分报表返回错误或超时。</p></article>
+      <article class="focus-card"><h3>商品快照数据源超时</h3><p class="note">商品快照请求受影响，容量线索待核实。</p></article>
+    </div>
+  </section>
+  <section class="block" aria-labelledby="server-title">
+    <h2 id="server-title">按服务器归属统计</h2>
+    <div class="panel">
+      <div class="toolbar">
+        <div id="chart-legend" class="legend" aria-label="状态图例"></div>
+        <div class="modes" role="group" aria-label="统计范围">
+          <button type="button" id="all" aria-pressed="true">全部记录</button>
+          <button type="button" id="blocking" aria-pressed="false">阻塞且未根治</button>
+        </div>
+      </div>
+      <p id="chart-count" class="chart-count" role="status"></p>
+      <p class="note">各服务的取证覆盖不同，应用服务的代码和工单更易追溯。</p>
+      <div class="chart-axis" aria-hidden="true"><span></span><div class="ticks" id="ticks"></div><span>条数</span></div>
+      <div id="chart" role="list" aria-label="按服务划分的横向堆叠柱状图"></div>
+      <noscript><p class="note">启用 JavaScript 后可查看服务分布。</p></noscript>
+    </div>
+  </section>
+  <section class="block" aria-labelledby="category-title">
+    <h2 id="category-title">类型分布</h2>
+    <div class="panel table-panel">
+      <table>
+        <thead><tr><th scope="col">类型</th><th scope="col">合计</th><th scope="col">根治</th><th scope="col">缓解</th><th scope="col">未根治</th></tr></thead>
+        <tbody><tr><th scope="row">阻塞性</th><td>32</td><td>16</td><td>10</td><td>6</td></tr>
+          <tr><th scope="row">安全性</th><td>15</td><td>7</td><td>2</td><td>6</td></tr>
+          <tr><th scope="row">数据正确性</th><td>23</td><td>13</td><td>3</td><td>7</td></tr>
+          <tr><th scope="row">性能</th><td>5</td><td>2</td><td>1</td><td>2</td></tr>
+          <tr><th scope="row">可观测性</th><td>2</td><td>2</td><td>0</td><td>0</td></tr>
+          <tr><th scope="row">发布与流程</th><td>3</td><td>1</td><td>2</td><td>0</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <footer>统计范围为 2026 年 9 月生产投用至 12 月 2 日。</footer>
+</main>
+<script id="units" type="application/json">[["应用服务",16,2,8,2],["商品快照数据源",2,0,1,1],["审计服务",2,1,2,1],["数据采集服务",1,1,2,1],["探针结果数据源",0,1,2,1],["上游业务数据源",3,0,0,0],["探针服务",4,0,2,0],["公网入口",1,0,0,0],["外部通道",2,4,0,0],["发布与部署",3,5,0,0],["跨服务",0,2,1,0],["归属待确认",7,2,3,0]]</script>
+<script>
+  const teams = JSON.parse(document.getElementById('units').textContent);
+  const state = [{key:'fixed',name:'根治'},{key:'partial',name:'缓解'},{key:'open',name:'未根治'}];
+  const chart = document.getElementById('chart');
+  const all = document.getElementById('all');
+  const blocking = document.getElementById('blocking');
+  function render(onlyBlocking) {
+    const group = onlyBlocking ? state.slice(2) : state;
+    const rows = teams.map(([label, fixed, partial, open, blockers]) => {
+      const values = onlyBlocking ? {open:blockers} : {fixed,partial,open};
+      const total = Object.values(values).reduce((sum, n) => sum + n, 0);
+      return {label,values,total};
+    }).filter(row => !onlyBlocking || row.total > 0);
+    const unit = onlyBlocking ? 1 : 5;
+    const divisions = Math.max(1, Math.ceil(Math.max(...rows.map(row => row.total)) / unit));
+    const top = divisions * unit;
+    chart.style.setProperty('--step', 100 / divisions + '%');
+    document.getElementById('ticks').innerHTML = Array.from({length:divisions + 1}, (_, i) =>
+      '<span style="left:' + (100 * i / divisions) + '%">' + (i * unit) + '</span>').join('');
+    document.getElementById('chart-legend').innerHTML = group.map(({key,name}) =>
+      '<span><i class="dot ' + key + '" aria-hidden="true"></i>' + name + '</span>').join('');
+    const total = rows.reduce((sum, row) => sum + row.total, 0);
+    document.getElementById('chart-count').textContent = total + (onlyBlocking ? ' 条阻塞且未根治' : ' 条台账记录');
+    chart.innerHTML = rows.map(({label,values,total}) => {
+      const status = group.map(({key,name}) => name + ' ' + values[key] + ' 条').join('，');
+      const bars = group.filter(({key}) => values[key]).map(({key,name}) =>
+        '<span class="segment ' + key + '" style="width:' + (100 * values[key] / top) +
+        '%" title="' + name + ' ' + values[key] + ' 条"></span>').join('');
+      return '<div class="chart-row" role="listitem" aria-label="' + label + '，' + status +
+        '"><span class="chart-label">' + label + '</span><span class="plot" aria-hidden="true">' + bars +
+        '</span><span class="chart-total">' + total + '</span></div>';
+    }).join('');
+    all.setAttribute('aria-pressed', String(!onlyBlocking));
+    blocking.setAttribute('aria-pressed', String(onlyBlocking));
+  }
+  all.addEventListener('click', () => render(false));
+  blocking.addEventListener('click', () => render(true));
+  render(false);
+</script>
+</body>
+</html>
