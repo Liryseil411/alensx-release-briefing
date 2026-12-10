@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Alens.X 当前生产和 UAT 版本状态，以及可按时段、版本、变更和影响范围筛选的正式发布历史。">
+<meta name="description" content="Alens.X 当前生产和 UAT 版本状态，以及可按时段、版本、变更和影响范围筛选的发布与验收记录。">
 <meta name="robots" content="noindex">
 <title>Alens.X 版本发布汇报</title>
 <style>
@@ -81,7 +81,7 @@ tbody tr:last-child td, tbody tr:last-child th { border-bottom:0; }
       </div>
     </dl>
   </section>
-  <p class="context">正式发布历史 · 2026 年 8 月 15 日至 11 月 30 日 · 功能编号沿用《功能全量对照》</p>
+  <p class="context">发布与验收记录 · 2026 年 8 月至 12 月 · 功能编号沿用《功能全量对照》</p>
   <nav class="periods" aria-label="选择发布时段">
     <a href="#aug-sep" data-period-link="aug-sep">08/15–09/30</a>
     <a href="#october" data-period-link="october">10/01–10/31</a>
@@ -89,23 +89,23 @@ tbody tr:last-child td, tbody tr:last-child th { border-bottom:0; }
     <a href="#nov-09" data-period-link="nov-09">11/09–11/15</a>
     <a href="#nov-16" data-period-link="nov-16">11/16–11/22</a>
     <a href="#nov-23" data-period-link="nov-23">11/23–11/29</a>
-    <a href="#meeting" data-period-link="meeting" aria-current="location">11/20–11/30</a>
+    <a href="#december" data-period-link="december" aria-current="location">12 月</a>
   </nav>
   <section class="period" aria-labelledby="period-title">
-    <h2 id="period-title">11/20–11/30 · 会议回顾</h2>
-    <ul class="highlights" id="period-highlights"><li>11/20 会后记录了四个版本，主要改进集中在付费、试用、店铺准备和后台运营。</li><li>客户可提交对公付款凭证、维护自有词库。运营可跟踪店铺准备进度，处理未完成的步骤。</li></ul>
-    <ul class="releases" id="period-releases" aria-label="版本与日期"><li><strong>v1.12.1</strong><span>11/24</span></li><li><strong>v1.12.2</strong><span>11/24</span></li><li><strong>v1.13.0</strong><span>11/26</span></li><li><strong>v1.14.0</strong><span>11/27</span></li></ul>
-    <p class="context" id="period-note">v1.12.1 于 11/24 10:12:49 在正式环境生效，店铺授权主流程当天复测通过。</p>
+    <h2 id="period-title">12 月 · 版本发布与验收</h2>
+    <ul class="highlights" id="period-highlights"><li>本月 UAT 覆盖试用、自动探测、授权工作流恢复、统一报告和企业短信。</li><li>最新候选 55cc0b3a 补齐商品诊断与工作台的审计建议、整稿发布预检和执行验证。</li></ul>
+    <ul class="releases" id="period-releases" aria-label="版本与日期"><li><strong>UAT 33ab9b22</strong><span>12/03</span></li><li><strong>UAT c53e3953</strong><span>12/07</span></li><li><strong>UAT 2b463a1d</strong><span>12/09</span></li><li><strong>UAT b64a394b</strong><span>12/10</span></li><li><strong>UAT 55cc0b3a</strong><span>12/10</span></li></ul>
+    <p class="context" id="period-note">12 月暂无正式生产发布。下表记录已部署的 UAT 版本和主要变更，最新候选的业务验收待回填。</p>
   </section>
   <div class="filters" role="group" aria-label="筛选发布功能">
     <label>版本 <select id="version-filter"><option value="">全部版本</option></select></label>
     <label>变更 <select id="change-filter"><option value="">全部变更</option></select></label>
     <label>影响范围 <select id="surface-filter"><option value="">全部范围</option></select></label>
-    <output id="results-count" aria-live="polite">显示 50 / 50 项</output>
+    <output id="results-count" aria-live="polite">显示 12 / 12 项</output>
   </div>
   <div class="table-wrap" tabindex="0" role="region" aria-label="版本功能对照">
   <table>
-    <thead><tr><th scope="col">版本或日期</th><th scope="col">功能</th><th scope="col">影响范围</th><th scope="col">变更</th><th scope="col">本期交付</th></tr></thead>
+    <thead><tr><th scope="col">版本或日期</th><th scope="col">功能</th><th scope="col">影响范围</th><th scope="col">变更</th><th scope="col">本期变化</th></tr></thead>
     <tbody>
     <tr data-period="aug-sep" data-version="09/17 记录" hidden><td class="version">09/17 记录</td><th scope="row">A04 注册公司账号 / A05 登录、退出与绑定微信</th><td class="surface">网页端</td><td class="kind">新增</td><td>企业账号注册和邮箱验证码找回密码随管理界面成形，后续增加手机号验证码注册、登录，并修复短信发送超时的重试。</td></tr>
     <tr data-period="aug-sep" data-version="09/17 记录" hidden><td class="version">09/17 记录</td><th scope="row">B01 授权亚马逊店铺</th><td class="surface">网页端</td><td class="kind">新增</td><td>可在企业账号下连接 Amazon 店铺，分别接入 SP-API 与广告授权，并在已授权店铺间切换。</td></tr>
@@ -187,56 +187,68 @@ tbody tr:last-child td, tbody tr:last-child th { border-bottom:0; }
     <tr data-period="nov-16" data-version="v1.12.0" hidden><td class="version">v1.12.0</td><th scope="row">D01 随当前页面提问</th><td class="surface">站内 Chatbot</td><td class="kind">改进</td><td>页内助手可识别当前选中商品和多选项，切换商品后跟随新选择；销售、广告和库存回答支持按站点取数并说明口径。</td></tr>
     <tr data-period="nov-16" data-version="v1.12.0" hidden><td class="version">v1.12.0</td><th scope="row">D01 随当前页面提问</th><td class="surface">站内 Chatbot</td><td class="kind">改进</td><td>助手加入回答后复核，新接入诊断和覆盖率只读台账，并扩充广告定向和绩效指标查询。</td></tr>
     <tr data-period="nov-16" data-version="v1.12.0" hidden><td class="version">v1.12.0</td><th scope="row">D06 在外部对话内访问店铺 / D07 单次实时 Alexa 与可选任务面板</th><td class="surface">ChatGPT 插件</td><td class="kind">新增</td><td>新增带图片的商品搜索、任务筛选、结果查询和交互面板。插件服务于 11/19 随版本上线，ChatGPT 中的新版面板待确认。</td></tr>
-    <tr data-period="nov-23" data-version="v1.12.1"><td class="version">v1.12.1</td><th scope="row">B01 授权亚马逊店铺 / B02 查看店铺数据准备进度与异常</th><td class="surface">网页端 / 平台共用能力</td><td class="kind">修复</td><td>店铺授权成功后立即显示「已授权」，不必等首次核验。系统新增每日撤权核验调度。</td></tr>
-    <tr data-period="nov-23" data-version="v1.12.2"><td class="version">v1.12.2</td><th scope="row">A04 注册公司账号 / A05 登录、退出与绑定微信</th><td class="surface">网页端</td><td class="kind">改进</td><td>网页端登录和注册入口统一展示新版用户服务协议及隐私协议。</td></tr>
-    <tr data-period="nov-23" data-version="v1.12.2"><td class="version">v1.12.2</td><th scope="row">B16 工作台生成和确认改进方案</th><td class="surface">平台共用能力</td><td class="kind">新增</td><td>工作台读取接口支持按商品和站点获取版本化审计修复建议，并将建议归入匹配的既有修复项。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">A02 推广链接与来源追踪（UTM）</th><td class="surface">管理后台</td><td class="kind">下线</td><td>移除主后台遗留的渠道推广菜单，旧入口回到管理首页。独立推广后台已完成拆分，尚未部署。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">A04 注册公司账号</th><td class="surface">网页端</td><td class="kind">修复</td><td>校验用户名格式及大小写唯一性，拦截无效名称。注册时未传验证码渠道，可按验证码推断短信或邮件渠道。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">A05 登录、退出与绑定微信</th><td class="surface">网页端</td><td class="kind">改进</td><td>统一注册、邮箱及短信验证码的失败计数和锁定规则。短信验证码有效期改为 10 分钟，大陆短信发送受限时返回对应提示。网页版默认登录续期由 7 天缩短至 3 天。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">A05 登录、退出与绑定微信</th><td class="surface">管理后台</td><td class="kind">改进</td><td>新版用户服务协议及隐私协议同步到独立管理后台登录入口。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">A07 店铺授权前试用单商品诊断</th><td class="surface">网页端</td><td class="kind">改进</td><td>店铺完成必需配置后停止发起试用诊断，拦截时保留剩余试用额度。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">A08 看试用进度和结果</th><td class="surface">网页端</td><td class="kind">新增</td><td>试用报告展示背书与补充缺口，试用过程中显示本轮题数，报告隐藏内部因子分组。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">A08 看试用进度和结果</th><td class="surface">网页端</td><td class="kind">修复</td><td>试用报告按 ASIN 呈现点名分布，按实际次数给本商品排序，按完整明细计算统计，补拉审计时保留已有竞品。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">B01 授权亚马逊店铺</th><td class="surface">网页端</td><td class="kind">改进</td><td>卖家店铺入口按本人曾以卖家身份完成授权的范围下发。系统设置主要展示曾完成销售和广告双授权的店铺，可提示后续授权失效。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">B02 查看店铺数据准备进度与异常</th><td class="surface">管理后台</td><td class="kind">新增</td><td>公司详情增加「店铺授权」核查页，可查各店铺销售和广告授权状态、卖家设置页可见性及隐藏原因。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">B02 查看店铺数据准备进度与异常</th><td class="surface">管理后台</td><td class="kind">改进</td><td>公司详情可切换店铺，查看三条处理链的步骤、排队、重试等待及耗时。任务列表和失败重试按实际步骤顺序处理。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">B02 查看店铺数据准备进度与异常</th><td class="surface">平台共用能力</td><td class="kind">改进</td><td>目录、探测和竞品分链执行，按店铺隔离并发。目录链按顺序回填商品资料，探测链可在目录补齐前推进。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">B02 查看店铺数据准备进度与异常</th><td class="surface">平台共用能力</td><td class="kind">改进</td><td>竞品回执等待从主链路解耦，审计在探测分析后推进，同店铺多批审计回执合并处理。启用审计开户后，符合条件时触发开户并补跑商品审计。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">B04 经营洞察·销售 / B10 手动探测</th><td class="surface">网页端</td><td class="kind">修复</td><td>切换站点后，经营洞察快照和探测商品概览按当前站点取数。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">B07 查看 AI 可见性报告</th><td class="surface">网页端</td><td class="kind">改进</td><td>适配新版可见性报告及品类机会评分，展示按店铺品类计算的属性竞争判断。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">B08 查看 AI 诊断报告</th><td class="surface">网页端</td><td class="kind">修复</td><td>审计结果尚未生成时显示未就绪，避免把未派生的结果显示成 0%。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">B13 商品诊断和批量处理</th><td class="surface">网页端</td><td class="kind">改进</td><td>诊断总览和详情可识别套餐外商品的历史记录，并提示当前访问限制。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">B14 竞品管理和比较</th><td class="surface">管理后台 / 平台共用能力</td><td class="kind">改进</td><td>竞品链展示需爬和已完成的 ASIN 数。缺数据时可自动走 Conversion 补采，重跑竞品生成时只重试该步骤。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">B16 工作台生成和确认改进方案</th><td class="surface">网页端</td><td class="kind">改进</td><td>工作台按核验顺序展示竞品修复方案，支持按类型呈现审计修复动作及竞争可见性。确认方案成功后自动进入「操作建议」。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">B19 待分析商品及负责人 / B20 探测问题、搜索词与探测账号</th><td class="surface">网页端</td><td class="kind">下线</td><td>客户设置页和 ASIN 执行情况移除内部「因子 &amp; 关键词」入口或明细，同步更新新手配置完成条件。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">B21 任务中心</th><td class="surface">管理后台 / 平台共用能力</td><td class="kind">改进</td><td>公司详情将探测和可见性分析纳入任务管理器，可查看逐条执行详情并操作人工任务。注册后按免费套餐生成调度，Impression 任务也按套餐安排。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">B22 通知和每周竞品邮件</th><td class="surface">平台共用能力</td><td class="kind">改进</td><td>竞品周报由平台全局任务每周调度，发送频率独立于公司套餐任务频率。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">B23 客户自有词库</th><td class="surface">网页端</td><td class="kind">新增</td><td>公司可在设置中用 CSV 或逐行文本导入术语，查看及删除已导入词条。生成探测问题时可引用场景词和别名。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">C01 查看套餐与权益</th><td class="surface">网页端 / 平台共用能力</td><td class="kind">改进</td><td>新注册公司自动获得免费套餐。套餐规则正式生效，升级即生效，续费或降级按期衔接，并补齐历史空配额处理。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">C02 购买及续费套餐</th><td class="surface">网页端 / 管理后台</td><td class="kind">新增</td><td>套餐购买及续费用统一对公转账界面提交凭证，后台人工核款通过后发放相应权益。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">C03 积分充值与付款进度</th><td class="surface">网页端 / 管理后台</td><td class="kind">新增</td><td>积分充值可提交对公转账凭证、查看最近三次充值并撤销待审申请，后台核款通过后发放积分。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">C07 看个人 AI 用量与团队用量</th><td class="surface">网页端 / 平台共用能力</td><td class="kind">改进</td><td>公司用量纳入任务和系统调用。后台数据支持按来源、日期和助手处理阶段记录或汇总。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">D01 随当前页面提问</th><td class="surface">站内 Chatbot</td><td class="kind">改进</td><td>页内问答跟随所选商品及站点，同站多选可按整批问答，历史商品可通过回答后的按钮继续追问。后续轮次会记住已确定的站点。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">D01 随当前页面提问</th><td class="surface">站内 Chatbot</td><td class="kind">修复</td><td>查询已存报告生成时间时读取现有报告。回答优先给出有依据的判断，并改进报告字段与修复方案置信度的解释。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">D08 内部人员及权限治理</th><td class="surface">管理后台</td><td class="kind">新增</td><td>按 23 个后台视图配置员工访问权限，并为关键写操作单独授权。敏感权限可提交审批，权限变更记录操作原因。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">D10 电商健康与跨公司数据质量</th><td class="surface">管理后台</td><td class="kind">修复</td><td>跨店数据质量汇总改为快照和后台重建，可先看已有结果及生成时间，降低页面长时间卡在汇总状态的情况。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">D11 系统运行维护</th><td class="surface">平台共用能力</td><td class="kind">改进</td><td>网页端及管理后台归入同一代码库并独立构建和部署。后台公司详情及工作流同步迁回。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">D11 系统运行维护</th><td class="surface">平台共用能力</td><td class="kind">改进</td><td>扩展数据库及生产依赖健康检查。探测数据表抽取遇到瞬时数据库连接故障时可重连重试。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">D13 模型和修复效果预测</th><td class="surface">平台共用能力</td><td class="kind">改进</td><td>新增按生效日期维护的模型单价和用量成本字段。缺价时成本留空，阶段用量暂未接入成本换算。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">E01 页面浏览记录</th><td class="surface">网页端</td><td class="kind">新增</td><td>登录后的卖家业务页面自动采集并写入浏览事件。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">E02 点击与回车提交记录</th><td class="surface">网页端</td><td class="kind">新增</td><td>上报点击和回车提交事件，记录动作和目标标识。</td></tr>
-    <tr data-period="nov-23" data-version="v1.13.0"><td class="version">v1.13.0</td><th scope="row">E03 行为记录范围与保存</th><td class="surface">平台共用能力</td><td class="kind">新增</td><td>按公司、成员、页面、动作、时间及有权限的店铺记录事件。采集覆盖登录后的卖家业务页，跳过演示、外部授权及后台等入口。</td></tr>
-    <tr data-period="nov-23" data-version="v1.14.0"><td class="version">v1.14.0</td><th scope="row">A05 登录、退出与绑定微信 / D08 内部人员及权限治理</th><td class="surface">管理后台</td><td class="kind">新增</td><td>员工在独立管理后台可用用户名和密码登录，原验证码登录入口仍可用。</td></tr>
-    <tr data-period="nov-23" data-version="v1.14.0"><td class="version">v1.14.0</td><th scope="row">A05 登录、退出与绑定微信</th><td class="surface">网页端 / 管理后台</td><td class="kind">修复</td><td>邮箱或手机验证码登录失败时统一给出提示，并引导尚未注册的用户前往注册。</td></tr>
-    <tr data-period="nov-23" data-version="v1.14.0"><td class="version">v1.14.0</td><th scope="row">B02 查看店铺数据准备进度与异常</th><td class="surface">平台共用能力</td><td class="kind">改进</td><td>启用审计开户后，回执等待默认 24 小时。自动超时后收到成功回执可恢复流程，已开户回执按成功处理，其他明确失败可及时结束等待。</td></tr>
-    <tr data-period="nov-23" data-version="v1.14.0"><td class="version">v1.14.0</td><th scope="row">B02 查看店铺数据准备进度与异常</th><td class="surface">平台共用能力</td><td class="kind">改进</td><td>默认要求本次流程生成的 AI 可见性报告和 AI 诊断报告均就绪，完整流程才自动完成。</td></tr>
-    <tr data-period="nov-23" data-version="v1.14.0"><td class="version">v1.14.0</td><th scope="row">B02 查看店铺数据准备进度与异常</th><td class="surface">管理后台</td><td class="kind">新增</td><td>有权限的员工可人工标记流程完成。系统记录操作人、时间及原因，取消未完成任务。之后收到的回执留档。</td></tr>
-    <tr data-period="nov-23" data-version="v1.14.0"><td class="version">v1.14.0</td><th scope="row">B02 查看店铺数据准备进度与异常</th><td class="surface">管理后台</td><td class="kind">新增</td><td>工作流面板按公司显示竞品问答是否提交，以及已提交、就绪、待回、失败数量。</td></tr>
-    <tr data-period="nov-23" data-version="v1.14.0"><td class="version">v1.14.0</td><th scope="row">B14 竞品管理和比较</th><td class="surface">管理后台</td><td class="kind">新增</td><td>竞品链卡片可手动刷新需爬、已找到和缺失的商品进度，也可对仍缺数据的商品发起 Conversion 补采。</td></tr>
-    <tr data-period="nov-23" data-version="v1.14.0"><td class="version">v1.14.0</td><th scope="row">B13 商品诊断和批量处理</th><td class="surface">网页端 / 平台共用能力</td><td class="kind">修复</td><td>诊断总览和象限列表按 ASIN 与站点读取最新审计结果，去掉重复条目并减少重复查询。</td></tr>
-    <tr data-period="nov-23" data-version="v1.14.0"><td class="version">v1.14.0</td><th scope="row">B10 手动探测 / B11 自动探测</th><td class="surface">平台共用能力</td><td class="kind">修复</td><td>Conversion、Impression 和正式探测提交按每批最多 500 条拆分。</td></tr>
-    <tr data-period="nov-23" data-version="v1.14.0"><td class="version">v1.14.0</td><th scope="row">D11 系统运行维护</th><td class="surface">平台共用能力</td><td class="kind">修复</td><td>探测数据表的重抽任务默认全局同时执行一项，减少重任务争抢数据库。</td></tr>
-    <tr data-period="nov-23" data-version="v1.14.0"><td class="version">v1.14.0</td><th scope="row">D11 系统运行维护</th><td class="surface">工程 / QA</td><td class="kind">新增</td><td>可从真实运行记录离线导出只读、默认脱敏的工作流仿真数据包，包含版本结构、队列与步骤耗时、回执和下游历史，供仿真与回归使用。</td></tr>
+    <tr data-period="nov-23" data-version="v1.12.1" hidden><td class="version">v1.12.1</td><th scope="row">B01 授权亚马逊店铺 / B02 查看店铺数据准备进度与异常</th><td class="surface">网页端 / 平台共用能力</td><td class="kind">修复</td><td>店铺授权成功后立即显示「已授权」，不必等首次核验。系统新增每日撤权核验调度。</td></tr>
+    <tr data-period="nov-23" data-version="v1.12.2" hidden><td class="version">v1.12.2</td><th scope="row">A04 注册公司账号 / A05 登录、退出与绑定微信</th><td class="surface">网页端</td><td class="kind">改进</td><td>网页端登录和注册入口统一展示新版用户服务协议及隐私协议。</td></tr>
+    <tr data-period="nov-23" data-version="v1.12.2" hidden><td class="version">v1.12.2</td><th scope="row">B16 工作台生成和确认改进方案</th><td class="surface">平台共用能力</td><td class="kind">新增</td><td>工作台读取接口支持按商品和站点获取版本化审计修复建议，并将建议归入匹配的既有修复项。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">A02 推广链接与来源追踪（UTM）</th><td class="surface">管理后台</td><td class="kind">下线</td><td>移除主后台遗留的渠道推广菜单，旧入口回到管理首页。独立推广后台已完成拆分，尚未部署。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">A04 注册公司账号</th><td class="surface">网页端</td><td class="kind">修复</td><td>校验用户名格式及大小写唯一性，拦截无效名称。注册时未传验证码渠道，可按验证码推断短信或邮件渠道。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">A05 登录、退出与绑定微信</th><td class="surface">网页端</td><td class="kind">改进</td><td>统一注册、邮箱及短信验证码的失败计数和锁定规则。短信验证码有效期改为 10 分钟，大陆短信发送受限时返回对应提示。网页版默认登录续期由 7 天缩短至 3 天。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">A05 登录、退出与绑定微信</th><td class="surface">管理后台</td><td class="kind">改进</td><td>新版用户服务协议及隐私协议同步到独立管理后台登录入口。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">A07 店铺授权前试用单商品诊断</th><td class="surface">网页端</td><td class="kind">改进</td><td>店铺完成必需配置后停止发起试用诊断，拦截时保留剩余试用额度。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">A08 看试用进度和结果</th><td class="surface">网页端</td><td class="kind">新增</td><td>试用报告展示背书与补充缺口，试用过程中显示本轮题数，报告隐藏内部因子分组。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">A08 看试用进度和结果</th><td class="surface">网页端</td><td class="kind">修复</td><td>试用报告按 ASIN 呈现点名分布，按实际次数给本商品排序，按完整明细计算统计，补拉审计时保留已有竞品。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">B01 授权亚马逊店铺</th><td class="surface">网页端</td><td class="kind">改进</td><td>卖家店铺入口按本人曾以卖家身份完成授权的范围下发。系统设置主要展示曾完成销售和广告双授权的店铺，可提示后续授权失效。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">B02 查看店铺数据准备进度与异常</th><td class="surface">管理后台</td><td class="kind">新增</td><td>公司详情增加「店铺授权」核查页，可查各店铺销售和广告授权状态、卖家设置页可见性及隐藏原因。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">B02 查看店铺数据准备进度与异常</th><td class="surface">管理后台</td><td class="kind">改进</td><td>公司详情可切换店铺，查看三条处理链的步骤、排队、重试等待及耗时。任务列表和失败重试按实际步骤顺序处理。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">B02 查看店铺数据准备进度与异常</th><td class="surface">平台共用能力</td><td class="kind">改进</td><td>目录、探测和竞品分链执行，按店铺隔离并发。目录链按顺序回填商品资料，探测链可在目录补齐前推进。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">B02 查看店铺数据准备进度与异常</th><td class="surface">平台共用能力</td><td class="kind">改进</td><td>竞品回执等待从主链路解耦，审计在探测分析后推进，同店铺多批审计回执合并处理。启用审计开户后，符合条件时触发开户并补跑商品审计。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">B04 经营洞察·销售 / B10 手动探测</th><td class="surface">网页端</td><td class="kind">修复</td><td>切换站点后，经营洞察快照和探测商品概览按当前站点取数。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">B07 查看 AI 可见性报告</th><td class="surface">网页端</td><td class="kind">改进</td><td>适配新版可见性报告及品类机会评分，展示按店铺品类计算的属性竞争判断。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">B08 查看 AI 诊断报告</th><td class="surface">网页端</td><td class="kind">修复</td><td>审计结果尚未生成时显示未就绪，避免把未派生的结果显示成 0%。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">B13 商品诊断和批量处理</th><td class="surface">网页端</td><td class="kind">改进</td><td>诊断总览和详情可识别套餐外商品的历史记录，并提示当前访问限制。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">B14 竞品管理和比较</th><td class="surface">管理后台 / 平台共用能力</td><td class="kind">改进</td><td>竞品链展示需爬和已完成的 ASIN 数。缺数据时可自动走 Conversion 补采，重跑竞品生成时只重试该步骤。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">B16 工作台生成和确认改进方案</th><td class="surface">网页端</td><td class="kind">改进</td><td>工作台按核验顺序展示竞品修复方案，支持按类型呈现审计修复动作及竞争可见性。确认方案成功后自动进入「操作建议」。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">B19 待分析商品及负责人 / B20 探测问题、搜索词与探测账号</th><td class="surface">网页端</td><td class="kind">下线</td><td>客户设置页和 ASIN 执行情况移除内部「因子 &amp; 关键词」入口或明细，同步更新新手配置完成条件。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">B21 任务中心</th><td class="surface">管理后台 / 平台共用能力</td><td class="kind">改进</td><td>公司详情将探测和可见性分析纳入任务管理器，可查看逐条执行详情并操作人工任务。注册后按免费套餐生成调度，Impression 任务也按套餐安排。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">B22 通知和每周竞品邮件</th><td class="surface">平台共用能力</td><td class="kind">改进</td><td>竞品周报由平台全局任务每周调度，发送频率独立于公司套餐任务频率。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">B23 客户自有词库</th><td class="surface">网页端</td><td class="kind">新增</td><td>公司可在设置中用 CSV 或逐行文本导入术语，查看及删除已导入词条。生成探测问题时可引用场景词和别名。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">C01 查看套餐与权益</th><td class="surface">网页端 / 平台共用能力</td><td class="kind">改进</td><td>新注册公司自动获得免费套餐。套餐规则正式生效，升级即生效，续费或降级按期衔接，并补齐历史空配额处理。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">C02 购买及续费套餐</th><td class="surface">网页端 / 管理后台</td><td class="kind">新增</td><td>套餐购买及续费用统一对公转账界面提交凭证，后台人工核款通过后发放相应权益。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">C03 积分充值与付款进度</th><td class="surface">网页端 / 管理后台</td><td class="kind">新增</td><td>积分充值可提交对公转账凭证、查看最近三次充值并撤销待审申请，后台核款通过后发放积分。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">C07 看个人 AI 用量与团队用量</th><td class="surface">网页端 / 平台共用能力</td><td class="kind">改进</td><td>公司用量纳入任务和系统调用。后台数据支持按来源、日期和助手处理阶段记录或汇总。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">D01 随当前页面提问</th><td class="surface">站内 Chatbot</td><td class="kind">改进</td><td>页内问答跟随所选商品及站点，同站多选可按整批问答，历史商品可通过回答后的按钮继续追问。后续轮次会记住已确定的站点。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">D01 随当前页面提问</th><td class="surface">站内 Chatbot</td><td class="kind">修复</td><td>查询已存报告生成时间时读取现有报告。回答优先给出有依据的判断，并改进报告字段与修复方案置信度的解释。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">D08 内部人员及权限治理</th><td class="surface">管理后台</td><td class="kind">新增</td><td>按 23 个后台视图配置员工访问权限，并为关键写操作单独授权。敏感权限可提交审批，权限变更记录操作原因。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">D10 电商健康与跨公司数据质量</th><td class="surface">管理后台</td><td class="kind">修复</td><td>跨店数据质量汇总改为快照和后台重建，可先看已有结果及生成时间，降低页面长时间卡在汇总状态的情况。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">D11 系统运行维护</th><td class="surface">平台共用能力</td><td class="kind">改进</td><td>网页端及管理后台归入同一代码库并独立构建和部署。后台公司详情及工作流同步迁回。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">D11 系统运行维护</th><td class="surface">平台共用能力</td><td class="kind">改进</td><td>扩展数据库及生产依赖健康检查。探测数据表抽取遇到瞬时数据库连接故障时可重连重试。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">D13 模型和修复效果预测</th><td class="surface">平台共用能力</td><td class="kind">改进</td><td>新增按生效日期维护的模型单价和用量成本字段。缺价时成本留空，阶段用量暂未接入成本换算。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">E01 页面浏览记录</th><td class="surface">网页端</td><td class="kind">新增</td><td>登录后的卖家业务页面自动采集并写入浏览事件。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">E02 点击与回车提交记录</th><td class="surface">网页端</td><td class="kind">新增</td><td>上报点击和回车提交事件，记录动作和目标标识。</td></tr>
+    <tr data-period="nov-23" data-version="v1.13.0" hidden><td class="version">v1.13.0</td><th scope="row">E03 行为记录范围与保存</th><td class="surface">平台共用能力</td><td class="kind">新增</td><td>按公司、成员、页面、动作、时间及有权限的店铺记录事件。采集覆盖登录后的卖家业务页，跳过演示、外部授权及后台等入口。</td></tr>
+    <tr data-period="nov-23" data-version="v1.14.0" hidden><td class="version">v1.14.0</td><th scope="row">A05 登录、退出与绑定微信 / D08 内部人员及权限治理</th><td class="surface">管理后台</td><td class="kind">新增</td><td>员工在独立管理后台可用用户名和密码登录，原验证码登录入口仍可用。</td></tr>
+    <tr data-period="nov-23" data-version="v1.14.0" hidden><td class="version">v1.14.0</td><th scope="row">A05 登录、退出与绑定微信</th><td class="surface">网页端 / 管理后台</td><td class="kind">修复</td><td>邮箱或手机验证码登录失败时统一给出提示，并引导尚未注册的用户前往注册。</td></tr>
+    <tr data-period="nov-23" data-version="v1.14.0" hidden><td class="version">v1.14.0</td><th scope="row">B02 查看店铺数据准备进度与异常</th><td class="surface">平台共用能力</td><td class="kind">改进</td><td>启用审计开户后，回执等待默认 24 小时。自动超时后收到成功回执可恢复流程，已开户回执按成功处理，其他明确失败可及时结束等待。</td></tr>
+    <tr data-period="nov-23" data-version="v1.14.0" hidden><td class="version">v1.14.0</td><th scope="row">B02 查看店铺数据准备进度与异常</th><td class="surface">平台共用能力</td><td class="kind">改进</td><td>默认要求本次流程生成的 AI 可见性报告和 AI 诊断报告均就绪，完整流程才自动完成。</td></tr>
+    <tr data-period="nov-23" data-version="v1.14.0" hidden><td class="version">v1.14.0</td><th scope="row">B02 查看店铺数据准备进度与异常</th><td class="surface">管理后台</td><td class="kind">新增</td><td>有权限的员工可人工标记流程完成。系统记录操作人、时间及原因，取消未完成任务。之后收到的回执留档。</td></tr>
+    <tr data-period="nov-23" data-version="v1.14.0" hidden><td class="version">v1.14.0</td><th scope="row">B02 查看店铺数据准备进度与异常</th><td class="surface">管理后台</td><td class="kind">新增</td><td>工作流面板按公司显示竞品问答是否提交，以及已提交、就绪、待回、失败数量。</td></tr>
+    <tr data-period="nov-23" data-version="v1.14.0" hidden><td class="version">v1.14.0</td><th scope="row">B14 竞品管理和比较</th><td class="surface">管理后台</td><td class="kind">新增</td><td>竞品链卡片可手动刷新需爬、已找到和缺失的商品进度，也可对仍缺数据的商品发起 Conversion 补采。</td></tr>
+    <tr data-period="nov-23" data-version="v1.14.0" hidden><td class="version">v1.14.0</td><th scope="row">B13 商品诊断和批量处理</th><td class="surface">网页端 / 平台共用能力</td><td class="kind">修复</td><td>诊断总览和象限列表按 ASIN 与站点读取最新审计结果，去掉重复条目并减少重复查询。</td></tr>
+    <tr data-period="nov-23" data-version="v1.14.0" hidden><td class="version">v1.14.0</td><th scope="row">B10 手动探测 / B11 自动探测</th><td class="surface">平台共用能力</td><td class="kind">修复</td><td>Conversion、Impression 和正式探测提交按每批最多 500 条拆分。</td></tr>
+    <tr data-period="nov-23" data-version="v1.14.0" hidden><td class="version">v1.14.0</td><th scope="row">D11 系统运行维护</th><td class="surface">平台共用能力</td><td class="kind">修复</td><td>探测数据表的重抽任务默认全局同时执行一项，减少重任务争抢数据库。</td></tr>
+    <tr data-period="nov-23" data-version="v1.14.0" hidden><td class="version">v1.14.0</td><th scope="row">D11 系统运行维护</th><td class="surface">工程 / QA</td><td class="kind">新增</td><td>可从真实运行记录离线导出只读、默认脱敏的工作流仿真数据包，包含版本结构、队列与步骤耗时、回执和下游历史，供仿真与回归使用。</td></tr>
+    <tr data-period="december" data-version="UAT 33ab9b22"><td class="version">UAT 33ab9b22</td><th scope="row">A07–A08 免费试用</th><td class="surface">网页端</td><td class="kind">改进</td><td>试用分阶段采集商品资料和问答，显示实际回答进度，使用旧资料时会提示。 <a href="https://github.com/hkaift-com/AlensX/issues/2121#issuecomment-7374890778">部署回执</a></td></tr>
+    <tr data-period="december" data-version="UAT 33ab9b22"><td class="version">UAT 33ab9b22</td><th scope="row">B02 店铺授权 Workflow</th><td class="surface">管理后台</td><td class="kind">新增</td><td>已核实实际完成的失败步骤可标记成功并续跑。</td></tr>
+    <tr data-period="december" data-version="UAT 33ab9b22"><td class="version">UAT 33ab9b22</td><th scope="row">B11–B12 自动探测和历史</th><td class="surface">网页端</td><td class="kind">改进</td><td>执行启用的系统配置，可补充本轮问题并查看回答和商品提及。</td></tr>
+    <tr data-period="december" data-version="UAT 33ab9b22"><td class="version">UAT 33ab9b22</td><th scope="row">B21 任务中心 / C05 签到</th><td class="surface">网页端</td><td class="kind">改进</td><td>任务按套餐开放，刷新报告前校验积分。当天首次登录后自动签到。</td></tr>
+    <tr data-period="december" data-version="UAT c53e3953"><td class="version">UAT c53e3953</td><th scope="row">B02 店铺授权 Workflow / B13 商品诊断</th><td class="surface">网页端 / 管理后台</td><td class="kind">改进</td><td>长等待增加提醒和按步骤恢复。质量巡检记录结果，零达标时仍提交已枚举条目进行审计。 <a href="https://github.com/hkaift-com/AlensX/issues/2164#issuecomment-7470946534">部署回执</a></td></tr>
+    <tr data-period="december" data-version="UAT c53e3953"><td class="version">UAT c53e3953</td><th scope="row">B07–B08 报告 / B13 商品诊断</th><td class="surface">网页端</td><td class="kind">修复</td><td>自动选择商品后启动报告生成，按站点统一诊断象限和统计口径。</td></tr>
+    <tr data-period="december" data-version="UAT 2b463a1d"><td class="version">UAT 2b463a1d</td><th scope="row">B03、B07–B08 统一报告</th><td class="surface">网页端</td><td class="kind">新增</td><td>首页及经营洞察新增 Report Kit 只读入口，可查看授权店铺的综合、可见性和转化报告。 <a href="https://github.com/hkaift-com/AlensX/issues/2301#issuecomment-7542410967">部署回执</a></td></tr>
+    <tr data-period="december" data-version="UAT 2b463a1d"><td class="version">UAT 2b463a1d</td><th scope="row">A04–A05 注册和登录</th><td class="surface">平台共用能力</td><td class="kind">改进</td><td>大陆企业短信支持确认未发出后切换备援通道。实际送达和生产切换待验。</td></tr>
+    <tr data-period="december" data-version="UAT b64a394b"><td class="version">UAT b64a394b</td><th scope="row">B14 竞品数据 / B21 任务中心</th><td class="surface">网页端 / 管理后台</td><td class="kind">改进</td><td>竞品缺失快照可执行 Conversion 补采并分页查看记录。任务确认显示当前套餐和本次积分。 <a href="https://github.com/hkaift-com/AlensX/issues/2351#issuecomment-7573127570">部署回执</a></td></tr>
+    <tr data-period="december" data-version="UAT b64a394b"><td class="version">UAT b64a394b</td><th scope="row">新品沙盘</th><td class="surface">网页端</td><td class="kind">改进</td><td>修正只修改方案名后丢失属性和卖点的问题。生产入口关闭。</td></tr>
+    <tr data-period="december" data-version="UAT 55cc0b3a"><td class="version">UAT 55cc0b3a</td><th scope="row">B13 商品诊断 / B16 工作台</th><td class="surface">网页端</td><td class="kind">改进</td><td>按店铺、商品和站点共用审计建议，支持逐卡编辑和保存整稿快照。 <a href="https://github.com/hkaift-com/AlensX/issues/2351#issuecomment-7573248132">部署回执</a></td></tr>
+    <tr data-period="december" data-version="UAT 55cc0b3a"><td class="version">UAT 55cc0b3a</td><th scope="row">B17 发布预检 / B18 执行验证</th><td class="surface">网页端</td><td class="kind">改进</td><td>支持确认、导出和预检可发布的整稿字段，局部文案由卖家手动更新。分别查看手动和自动探测的执行验证。</td></tr>
     </tbody>
   </table>
   <p class="no-results" hidden>没有符合当前筛选条件的条目。</p>
@@ -330,20 +342,21 @@ const periods = {
     ],
     "note": "v1.12.1 于 11/24 10:12:49 在正式环境生效，店铺授权主流程当天复测通过。Chrome 2.22.3 已有内测记录。"
   },
-  "meeting": {
-    "title": "11/20–11/30 · 会议回顾",
-    "rowPeriod": "nov-23",
+  "december": {
+    "title": "12 月 · 版本发布与验收",
+    "rowPeriod": "december",
     "tags": [
-      "v1.12.1",
-      "v1.12.2",
-      "v1.13.0",
-      "v1.14.0"
+      "UAT 33ab9b22",
+      "UAT c53e3953",
+      "UAT 2b463a1d",
+      "UAT b64a394b",
+      "UAT 55cc0b3a"
     ],
     "highlights": [
-      "11/20 会后记录了四个版本，主要改进集中在付费、试用、店铺准备和后台运营。",
-      "客户可提交对公付款凭证、维护自有词库。运营可跟踪店铺准备进度，处理未完成的步骤。"
+      "本月 UAT 覆盖试用、自动探测、授权工作流恢复、统一报告和企业短信。",
+      "最新候选 55cc0b3a 补齐商品诊断与工作台的审计建议、整稿发布预检和执行验证。"
     ],
-    "note": "v1.12.1 于 11/24 10:12:49 在正式环境生效，店铺授权主流程当天复测通过。"
+    "note": "12 月暂无正式生产发布。下表记录已部署的 UAT 版本和主要变更，最新候选的业务验收待回填。"
   }
 };
 const releaseDates = {
@@ -364,7 +377,12 @@ const releaseDates = {
   "v1.12.1": "11/24",
   "v1.12.2": "11/24",
   "v1.13.0": "11/26",
-  "v1.14.0": "11/27"
+  "v1.14.0": "11/27",
+  "UAT 33ab9b22": "12/03",
+  "UAT c53e3953": "12/07",
+  "UAT 2b463a1d": "12/09",
+  "UAT b64a394b": "12/10",
+  "UAT 55cc0b3a": "12/10"
 };
 const periodLinks = [...document.querySelectorAll('[data-period-link]')];
 const periodTitle = document.querySelector('#period-title');
@@ -411,7 +429,8 @@ function applyFilters() {
 
 function showPeriod() {
   const hash = location.hash.slice(1);
-  const key = Object.hasOwn(periods, hash) ? hash : 'meeting';
+  const requestedPeriod = hash === 'meeting' ? 'nov-23' : hash;
+  const key = Object.hasOwn(periods, requestedPeriod) ? requestedPeriod : 'december';
   const period = periods[key];
   for (const link of periodLinks) {
     if (link.dataset.periodLink === key) link.setAttribute('aria-current', 'location');
