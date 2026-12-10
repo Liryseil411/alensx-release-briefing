@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Alens.X 2026 年 8 月 15 日至 11 月 30 日版本发布汇报，可按时段、版本、变更和影响范围筛选。">
+<meta name="description" content="Alens.X 当前生产和 UAT 版本状态，以及可按时段、版本、变更和影响范围筛选的正式发布历史。">
 <meta name="robots" content="noindex">
 <title>Alens.X 版本发布汇报</title>
 <style>
@@ -14,6 +14,13 @@ main { width:min(1320px,100%); padding:30px clamp(14px,3.5vw,42px) 32px; margin:
 h1 { margin:0 0 8px; font-size:clamp(22px,3vw,30px); }
 p { margin:0; }
 .context { color:#435560; line-height:1.7; font-size:14px; }
+.release-status { margin:14px 0; padding:14px 16px; border:1px solid #d9e2e5; border-radius:8px; background:#fff; }
+.release-status h2 { margin:0 0 10px; font-size:18px; }
+.release-status dl { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:10px 18px; margin:0; }
+.release-status dt { font-weight:600; }
+.release-status dd { margin:3px 0 0; }
+.release-status a { color:#16545d; text-underline-offset:.15em; }
+@media (max-width:600px) { .release-status dl { grid-template-columns:1fr; } }
 .filters { display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin:14px 0 10px; }
 .filters label { display:flex; align-items:center; gap:5px; margin-inline-start:4px; color:#435560; font-size:0.875rem; }
 select { appearance:none; padding:6px 27px 6px 11px; background-image:linear-gradient(45deg, transparent 50%, #16545d 50%),linear-gradient(135deg, #16545d 50%, transparent 50%); background-position:calc(100% - 13px) center,calc(100% - 9px) center; background-size:4px 4px; background-repeat:no-repeat; font:inherit; font-size:0.875rem; color:#16545d; border:1px solid #b6cacc; border-radius:5px; background-color:#fff; cursor:pointer; }
@@ -60,7 +67,21 @@ tbody tr:last-child td, tbody tr:last-child th { border-bottom:0; }
     <a href="./workflow.html">店铺授权 Workflow</a>
   </nav>
   <h1>Alens.X 版本发布汇报</h1>
-  <p class="context">2026 年 8 月 15 日至 11 月 30 日 · 功能编号沿用《功能全量对照》 · 当前生产版本 v1.14.0</p>
+  <section class="release-status" aria-labelledby="release-status-title">
+    <h2 id="release-status-title">当前发布状态</h2>
+    <dl>
+      <div>
+        <dt>生产版本</dt>
+        <dd><strong><a href="https://github.com/hkaift-com/AlensX/issues/2003#issuecomment-7215827270">v1.14.0</a></strong> · <time datetime="2026-11-27">11 月 27 日</time>上线</dd>
+      </div>
+      <div>
+        <dt>UAT 候选版本</dt>
+        <dd><strong><code>55cc0b3a</code></strong> · <time datetime="2026-12-10T10:50:00+08:00">12 月 10 日 10:50（香港时间）</time>已部署</dd>
+        <dd class="context">业务验收待回填，正式版号与上线日期待确认。<a href="./upcoming-2026-12-03.html">查看候选变更</a> · <a href="https://github.com/hkaift-com/AlensX/issues/2351#issuecomment-7573248132">UAT 部署回执</a></dd>
+      </div>
+    </dl>
+  </section>
+  <p class="context">正式发布历史 · 2026 年 8 月 15 日至 11 月 30 日 · 功能编号沿用《功能全量对照》</p>
   <nav class="periods" aria-label="选择发布时段">
     <a href="#aug-sep" data-period-link="aug-sep">08/15–09/30</a>
     <a href="#october" data-period-link="october">10/01–10/31</a>
@@ -68,10 +89,10 @@ tbody tr:last-child td, tbody tr:last-child th { border-bottom:0; }
     <a href="#nov-09" data-period-link="nov-09">11/09–11/15</a>
     <a href="#nov-16" data-period-link="nov-16">11/16–11/22</a>
     <a href="#nov-23" data-period-link="nov-23">11/23–11/29</a>
-    <a href="#meeting" data-period-link="meeting" aria-current="location">11/20 至今</a>
+    <a href="#meeting" data-period-link="meeting" aria-current="location">11/20–11/30</a>
   </nav>
   <section class="period" aria-labelledby="period-title">
-    <h2 id="period-title">11/20 至今 · 会议回顾</h2>
+    <h2 id="period-title">11/20–11/30 · 会议回顾</h2>
     <ul class="highlights" id="period-highlights"><li>11/20 会后记录了四个版本，主要改进集中在付费、试用、店铺准备和后台运营。</li><li>客户可提交对公付款凭证、维护自有词库。运营可跟踪店铺准备进度，处理未完成的步骤。</li></ul>
     <ul class="releases" id="period-releases" aria-label="版本与日期"><li><strong>v1.12.1</strong><span>11/24</span></li><li><strong>v1.12.2</strong><span>11/24</span></li><li><strong>v1.13.0</strong><span>11/26</span></li><li><strong>v1.14.0</strong><span>11/27</span></li></ul>
     <p class="context" id="period-note">v1.12.1 于 11/24 10:12:49 在正式环境生效，店铺授权主流程当天复测通过。</p>
@@ -310,7 +331,7 @@ const periods = {
     "note": "v1.12.1 于 11/24 10:12:49 在正式环境生效，店铺授权主流程当天复测通过。Chrome 2.22.3 已有内测记录。"
   },
   "meeting": {
-    "title": "11/20 至今 · 会议回顾",
+    "title": "11/20–11/30 · 会议回顾",
     "rowPeriod": "nov-23",
     "tags": [
       "v1.12.1",
