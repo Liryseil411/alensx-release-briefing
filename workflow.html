@@ -24,9 +24,9 @@
   <header class="workflow-header">
     <div>
       <h1 id="authorization-workflow-title">店铺授权 Workflow</h1>
-      <p class="workflow-intro">develop · 66a9b9cd0a</p>
+      <p class="workflow-intro">12 月 10 日候选版口径 · develop <code>b64a394bf3</code></p>
     </div>
-    <a class="workflow-pdf" href="./assets/authorization-workflow-a3.pdf">打开原图 PDF（单页）</a>
+    <a class="workflow-pdf" href="./assets/authorization-workflow-a3.pdf">12 月 3 日原图 PDF（A3 单页）</a>
   </header>
   <ul class="workflow-legend" aria-label="流程图图例">
     <li>从上到下阅读，同一行满足各自条件即可并行</li>
@@ -294,13 +294,13 @@
       </div>
     </section>
     <section class="workflow-stage" aria-labelledby="stage-8">
-      <h2 class="workflow-stage-title" id="stage-8">审计门槛与全店竞品</h2>
+      <h2 class="workflow-stage-title" id="stage-8">数据质量巡检与全店竞品</h2>
       <div class="workflow-row" style="--columns:2">
         <article id="step-quality" class="workflow-step" data-gate="all" data-from="probe">
-          <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">8.1</span> 审计质量门槛</button></h3>
+          <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">8.1</span> 审计数据质量巡检</button></h3>
           <p class="step-condition"><strong>全部前置</strong> 2.1 目录快照、3.1 数据、7.1 探测均就绪</p>
           <ul class="step-methods" aria-label="执行方式"><li class="method-db">查库</li></ul>
-          <p class="step-timing">逐条查 Listing 和 Customers Say。零条双达标时带警告收尾</p>
+          <p class="step-timing">逐条巡检 Listing 和 Customers Say，记录达标情况。零达标时仍审计已枚举条目</p>
           <template>
             <dl class="step-fields">
                   <div><dt>负责人</dt><dd>AlensX 后端</dd></div>
@@ -309,7 +309,7 @@
                   <div><dt>Webhook</dt><dd>无</dd></div>
                   <div><dt>前置条件</dt><dd><strong>全部前置</strong> 2.1 目录快照、3.1 数据、7.1 探测均就绪</dd></div>
             </dl>
-            <div class="step-execution"><p>等 2.1 目录快照、3.1 Conversion 和 7.1 Impression。</p><p>逐条查 Listing 和 Customers Say。</p><p>零条双达标时带警告收尾。</p></div>
+            <div class="step-execution"><p>等 2.1 目录快照、3.1 Conversion 和 7.1 Impression。</p><p>逐条巡检 Listing 和 Customers Say，记录达标情况并保留告警。</p><p>有可审计条目就提交全量条目，零达标时同样继续。没有条目时记录目录原因。<a href="https://github.com/hkaift-com/AlensX/pull/2125">口径变更</a></p></div>
           </template>
         </article>
         <article id="step-all-list" class="workflow-step" data-gate="" data-from="probe">
@@ -335,7 +335,7 @@
       <div class="workflow-row" style="--columns:3">
         <article id="step-desktop" class="workflow-step" data-gate="conditional" data-from="quality">
           <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">9.1</span> 桌面 onboarding</button></h3>
-          <p class="step-condition"><strong>条件放行</strong> 8.1 有双达标条目，且开关开启</p>
+          <p class="step-condition"><strong>条件放行</strong> 8.1 已完成，有可审计条目，且开关开启</p>
           <ul class="step-methods" aria-label="执行方式"><li class="method-api">提交 API</li><li class="method-hook">Webhook</li><li class="method-db">查库</li></ul>
           <p class="step-timing">默认关闭。开启后每 5 分钟查回执，24 小时提醒并继续等</p>
           <template>
@@ -344,7 +344,7 @@
                   <div><dt>服务器</dt><dd>192.168.2.131:8767（可独立覆盖）</dd></div>
                   <div><dt>API</dt><dd><code>POST /webhook/onboarding-ready</code></dd></div>
                   <div><dt>Webhook</dt><dd>POST <code>/internal/v1/audit-onboarding/webhook</code></dd></div>
-                  <div><dt>前置条件</dt><dd><strong>条件放行</strong> 8.1 有双达标条目，且开关开启</dd></div>
+                  <div><dt>前置条件</dt><dd><strong>条件放行</strong> 8.1 已完成，有可审计条目，且开关开启</dd></div>
             </dl>
             <div class="step-execution"><p>功能开关默认关闭。启用后每 5 分钟查本地信号，收到 deployed 放行，收到明确拒绝则失败。</p><p>明确未受理的请求由同一 job 每 15 分钟重试，直到受理。已发送或发送结果不明时继续等回调。</p><p>等待 24 小时提醒，之后每 24 小时最多提醒一次。管理员可手动完成。</p></div>
           </template>
@@ -388,7 +388,7 @@
       <div class="workflow-row" style="--columns:1">
         <article id="step-audit" class="workflow-step" data-gate="conditional" data-from="desktop">
           <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">10.1</span> 类目审计</button></h3>
-          <p class="step-condition"><strong>条件放行</strong> 8.1 有双达标条目。若开启 9.1，再等 deployed</p>
+          <p class="step-condition"><strong>条件放行</strong> 8.1 已完成且有可审计条目。启用 9.1 时等回执确认</p>
           <ul class="step-methods" aria-label="执行方式"><li class="method-api">提交 / 查 API</li><li class="method-hook">Webhook</li><li class="method-db">查库</li></ul>
           <p class="step-timing">202 后等回执。30 分钟无回调则查 API，间隔至少 5 分钟，最长 6 小时</p>
           <template>
@@ -397,9 +397,9 @@
                   <div><dt>服务器</dt><dd>192.168.2.131:8767</dd></div>
                   <div><dt>API</dt><dd><code>POST /profile</code><br><code>GET /job/{job_id}（异步批次）</code></dd></div>
                   <div><dt>Webhook</dt><dd>POST <code>/internal/v1/audit-batches/webhook</code></dd></div>
-                  <div><dt>前置条件</dt><dd><strong>条件放行</strong> 8.1 有双达标条目。若开启 9.1，再等 deployed</dd></div>
+                  <div><dt>前置条件</dt><dd><strong>条件放行</strong> 8.1 已完成且有可审计条目。启用 9.1 时等回执确认</dd></div>
             </dl>
-            <div class="step-execution"><p>默认 50 个 ASIN 一片，200 直接存结果。</p><p>202 等回执，30 分钟无回调后查 API。</p><p>同一批次间隔至少 5 分钟，最长 6 小时。</p><p>在途限额等 5 秒额外短重试 1 次。</p><p>无 job ID 的待投批次约每 60 秒按原快照补投。</p><p>重派前查库。低于 80% 重跑全量，80% 至不足 100% 补缺，100% 收口。</p></div>
+            <div class="step-execution"><p>对 8.1 枚举的全量条目发起审计。默认 50 个 ASIN 一片，200 直接存结果。</p><p>202 等回执，30 分钟无回调后查 API。</p><p>同一批次间隔至少 5 分钟，最长 6 小时。</p><p>在途限额等 5 秒额外短重试 1 次。</p><p>无 job ID 的待投批次约每 60 秒按原快照补投。</p><p>重派前查库。低于 80% 重跑全量，80% 至不足 100% 补缺，100% 收口。</p></div>
           </template>
         </article>
       </div>

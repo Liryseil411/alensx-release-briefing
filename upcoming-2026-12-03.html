@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Alens.X 12 月 3 日候选版本的主要变化和验收进度。">
+<meta name="description" content="Alens.X 候选版变化、12 月 3 日验收记录及 12 月 10 日增量补测状态。">
 <meta name="robots" content="noindex">
-<title>12 月 3 日候选版本 · Alens.X</title>
+<title>12 月 10 日候选版本进度 · Alens.X</title>
 <link rel="stylesheet" href="./plan-navigation.css">
 <style>
 :root {
@@ -122,16 +122,16 @@ h3 { font-size:1.025rem; line-height:1.5; }
 <main>
   <header class="release-header">
     <p class="release-label">即将上线</p>
-    <h1>Alens.X 2026 年 12 月 3 日候选版本</h1>
-    <p class="lead">本轮重点是让免费试用进度更清楚、自动探测更容易发起，并让店铺准备流程在异常后可恢复。</p>
+    <h1>Alens.X 2026 年 12 月 10 日候选版本进度</h1>
+    <p class="lead">本轮增量涉及统一报告、竞品补采、诊断与探测历史，以及管理后台。免费试用和店铺准备流程继续纳入验收。</p>
     <dl class="release-facts">
       <div>
         <dt>当前生产版本</dt>
         <dd><a href="./">v1.14.0</a></dd>
       </div>
       <div>
-        <dt>候选版状态</dt>
-        <dd>已部署 UAT，验收进行中</dd>
+        <dt>本轮 UAT 目标</dt>
+        <dd><a href="https://github.com/hkaift-com/AlensX/issues/2351"><code>b64a394bf3</code></a> · 待部署回执</dd>
       </div>
       <div>
         <dt>正式版本号与上线日期</dt>
@@ -149,11 +149,11 @@ h3 { font-size:1.025rem; line-height:1.5; }
       </li>
       <li>
         <h3>自动探测</h3>
-        <p>可直接启动自动探测，也可在发起前补充想问的问题。结果页可回看本轮补充题对应的回答和商品提及状态。</p>
+        <p>自动探测运行启用的系统配置，发起前可补充问题。历史整轮已包含补充题，可回看回答及商品提及状态。</p>
       </li>
       <li>
         <h3>商品诊断</h3>
-        <p>在象限定位查看数据质量摘要，一键跳转到已筛选的诊断总览。查看历史审计时可辨认原审计日期。</p>
+        <p>按站点查看诊断象限和数据质量摘要，单列等待验证。历史诊断沿用所引用审计的日期和象限。</p>
       </li>
       <li>
         <h3>经营洞察</h3>
@@ -161,11 +161,19 @@ h3 { font-size:1.025rem; line-height:1.5; }
       </li>
       <li>
         <h3>任务中心</h3>
-        <p>刷新客户报告前可查看是否免费或需要多少积分。免费次数用完且积分不足时，确认框会提示。</p>
+        <p>按套餐开放任务。刷新客户报告前会显示当前套餐和本次积分，免费时明确显示 0 积分，付费且余额不足时拦截。</p>
       </li>
       <li>
         <h3>登录与签到</h3>
-        <p>登录页更清楚地展示手机和邮箱验证码方式，以及注册、激活入口。登录后可从首页直接签到。</p>
+        <p>登录页补齐验证码、注册和激活入口。当天首次登录后自动签到，每日加 10 积分，连续每满 7 天额外加 20 积分。</p>
+      </li>
+      <li>
+        <h3>统一报告</h3>
+        <p>从首页和经营洞察进入，只读查看授权店铺的综合、AI 可见性和转化报告。实际可读性待 UAT 签收，生产入口待验收后启用。</p>
+      </li>
+      <li>
+        <h3>新品沙盘</h3>
+        <p>纳入 UAT 验收，检查编辑方案和回看结果。生产入口关闭，开放时间待确认。</p>
       </li>
     </ul>
   </section>
@@ -175,15 +183,23 @@ h3 { font-size:1.025rem; line-height:1.5; }
     <ul class="release-items" role="list">
       <li>
         <h3>店铺授权 Workflow</h3>
-        <p>分别追踪目录、探测和竞品进度。如果某个步骤显示失败但已核实实际完成，运营可将该步骤标记为成功，让后续步骤继续。</p>
+        <p>分别追踪目录、探测和竞品进度。已核实实际完成的失败步骤可标记成功并续跑。商品质量巡检继续记录结果，有可审计条目即可进入审计。</p>
       </li>
       <li>
         <h3>任务队列</h3>
         <p>管理端可查看各服务的待运行任务、等待时间和生效限额。</p>
       </li>
       <li>
+        <h3>竞品数据获取</h3>
+        <p>后台按商品和站点跟踪竞品，可对缺少快照的已收录竞品执行 Conversion 补采并分页查看记录。</p>
+      </li>
+      <li>
+        <h3>企业短信</h3>
+        <p>已合入大陆企业短信，确认未发出时才切换备援通道。真机送达、备援和生产配置切换待签收。</p>
+      </li>
+      <li>
         <h3>LLM 平台</h3>
-        <p>在同一入口切换「模型与密钥」和「用量与成本」。</p>
+        <p>在同一入口切换「模型与密钥」和「用量与成本」，查看模型用量、成本趋势及逐日明细。</p>
       </li>
       <li>
         <h3>ChatGPT 插件</h3>
@@ -194,7 +210,8 @@ h3 { font-size:1.025rem; line-height:1.5; }
 
   <section class="verification" aria-labelledby="verification-title">
     <h2 id="verification-title">验收进度</h2>
-    <p>已验证卖家登录与会话、诊断质量筛选、销量环比和报告刷新报价。免费试用、自动探测完整流程、管理端及插件仍在补验，小透与经营洞察页面的数据一致性需复测。</p>
+    <p><strong>12 月 3 日 UAT 记录</strong>　已验证卖家登录与会话、诊断质量筛选、销量环比和报告刷新报价。免费试用、自动探测完整流程、管理端及插件尚需补验，小透与经营洞察页面的数据一致性需复测。<a href="https://github.com/hkaift-com/AlensX/issues/2121">原测试单</a></p>
+    <p><strong>12 月 10 日增量补测</strong>　目标已选定。自动部署跳过，待实际部署和本轮验收回执。补测关注统一报告、企业短信、竞品补采、新品沙盘可见性和独立插件。<a href="https://github.com/hkaift-com/AlensX/issues/2351">本轮测试单</a></p>
   </section>
 </main>
 </body>
