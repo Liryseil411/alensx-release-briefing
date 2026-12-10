@@ -117,7 +117,33 @@
   white-space: nowrap;
 }
 
-.requirements-view .requirements-reset { margin-inline-start: auto; }
+.requirements-status-options,
+.requirements-filter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.requirements-filter-actions { margin-inline-start: auto; }
+.requirements-view .requirements-reset[aria-expanded="true"] { color: var(--accent); }
+.requirements-extra-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,140px),1fr));
+  gap: 8px 10px;
+  padding: 2px 18px 12px;
+}
+.requirements-option { display: grid; gap: 2px; color: var(--muted); font-size: .8125rem; }
+.requirements-option select {
+  width: 100%;
+  min-height: 34px;
+  padding: 3px 7px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
 .requirements-view :is(.requirements-reset, .requirement-disclosure):hover,
 .requirements-view .requirement-disclosure[aria-expanded="true"] {
   background: var(--accent-surface);
@@ -149,6 +175,29 @@
 .requirement-copy h4 { margin: 0; font-size: .9375rem; line-height: 1.4; font-weight: 650; }
 .requirement-action { margin: 3px 0 0; color: var(--muted); font-size: .875rem; line-height: 1.55; }
 .requirement-category-tag { display: inline-block; margin-inline-start: 8px; color: var(--muted); font-size: .8rem; font-weight: 500; }
+
+.requirement-owner-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: 2px 5px;
+  margin-inline-start: 7px;
+  font-size: .78rem;
+  font-weight: 500;
+}
+.requirement-owner-tag {
+  display: inline-block;
+  padding-inline: 4px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.requirement-owner-tag[data-owner-kind="downstream"] {
+  border-color: transparent;
+  background: var(--accent-surface);
+  color: var(--accent);
+}
 
 .requirement-item-side, .requirement-links {
   display: flex;
@@ -185,6 +234,23 @@
 
 .requirements-view [hidden] { display: none; }
 
+.todo-plan-details {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  scroll-margin-top: 14px;
+}
+.todo-plan-details > summary { padding-block: 2px; }
+.todo-plan-body { display: grid; gap: 16px; padding: 10px 0 3px; }
+.todo-plan-stage { display: grid; gap: 9px; min-width: 0; }
+.todo-plan-stage > h3 { font-size: 1rem; }
+.todo-plan-stage > .button { justify-self: start; }
+.todo-plan-entry { padding-top: 8px; border-top: 1px solid var(--border); overflow-wrap: anywhere; }
+.todo-plan-entry h4, .todo-plan-entry p, .todo-plan-entry ul { margin-block: 3px; }
+.todo-plan-entry ul { padding-inline-start: 20px; }
+.todo-plan-entry h4 { font-size: .9rem; }
+
 @media (max-width: 720px) {
   .requirements-view { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .requirements-categories {
@@ -200,6 +266,7 @@
   .requirements-heading { padding: 10px 11px 8px; gap: 6px; }
   .requirements-search { flex-basis: 100%; }
   .requirement-statuses { padding-inline: 9px; }
+  .requirements-extra-filters { padding-inline: 11px; }
   .requirement-status-group h3, .requirement-item, .requirements-empty { padding-inline: 11px; }
   .requirement-item-line { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .requirement-item-side { justify-content: start; max-width: none; }
