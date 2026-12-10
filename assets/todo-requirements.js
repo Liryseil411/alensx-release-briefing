@@ -2,15 +2,17 @@
   'use strict';
 
   const categories = [
-    ['product', '产品功能需求'],
-    ['security', '安全与合规需求'],
-    ['optimization', '性能与稳定性优化'],
+    ['', '全部需求'],
+    ['product', '产品功能需求', '产品功能'],
+    ['security', '安全与合规需求', '安全与合规'],
+    ['optimization', '性能与稳定性优化', '性能与稳定性'],
     ['bug', '缺陷修复'],
     ['release', '发布与验收'],
     ['operations', '运营与流程'],
   ];
-
+  const categoryNames = new Map(categories);
   const issueStates = [
+    ['', '全部'],
     ['tracked', '已有 Issue'],
     ['unfiled', '未开单'],
   ];
@@ -22,15 +24,22 @@
     return node;
   }
 
-  function selectField(label, allLabel, options) {
-    const field = element('label', label, 'requirements-field');
-    const input = element('select', '', 'requirements-control');
-    input.add(new Option(allLabel, ''));
-    for (const [key, name] of options) {
-      input.add(new Option(name, key));
-    }
-    field.append(input);
-    return { field, input };
+  function filterButtons(container, options, buttonClass, countClass, select) {
+    const controls = options.map(([value, name, shortName]) => {
+      const button = element('button', '', buttonClass);
+      const count = element('span', '', countClass);
+      button.type = 'button';
+      button.append(element('span', shortName ?? name), count);
+      button.addEventListener('click', () => select(value));
+      container.append(button);
+      return { value, button, count };
+    });
+    return (active, totals) => {
+      for (const { value, button, count } of controls) {
+        button.setAttribute('aria-pressed', String(value === active));
+        count.textContent = totals.get(value) ?? 0;
+      }
+    };
   }
 
   function linkTo(label, href) {
@@ -47,8 +56,9 @@
     const related = (record.links ?? []).filter(([, href]) => !issueUrls.has(href));
     if (!context && !expected && !related.length) return null;
 
-    const panel = element('details', '', 'requirement-detail');
-    panel.append(element('summary', '背景与验收'));
+    const panel = element('div', '', 'requirement-detail-panel');
+    panel.id = 'requirement-detail-' + item.id;
+    panel.hidden = true;
     if (context) panel.append(element('p', context));
     if (expected) {
       const result = element('p');
@@ -63,24 +73,47 @@
     return panel;
   }
 
-  function displayItem(item) {
+  function displayItem(item, showCategory) {
     const li = element('li', '', 'requirement-item');
     li.dataset.requirementId = item.id;
-    li.dataset.requirementStatus = item.issues.length ? 'tracked' : 'unfiled';
+    li.dataset.requirementStatus = item.status;
 
-    const header = element('div', '', 'requirement-item-header');
-    header.append(element('h5', item.title));
+    const line = element('div', '', 'requirement-item-line');
+    const copy = element('div', '', 'requirement-copy');
+    const title = element('h4', item.title);
+    if (showCategory) {
+      title.append(element('span', categoryNames.get(item.group), 'requirement-category-tag'));
+    }
+    copy.append(title, element('p', item.action, 'requirement-action'));
+
+    const side = element('div', '', 'requirement-item-side');
     const identifiers = element('div', '', 'requirement-links');
     if (item.issues.length) {
       for (const [label, href] of item.issues) identifiers.append(linkTo(label, href));
     } else {
       identifiers.append(element('span', item.label, 'secondary'));
     }
-    header.append(identifiers);
-    li.append(header, element('p', item.action, 'requirement-action'));
+    side.append(identifiers);
+    line.append(copy, side);
+    li.append(line);
 
     const details = displayDetails(item);
-    if (details) li.append(details);
+    if (details) {
+      const disclose = element('button', '详情', 'requirement-disclosure');
+      disclose.type = 'button';
+      disclose.setAttribute('aria-controls', details.id);
+      disclose.setAttribute('aria-expanded', 'false');
+      disclose.setAttribute('aria-label', '详情 · ' + item.title);
+      disclose.addEventListener('click', () => {
+        const open = details.hidden;
+        details.hidden = !open;
+        disclose.textContent = open ? '收起' : '详情';
+        disclose.setAttribute('aria-expanded', String(open));
+        disclose.setAttribute('aria-label', disclose.textContent + ' · ' + item.title);
+      });
+      side.append(disclose);
+      li.append(details);
+    }
     return li;
   }
 
@@ -88,90 +121,123 @@
     return text.trim().replaceAll('#', '').toLowerCase();
   }
 
-  function mount(root, records) {
-    if (!root) return;
-
+  function requirementItems(records) {
     const definitions = JSON.parse(document.querySelector('#requirement-data').textContent);
     const catalog = new Map(records.filter(record => !record.history).map(record => [record.id, record]));
-    const items = definitions.filter(definition => catalog.has(definition.id)).map(definition => {
+    return definitions.filter(definition => catalog.has(definition.id)).map(definition => {
       const record = catalog.get(definition.id);
       const issues = definition.issues ?? (record.href ? [[record.label, record.href]] : []);
+      const title = definition.title ?? record.title;
       return {
         ...definition,
         record,
         issues,
-        title: definition.title ?? record.title,
+        title,
         label: record.label,
+        status: issues.length ? 'tracked' : 'unfiled',
         search: keyword([
-          definition.id, definition.title ?? record.title, record.label,
+          definition.id, title, record.label, categoryNames.get(definition.group),
           definition.action, definition.detail ?? record.detail ?? '', ...issues.flat(),
         ].join(' ')),
       };
     });
+  }
 
-    const header = element('h2', '需求清单');
-    const filters = element('div', '', 'requirements-filters');
-    const category = selectField('需求类型', '全部类型', categories);
-    const status = selectField('开单状态', '全部状态', issueStates);
-    const searchField = element('label', '查编号或需求关键词', 'requirements-field');
-    const search = element('input', '', 'requirements-control');
+  function mount(root, records) {
+    if (!root) return;
+
+    const items = requirementItems(records);
+    const categoryCounts = new Map([['', items.length]]);
+    for (const item of items) {
+      categoryCounts.set(item.group, (categoryCounts.get(item.group) ?? 0) + 1);
+    }
+    let category = 'product';
+    let status = '';
+    let term = '';
+
+    const categoryRail = element('nav', '', 'requirements-categories');
+    categoryRail.setAttribute('aria-label', '需求分类');
+    const showCategoryCounts = filterButtons(
+      categoryRail, categories, 'requirements-category', 'requirements-category-count',
+      value => {
+        category = value;
+        updateResults();
+      },
+    );
+
+    const main = element('section', '', 'requirements-main');
+    const heading = element('header', '', 'requirements-heading');
+    const title = element('h2');
+    title.id = 'requirements-heading';
+    main.setAttribute('aria-labelledby', title.id);
+    const searchField = element('label', '', 'requirements-search');
+    searchField.append(element('span', '搜索编号或关键词', 'requirements-sr-only'));
+    const search = element('input');
     search.type = 'search';
-    search.placeholder = '例如 2312、官网、积分';
+    search.placeholder = '搜索编号或关键词';
     searchField.append(search);
+    heading.append(title, searchField);
 
-    const clear = element('button', '清除需求筛选', 'button');
-    clear.type = 'button';
-    filters.append(category.field, status.field, searchField, clear);
+    const filters = element('div', '', 'requirement-statuses');
+    filters.setAttribute('role', 'group');
+    filters.setAttribute('aria-label', '开单状态');
+    const showStatusCounts = filterButtons(
+      filters, issueStates, 'requirements-status', 'requirements-status-count',
+      value => {
+        status = value;
+        updateResults();
+      },
+    );
+    const reset = element('button', '清除筛选', 'requirements-reset');
+    reset.type = 'button';
+    filters.append(reset);
 
-    const counts = element('p', '', 'requirements-count secondary');
+    const counts = element('p', '', 'requirements-sr-only');
     counts.setAttribute('role', 'status');
     const results = element('div', '', 'requirement-groups');
-    root.replaceChildren(header, filters, counts, results);
+    main.append(heading, filters, counts, results);
+    root.replaceChildren(categoryRail, main);
 
     function updateResults() {
-      const term = keyword(search.value);
-      const visible = items.filter(item => (
-        (!category.input.value || item.group === category.input.value) &&
-        (!status.input.value || (item.issues.length ? 'tracked' : 'unfiled') === status.input.value) &&
-        (!term || item.search.includes(term))
-      ));
-      const filed = visible.filter(item => item.issues.length).length;
-      counts.textContent = '显示 ' + visible.length + ' / ' + items.length + ' 条 · 已有 Issue ' + filed + ' · 未开单 ' + (visible.length - filed);
+      showCategoryCounts(category, categoryCounts);
+      title.textContent = categoryNames.get(category);
+      const matches = items.filter(item => (!category || item.group === category) && (!term || item.search.includes(term)));
+      const tracked = matches.filter(item => item.status === 'tracked');
+      const unfiled = matches.filter(item => item.status === 'unfiled');
+      showStatusCounts(status, new Map([['', matches.length], ['tracked', tracked.length], ['unfiled', unfiled.length]]));
+      reset.hidden = !status && !term;
 
       const content = document.createDocumentFragment();
-      for (const [key, name] of categories) {
-        const inCategory = visible.filter(item => item.group === key);
-        if (!inCategory.length) continue;
+      let visible = 0;
+      for (const [key, name] of issueStates.slice(1)) {
+        const inState = key === 'tracked' ? tracked : unfiled;
+        if ((status && status !== key) || !inState.length) continue;
 
-        const section = element('section', '', 'requirement-group');
-        section.dataset.requirementGroup = key;
-        section.append(element('h3', name + ' · ' + inCategory.length + ' 条'));
-
-        for (const [state, label] of issueStates) {
-          const inState = inCategory.filter(item => Boolean(item.issues.length) === (state === 'tracked'));
-          if (!inState.length) continue;
-
-          const block = element('div', '', 'requirement-status-group');
-          block.append(element('h4', label + ' · ' + inState.length + ' 条'));
-          const list = element('ul', '', 'requirement-items');
-          list.append(...inState.map(displayItem));
-          block.append(list);
-          section.append(block);
-        }
+        const section = element('section', '', 'requirement-status-group');
+        const list = element('ul', '', 'requirement-items');
+        list.append(...inState.map(item => displayItem(item, !category)));
+        section.append(element('h3', name), list);
         content.append(section);
+        visible += inState.length;
       }
-      if (!visible.length) content.append(element('p', '没有符合筛选条件的需求。', 'secondary'));
+      if (!visible) content.append(element('p', '没有符合筛选条件的需求。', 'requirements-empty'));
+      counts.textContent = '显示 ' + visible + ' 项需求';
       results.replaceChildren(content);
     }
 
-    category.input.addEventListener('change', updateResults);
-    status.input.addEventListener('change', updateResults);
-    search.addEventListener('input', updateResults);
-    clear.addEventListener('click', () => {
-      category.input.value = '';
-      status.input.value = '';
+    search.addEventListener('input', () => {
+      const nextTerm = keyword(search.value);
+      if (!term && nextTerm) category = '';
+      term = nextTerm;
+      updateResults();
+    });
+    reset.addEventListener('click', () => {
+      category = 'product';
+      status = '';
+      term = '';
       search.value = '';
       updateResults();
+      search.focus();
     });
     updateResults();
   }
