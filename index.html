@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Alens.X 当前生产和 UAT 版本状态，以及可按时段、版本、变更和影响范围筛选的发布与验收记录。">
 <meta name="robots" content="noindex">
-<title>Alens.X 版本发布汇报</title>
+<title>版本记录 · Alens.X</title>
 <style>
 :root { color-scheme: light; font-family: "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif; color:#17252e; background:#f6f8f9; }
 * { box-sizing:border-box; }
@@ -37,11 +37,6 @@ tbody tr:last-child td, tbody tr:last-child th { border-bottom:0; }
 .version { color:#435560; }
 .surface { width:13%; }
 @media print { .site-nav,.periods,.filters { display:none; } .table-wrap { max-height:none; overflow:visible; } table { min-width:0; } thead th { position:static; } tr { break-inside:avoid; } }
-.site-nav { display:flex; flex-wrap:wrap; gap:8px; padding:0 0 14px; margin:0 0 18px; border-bottom:1px solid #d9e2e5; }
-.site-nav a { display:inline-flex; align-items:center; min-height:40px; padding:6px 13px; border:1px solid #b6cacc; border-radius:6px; color:#16545d; background:#fff; font-size:.9375rem; font-weight:600; text-decoration:none; }
-.site-nav a:hover { background:#eef6f5; }
-.site-nav a[aria-current="page"] { background:#16545d; color:#fff; border-color:#16545d; }
-.site-nav a:focus-visible { outline:2px solid #16545d; outline-offset:2px; }
 .periods { display:flex; flex-wrap:wrap; gap:6px; margin:17px 0 16px; }
 .periods a { display:block; padding:7px 10px; border:1px solid #b6cacc; border-radius:5px; color:#16545d; background:#fff; font-size:0.875rem; text-decoration:none; }
 .periods a[aria-current="location"] { background:#16545d; color:#fff; border-color:#16545d; }
@@ -56,19 +51,27 @@ tbody tr:last-child td, tbody tr:last-child th { border-bottom:0; }
 #period-note { margin-top:8px; }
 @media (max-width:700px) { .periods a:last-child { margin-inline-start:0; } }
 </style>
+<link rel="stylesheet" href="./plan-navigation.css?v=5">
+<script defer src="./assets/briefing.js?v=5"></script>
 </head>
-<body>
+<body class="p-index">
+<header class="mast"><div class="mast-inner">
+    <a class="brand" href="./features.html" aria-label="Alens.X 功能清单">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M1 28 13.8 4h6.9L8 28zM19.6 12.5 28 28h-7l-4.9-9.1z"/><path fill="#42b79c" d="M22.8 4h7.1l-6.2 11.6-3.5-6.5z"/></svg>Alens.X</a>
+    <nav class="tabs" aria-label="网站导航">
+      <a href="./features.html">功能清单</a>
+      <a href="./todo.html">待办事项</a>
+      <a href="./upcoming-2026-12-03.html">即将上线</a>
+      <a href="./" aria-current="page">版本记录</a>
+      <a href="./incidents.html">生产事故</a>
+      <a href="./workflow.html">授权流程</a>
+    </nav>
+
+  </div></header>
 <main>
-  <nav class="site-nav" aria-label="网站导航">
-    <a href="./features.html">功能与计划</a>
-    <a href="./upcoming-2026-12-03.html">即将上线</a>
-    <a href="./" aria-current="page">版本发布</a>
-    <a href="./incidents.html">生产事故</a>
-    <a href="./workflow.html">店铺授权 Workflow</a>
-  </nav>
-  <h1>Alens.X 版本发布汇报</h1>
+  <h1 class="sr">版本记录</h1>
   <section class="release-status" aria-labelledby="release-status-title">
-    <h2 id="release-status-title">当前发布状态</h2>
+    <h2 class="sr" id="release-status-title">当前发布状态</h2>
     <dl>
       <div>
         <dt>生产版本</dt>
@@ -82,30 +85,44 @@ tbody tr:last-child td, tbody tr:last-child th { border-bottom:0; }
       </div>
     </dl>
   </section>
-  <p class="context">发布与验收记录 · 2026 年 8 月至 12 月 · 功能编号沿用《功能全量对照》</p>
+  <div class="history-layout">
+  <aside class="period-rail">
+    <h2>2026 年</h2>
   <nav class="periods" aria-label="选择发布时段">
-    <a href="#aug-sep" data-period-link="aug-sep">08/15–09/30</a>
-    <a href="#october" data-period-link="october">10/01–10/31</a>
-    <a href="#nov-01" data-period-link="nov-01">11/01–11/08</a>
-    <a href="#nov-09" data-period-link="nov-09">11/09–11/15</a>
-    <a href="#nov-16" data-period-link="nov-16">11/16–11/22</a>
-    <a href="#nov-23" data-period-link="nov-23">11/23–11/29</a>
-    <a href="#dec-01" data-period-link="dec-01">12/01–12/13</a>
-    <a href="#dec-14" data-period-link="dec-14">12/14–12/17</a>
     <a href="#december" data-period-link="december" aria-current="location">12 月全部</a>
+    <a href="#dec-14" data-period-link="dec-14">12/14–12/17</a>
+    <a href="#dec-01" data-period-link="dec-01">12/01–12/13</a>
+    <a href="#nov-23" data-period-link="nov-23">11/23–11/29</a>
+    <a href="#nov-16" data-period-link="nov-16">11/16–11/22</a>
+    <a href="#nov-09" data-period-link="nov-09">11/09–11/15</a>
+    <a href="#nov-01" data-period-link="nov-01">11/01–11/08</a>
+    <a href="#october" data-period-link="october">10/01–10/31</a>
+    <a href="#aug-sep" data-period-link="aug-sep">08/15–09/30</a>
   </nav>
+    <h3>版本与部署日</h3>
+    <ul class="releases" id="period-releases" aria-label="版本与日期"><li><strong>UAT 30159806</strong><span>12/17</span></li><li><strong>UAT f5c415cd</strong><span>12/17</span></li><li><strong>热修 644f4a62</strong><span>12/16</span></li><li><strong>v1.15.2</strong><span>12/14</span></li><li><strong>v1.15.1</strong><span>12/11</span></li><li><strong>v1.15.0</strong><span>12/10</span></li><li><strong>UAT 55cc0b3a</strong><span>12/10</span></li><li><strong>UAT b64a394b</strong><span>12/10</span></li><li><strong>UAT 2b463a1d</strong><span>12/09</span></li><li><strong>UAT c53e3953</strong><span>12/07</span></li><li><strong>UAT 33ab9b22</strong><span>12/03</span></li></ul>
+  </aside>
+  <div class="log-main">
   <section class="period" aria-labelledby="period-title">
     <h2 id="period-title">12 月 · 版本发布与验收</h2>
     <ul class="highlights" id="period-highlights"><li>12 月 10 日上线 v1.15.0，商品诊断与工作台共用修复建议，支持整稿预检和执行验证。</li><li>12 月 11 日和 14 日两次修复免费试用，16 日加快大店经营洞察的加载、翻页与评分排序。</li><li>12 月 17 日两轮 UAT 重点验证工作台分批发布、报告、探测和访问权限。</li></ul>
-    <ul class="releases" id="period-releases" aria-label="版本与日期"><li><strong>UAT 30159806</strong><span>12/17</span></li><li><strong>UAT f5c415cd</strong><span>12/17</span></li><li><strong>热修 644f4a62</strong><span>12/16</span></li><li><strong>v1.15.2</strong><span>12/14</span></li><li><strong>v1.15.1</strong><span>12/11</span></li><li><strong>v1.15.0</strong><span>12/10</span></li><li><strong>UAT 55cc0b3a</strong><span>12/10</span></li><li><strong>UAT b64a394b</strong><span>12/10</span></li><li><strong>UAT 2b463a1d</strong><span>12/09</span></li><li><strong>UAT c53e3953</strong><span>12/07</span></li><li><strong>UAT 33ab9b22</strong><span>12/03</span></li></ul>
+    <details class="period-more"><summary>记录说明</summary>
+    <p class="context">发布与验收记录 · 2026 年 8 月至 12 月 · 功能编号沿用《功能全量对照》</p>
     <p class="context" id="period-note">日期按香港时间的实际部署日列出。v1.15.2 于 12 月 15 日补打标签，16 日热修没有新版本号。UAT 记录单独列示。</p>
+    </details>
   </section>
   <div class="filters" role="group" aria-label="筛选发布功能">
     <label>版本 <select id="version-filter"><option value="">全部版本</option></select></label>
     <label>变更 <select id="change-filter"><option value="">全部变更</option></select></label>
     <label>影响范围 <select id="surface-filter"><option value="">全部范围</option></select></label>
+    <button id="reset-log" hidden type="button" class="link-button">清除筛选</button>
     <output id="results-count" aria-live="polite">显示 39 / 39 项</output>
+    <div class="seg" role="group" aria-label="显示方式">
+      <button type="button" aria-pressed="true" id="log-view">时间线</button>
+      <button type="button" aria-pressed="false" id="table-view">对照表</button>
+    </div>
   </div>
+  <div id="timeline" hidden></div>
   <div class="table-wrap" tabindex="0" role="region" aria-label="版本功能对照">
   <table>
     <thead><tr><th scope="col">版本或日期</th><th scope="col">功能</th><th scope="col">影响范围</th><th scope="col">变更</th><th scope="col">本期变化</th></tr></thead>
@@ -281,8 +298,9 @@ tbody tr:last-child td, tbody tr:last-child th { border-bottom:0; }
     <tr data-period="december" data-version="UAT 55cc0b3a"><td class="version">UAT 55cc0b3a</td><th scope="row">B17 发布预检 / B18 执行验证</th><td class="surface">网页端</td><td class="kind">改进</td><td>支持确认、导出和预检可发布的整稿字段，局部文案由卖家手动更新。分别查看手动和自动探测的执行验证。</td></tr>
     </tbody>
   </table>
-  <p class="no-results" hidden>没有符合当前筛选条件的条目。</p>
   </div>
+  <p class="no-results" hidden>没有符合当前筛选条件的条目。</p>
+  </div></div>
 </main>
 <script>
 const periods = {
@@ -480,6 +498,74 @@ for (const surface of new Set(rows.flatMap(row => row.surfaces))) {
 }
 
 let activeRows = [];
+let tableMode = false;
+const timeline = document.getElementById('timeline');
+const logButton = document.getElementById('log-view');
+const tableButton = document.getElementById('table-view');
+const resetLog = document.getElementById('reset-log');
+
+function buildTimeline() {
+  const groups = new Map();
+  for (const {element, versions, kind} of activeRows) {
+    if (element.hidden) continue;
+    const label = versionFilter.value || versions.join(' · ');
+    if (!groups.has(label)) groups.set(label, []);
+    groups.get(label).push({element, kind, versions});
+  }
+  const fragment = document.createDocumentFragment();
+  function dateOf(label) {
+    return label.split(' · ').map(tag => releaseDates[tag] || tag.match(/^\d\d\/\d\d/)?.[0] || '').sort().pop();
+  }
+  for (const [label, items] of [...groups].sort(([a],[b]) => dateOf(b).localeCompare(dateOf(a)))) {
+    const section = document.createElement('section');
+    section.className = 'log-section';
+    const heading = document.createElement('h3');
+    const type = document.createElement('span');
+    const date = document.createElement('time');
+    type.textContent = label.startsWith('UAT') ? '验收' : label.startsWith('热修') ? '热修' :
+      /^v[0-9]/.test(label) ? '正式版' : '记录';
+    type.className = 'kind-label';
+    type.dataset.type = type.textContent;
+    date.textContent = releaseDates[label] || '';
+    heading.append(type, label, date);
+    section.append(heading);
+    for (const {element, kind, versions} of items) {
+      const row = document.createElement('article');
+      const title = document.createElement('h4');
+      const meta = document.createElement('span');
+      meta.className = 'log-meta';
+      meta.textContent = kind + ' · ' + element.cells[2].textContent +
+        (versionFilter.value && versions.length > 1 ? ' · ' + versions.join(' / ') : '');
+      title.append(element.cells[1].textContent, meta);
+      const text = document.createElement('p');
+      text.append(...element.cells[4].cloneNode(true).childNodes);
+      row.append(title, text);
+      section.append(row);
+    }
+    fragment.append(section);
+  }
+  timeline.replaceChildren(fragment);
+}
+function displayLog(asTable) {
+  tableMode = asTable;
+  table.hidden = !asTable;
+  timeline.hidden = asTable;
+  logButton.setAttribute('aria-pressed', String(!asTable));
+  tableButton.setAttribute('aria-pressed', String(asTable));
+}
+logButton.onclick = () => displayLog(false);
+tableButton.onclick = () => displayLog(true);
+resetLog.onclick = () => {
+  versionFilter.value = changeFilter.value = surfaceFilter.value = '';
+  applyFilters();
+};
+periodReleases.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  versionFilter.value = versionFilter.value === button.value ? '' : button.value;
+  applyFilters();
+});
+displayLog(false);
 
 function applyFilters() {
   let visible = 0;
@@ -493,6 +579,11 @@ function applyFilters() {
   count.value = '显示 ' + visible + ' / ' + activeRows.length + ' 项';
   noResults.hidden = visible > 0;
   table.scrollTop = 0;
+  resetLog.hidden = !(versionFilter.value || changeFilter.value || surfaceFilter.value);
+  for (const button of periodReleases.querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button.value === versionFilter.value));
+  }
+  buildTimeline();
 }
 
 function showPeriod() {
@@ -517,7 +608,11 @@ function showPeriod() {
     version.textContent = tag;
     const date = document.createElement('span');
     date.textContent = releaseDates[tag];
-    item.append(version, date);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.value = tag;
+    button.append(version, date);
+    item.append(button);
     return item;
   }));
   periodNote.textContent = period.note;
@@ -528,11 +623,13 @@ function showPeriod() {
   for (const row of rows) {
     if (!activeRows.includes(row)) row.element.hidden = true;
   }
-  const previousVersion = versionFilter.value;
   const available = new Set(activeRows.flatMap(row => row.versions));
   const orderedVersions = [...new Set([...period.tags, ...available])].filter(version => available.has(version));
   versionFilter.replaceChildren(new Option('全部版本', ''), ...orderedVersions.map(version => new Option(version, version)));
-  versionFilter.value = available.has(previousVersion) ? previousVersion : '';
+  versionFilter.value = '';
+  for (const button of periodReleases.querySelectorAll('button')) {
+    button.disabled = !available.has(button.value);
+  }
   applyFilters();
 }
 

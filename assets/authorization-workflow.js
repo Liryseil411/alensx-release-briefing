@@ -4,18 +4,19 @@ const graph = document.querySelector(".workflow-graph");
 const svg = graph.querySelector(".workflow-edges");
 const paths = svg.querySelector(".workflow-paths");
 const steps = Array.from(graph.querySelectorAll(".workflow-step"));
+let zoom = 1;
 const diagramWidth = window.matchMedia("(min-width: 1021px)");
 const marker = "url(#workflow-arrow)";
 
 function point(card, origin) {
   const box = card.getBoundingClientRect();
   return {
-    left: box.left - origin.left,
-    right: box.right - origin.left,
-    top: box.top - origin.top,
-    bottom: box.bottom - origin.top,
-    center: (box.left + box.width / 2) - origin.left,
-    headingEnd: card.closest(".workflow-stage").querySelector("h2").getBoundingClientRect().right - origin.left,
+    left: (box.left - origin.left) / zoom,
+    right: (box.right - origin.left) / zoom,
+    top: (box.top - origin.top) / zoom,
+    bottom: (box.bottom - origin.top) / zoom,
+    center: ((box.left + box.width / 2) - origin.left) / zoom,
+    headingEnd: (card.closest(".workflow-stage").querySelector("h2").getBoundingClientRect().right - origin.left) / zoom,
   };
 }
 
@@ -113,6 +114,10 @@ graph.addEventListener("click", event => {
   activeTrigger = trigger;
   title.textContent = trigger.textContent.trim();
   content.replaceChildren(step.querySelector("template").content.cloneNode(true));
+  const methods = step.querySelector('.step-methods')?.cloneNode(true);
+  const timing = step.querySelector('.step-timing')?.cloneNode(true);
+  if (timing) content.prepend(timing);
+  if (methods) content.prepend(methods);
   dialog.showModal();
   dialog.scrollTop = 0;
 });
@@ -127,3 +132,73 @@ const resizeObserver = new ResizeObserver(() => {
 resizeObserver.observe(graph);
 diagramWidth.addEventListener("change", drawEdges);
 drawEdges();
+
+const board = document.querySelector('#flow-board');
+const viewport = document.querySelector('#flow-window');
+const reset = document.querySelector('#zoom-reset');
+const full = document.querySelector('#full');
+const fitButton = document.querySelector('#fit');
+let fitting = false;
+
+function scaleTo(value, fit = false) {
+  fitting = fit;
+  zoom = Math.max(.25, Math.min(2, value));
+  graph.style.zoom = zoom;
+  reset.textContent = Math.round(zoom * 100) + '%';
+  fitButton.setAttribute('aria-pressed', String(fitting));
+  document.getElementById('zoom-in').disabled = zoom >= 2;
+  document.getElementById('zoom-out').disabled = zoom <= .25;
+  drawEdges();
+}
+function resizeDiagram() {
+  // Keep the node grid stable when zooming. Scale SVG coordinates in the same space.
+  graph.style.width = viewport.clientWidth + 'px';
+  if (fitting) {
+    const room = Math.max(220, innerHeight - board.querySelector('.flow-tools').offsetHeight - 80);
+    scaleTo(Math.min(1, room / graph.offsetHeight), true);
+  }
+  drawEdges();
+}
+document.getElementById('zoom-out').onclick = () => scaleTo(zoom - .1);
+document.getElementById('zoom-in').onclick = () => scaleTo(zoom + .1);
+reset.onclick = () => scaleTo(1);
+fitButton.onclick = () => {
+  if (fitting) scaleTo(1);
+  else {
+    fitting = true;
+    resizeDiagram();
+    viewport.scrollIntoView({block:'nearest'});
+  }
+};
+function syncFull() {
+  const expanded = !!document.fullscreenElement || board.classList.contains('expanded');
+  full.textContent = expanded ? '退出全屏' : '全屏';
+  full.setAttribute('aria-pressed', String(expanded));
+  resizeDiagram();
+}
+full.onclick = async () => {
+  if (document.fullscreenElement) return document.exitFullscreen();
+  if (!board.classList.contains('expanded') && document.fullscreenEnabled) {
+    try { await board.requestFullscreen(); return; } catch { /* use the in-page view */ }
+  }
+  board.classList.toggle('expanded');
+  syncFull();
+};
+document.addEventListener('fullscreenchange', syncFull);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !dialog.open && board.classList.contains('expanded')) {
+    board.classList.remove('expanded');
+    syncFull();
+  }
+});
+function highlightStage() {
+  const recurring = location.hash === '#stage-recurring';
+  for (const link of board.querySelectorAll('.seg a')) {
+    if ((link.hash === '#stage-recurring') === recurring) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('hashchange', highlightStage);
+new ResizeObserver(resizeDiagram).observe(viewport);
+highlightStage();
+resizeDiagram();

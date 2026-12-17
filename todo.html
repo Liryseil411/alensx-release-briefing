@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="alensx-canvas-source-sha256" content="1d92bd10392d622ac326d4826595eb6f760c0a836e488baeb3888845f63116ad">
 <meta name="robots" content="noindex">
-<title>待办清单 · Alens.X</title>
+<title>待办事项 · Alens.X</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -86,23 +86,24 @@
     table, table:has(thead th:nth-child(6)) { min-width: 0; }
   }
 </style>
-<link rel="stylesheet" href="./plan-navigation.css">
 <link rel="stylesheet" href="./assets/todo-requirements.css?v=4">
+<link rel="stylesheet" href="./plan-navigation.css?v=5">
+<script defer src="./assets/briefing.js?v=5"></script>
 </head>
-<body>
-<header class="plan-site-header">
-  <nav class="site-nav" aria-label="网站导航">
-    <a href="./features.html" aria-current="true">功能与计划</a>
-    <a href="./upcoming-2026-12-03.html">即将上线</a>
-    <a href="./">版本发布</a>
-    <a href="./incidents.html">生产事故</a>
-    <a href="./workflow.html">店铺授权 Workflow</a>
-  </nav>
-  <nav class="plan-subnav" aria-label="功能与计划栏目">
-    <a href="./features.html">当前功能</a>
-    <a href="./todo.html" aria-current="page">待办清单</a>
-  </nav>
-</header>
+<body class="p-todo">
+<header class="mast"><div class="mast-inner">
+    <a class="brand" href="./features.html" aria-label="Alens.X 功能清单">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M1 28 13.8 4h6.9L8 28zM19.6 12.5 28 28h-7l-4.9-9.1z"/><path fill="#42b79c" d="M22.8 4h7.1l-6.2 11.6-3.5-6.5z"/></svg>Alens.X</a>
+    <nav class="tabs" aria-label="网站导航">
+      <a href="./features.html">功能清单</a>
+      <a href="./todo.html" aria-current="page">待办事项</a>
+      <a href="./upcoming-2026-12-03.html">即将上线</a>
+      <a href="./">版本记录</a>
+      <a href="./incidents.html">生产事故</a>
+      <a href="./workflow.html">授权流程</a>
+    </nav>
+    <details class="build-info"><summary>版本信息</summary><div>2026 年 12 月 17 日核对 · 生产 v1.15.2 + 12 月 16 日热修 · UAT 30159806 验收中</div></details>
+  </div></header>
 <main id="review"></main>
 <noscript>请启用 JavaScript 以查看待办清单。</noscript>
 <script type="application/json" id="requirement-data">
@@ -168,7 +169,7 @@
   {"id":"2660","group":"bug","action":"复测在售商品筛选、短信登录方式、探测翻页及原始问答回看。","owners":["chatgpt"]}
 ]
 </script>
-<script src="./assets/todo-requirements.js?v=3"></script>
+<script src="./assets/todo-requirements.js?v=5"></script>
 <script>(()=>{var id=Object.create;var as=Object.defineProperty;var cd=Object.getOwnPropertyDescriptor;var fd=Object.getOwnPropertyNames;var sd=Object.getPrototypeOf,od=Object.prototype.hasOwnProperty;var Pl=(l,t)=>()=>(t||l((t={exports:{}}).exports,t),t.exports);var hd=(l,t,a,e)=>{if(t&&typeof t=="object"||typeof t=="function")for(let u of fd(t))!od.call(l,u)&&u!==a&&as(l,u,{get:()=>t[u],enumerable:!(e=cd(t,u))||e.enumerable});return l};var Dt=(l,t,a)=>(a=l!=null?id(sd(l)):{},hd(t||!l||!l.__esModule?as(a,"default",{value:l,enumerable:!0}):a,l));var ds=Pl(W=>{"use strict";/**
  * @license React
  * scheduler.production.js
@@ -410,13 +411,12 @@ function ts() {
   }
   return v.jsxs(nl,{
     gap:16,
-    style:{maxWidth:1130,margin:"0 auto",padding:"18px 16px 28px",color:theme.text.primary},
+    style:{color:"var(--text)"},
     children:[
       v.jsxs(nl,{
         gap:7,
         children:[
-          v.jsx(Ih,{children:"AlensX 待办清单"}),
-          v.jsx(Z,{tone:"secondary",children:"2026 年 12 月 17 日核对 · 生产 v1.15.2 + 12 月 16 日热修 · UAT 30159806 验收中"}),
+          v.jsx("h1",{className:"sr",children:"待办事项"}),
           v.jsx(Wl,{
             gap:7,
             wrap:true,
@@ -428,7 +428,6 @@ function ts() {
           })
         ]
       }),
-      v.jsx(Te,{}),
       view==="需求清单" && v.jsx("div",{className:"requirements-view",ref:mountRequirements}),
       view==="排期与决策" && v.jsx(planBoard,{viewItems})
     ]

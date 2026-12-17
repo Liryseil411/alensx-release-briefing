@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Alens.X 生产事故与处理进度汇总。">
 <title>生产事故 · Alens.X</title>
-<link rel="stylesheet" href="./plan-navigation.css">
 <style>
   :root {
     --surface:#fff; --page:#f4f8f8; --text:#1c3439; --muted:#52646c;
@@ -88,68 +87,70 @@
     .segment { print-color-adjust:exact }
   }
 </style>
+<link rel="stylesheet" href="./plan-navigation.css?v=5">
+<script defer src="./assets/briefing.js?v=5"></script>
 </head>
-<body>
-<header class="plan-site-header">
-  <nav class="site-nav" aria-label="网站导航">
-    <a href="./features.html">功能与计划</a>
-    <a href="./upcoming-2026-12-03.html">即将上线</a>
-    <a href="./">版本发布</a>
-    <a href="./incidents.html" aria-current="page">生产事故</a>
-    <a href="./workflow.html">店铺授权 Workflow</a>
-  </nav>
-</header>
+<body class="p-incidents">
+<header class="mast"><div class="mast-inner">
+    <a class="brand" href="./features.html" aria-label="Alens.X 功能清单">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M1 28 13.8 4h6.9L8 28zM19.6 12.5 28 28h-7l-4.9-9.1z"/><path fill="#42b79c" d="M22.8 4h7.1l-6.2 11.6-3.5-6.5z"/></svg>Alens.X</a>
+    <nav class="tabs" aria-label="网站导航">
+      <a href="./features.html">功能清单</a>
+      <a href="./todo.html">待办事项</a>
+      <a href="./upcoming-2026-12-03.html">即将上线</a>
+      <a href="./">版本记录</a>
+      <a href="./incidents.html" aria-current="page">生产事故</a>
+      <a href="./workflow.html">授权流程</a>
+    </nav>
+
+  </div></header>
 <main>
-  <header class="page-heading">
-    <h1>生产事故与根治状态</h1>
+  <h1 class="sr">生产事故</h1>
+  <div class="incident-tools">
+    <nav class="seg" aria-label="事故范围"><a href="#recent" aria-current="page">近期问题</a><a href="#archive">历史台账</a></nav>
     <p class="revision">更新至 2026 年 12 月 17 日</p>
-  </header>
-  <section aria-labelledby="recent">
-    <h2 id="recent">12 月 11–17 日 · 生产问题跟进</h2>
+  </div>
+  <section id="recent" aria-labelledby="recent-title">
+    <div class="title-line"><h2 id="recent-title">12 月 11–17 日</h2>
+      <button type="button" id="expand-all" class="link-button" aria-expanded="false">全部展开</button>
+    </div>
     <dl class="kpis" aria-label="近期重点问题状态">
       <div class="kpi"><dt>重点问题</dt><dd>6</dd><dd class="note">按用户遇到的问题归并</dd></div>
       <div class="kpi"><dt>生产复测通过</dt><dd class="fixed">1</dd><dd class="note">经营洞察主要路径</dd></div>
       <div class="kpi"><dt>已处理，待复核</dt><dd class="partial">3</dd><dd class="note">试用与工作台</dd></div>
       <div class="kpi"><dt>仍有缺口</dt><dd class="open">2</dd><dd class="note">审计目录与时间显示</dd></div>
     </dl>
-    <p class="note scope">本期仅统计下列六项。复测通过限于已验证的操作范围。<a href="#archive">12 月 2 日历史台账</a>保留原统计，两组数据不相加。</p>
-    <div class="focus-list">
-      <article class="focus-card">
-        <h3>审计目录与诊断商品不匹配</h3>
-        <p class="note open">12/16–17 · 仍有缺口</p>
+    <p class="note scope">复测结果仅限已验证的操作，以下六项与<a href="#archive">历史台账</a>分开统计。</p>
+    <div class="issue-list">
+      <div class="issue-head" aria-hidden="true"><span>问题</span><span>状态</span><span>跟进日期</span></div>
+      <details class="incident">
+        <summary><span>审计目录与诊断商品不匹配</span><span class="issue-state open">仍有缺口</span><span class="issue-date">12/16–17</span></summary>
         <p class="note">部分商品打不开诊断详情和建议。审计服务已更新选品规则并重建目录，原来缺失的商品仍需逐一核对。 <a href="https://github.com/hkaift-com/AlensX/issues/2559#issuecomment-7800505971">目录进展</a></p>
-      </article>
-      <article class="focus-card watching">
-        <h3>工作台加载建议超时</h3>
-        <p class="note partial">12/16–17 · 继续观察</p>
+      </details>
+      <details class="incident">
+        <summary><span>工作台加载建议超时</span><span class="issue-state partial">继续观察</span><span class="issue-date">12/16–17</span></summary>
         <p class="note">卖家直接登录后复测 18 次均成功。管理端切入只读视角时曾连续 3 次超时，两个入口的测试时段不同。 <a href="https://github.com/hkaift-com/AlensX/issues/2517#issuecomment-7800369065">入口对照</a></p>
-      </article>
-      <article class="focus-card resolved">
-        <h3>大店经营洞察加载慢</h3>
-        <p class="note fixed">12/16–17 · 生产复测通过</p>
+      </details>
+      <details class="incident">
+        <summary><span>大店经营洞察加载慢</span><span class="issue-state fixed">生产复测通过</span><span class="issue-date">12/16–17</span></summary>
         <p class="note">轻量检查、按需加载和分页已上线。多店数据和成员权限对账通过，部分标签切换仍需等待。相关五张工单合计一项。 <a href="https://github.com/hkaift-com/AlensX/issues/2519#issuecomment-7800360968">租户端验收</a></p>
-      </article>
-      <article class="focus-card watching">
-        <h3>试用诊断误判或长时间等待</h3>
-        <p class="note partial">12/14 · 待生产补验</p>
+      </details>
+      <details class="incident">
+        <summary><span>试用诊断误判或长时间等待</span><span class="issue-state partial">待生产补验</span><span class="issue-date">12/14</span></summary>
         <p class="note">v1.15.2 按站点读取资料，缩短无效等待，探测失败或运行中断时退次。新商品和低覆盖场景仍需生产验证。 <a href="https://github.com/hkaift-com/AlensX/issues/2456#issuecomment-7720924653">部署与待验项</a></p>
-      </article>
-      <article class="focus-card watching">
-        <h3>商品缓存过期后试用失败</h3>
-        <p class="note partial">12/11 · 待生产补验</p>
+      </details>
+      <details class="incident">
+        <summary><span>商品缓存过期后试用失败</span><span class="issue-state partial">待生产补验</span><span class="issue-date">12/11</span></summary>
         <p class="note">v1.15.1 修复缓存过期后自动填充和一键诊断失败的问题。服务版本已核验，跨过期时点的完整业务结果待补。 <a href="https://github.com/hkaift-com/AlensX/issues/2386#issuecomment-7613049173">修复记录</a></p>
-      </article>
-      <article class="focus-card">
-        <h3>试用历史时间少 8 小时</h3>
-        <p class="note open">12/11 · 待生产发布</p>
+      </details>
+      <details class="incident">
+        <summary><span>试用历史时间少 8 小时</span><span class="issue-state open">待生产发布</span><span class="issue-date">12/11</span></summary>
         <p class="note">经营洞察中的试用历史时间比香港时间早 8 小时。修复已进入 12 月 17 日候选版，尚未进入当前生产版本。 <a href="https://github.com/hkaift-com/AlensX/pull/2435">候选修复</a></p>
-      </article>
+      </details>
     </div>
   </section>
-  <header class="page-heading block" id="archive">
-    <h2>历史台账 · 2026 年 12 月 2 日快照</h2>
-    <p class="revision"><a href="#recent">返回近期问题</a></p>
-  </header>
+  <section id="archive" aria-labelledby="snapshot">
+    <h2 id="snapshot">2026 年 12 月 2 日快照</h2>
   <dl class="kpis" aria-label="生产事故统计">
     <div class="kpi"><dt>台账合计</dt><dd>80</dd><dd class="note">74 项急性事故 · 6 项安全治理</dd></div>
     <div class="kpi"><dt>根治</dt><dd class="fixed">41</dd><dd class="note">51.25%</dd></div>
@@ -196,6 +197,7 @@
     </div>
   </section>
   <footer>历史台账统计范围为 2026 年 9 月生产投用至 12 月 2 日。近期问题按部署回执与生产复测单独跟进。</footer>
+  </section>
 </main>
 <script id="units" type="application/json">[["应用服务",16,2,8,2],["商品快照数据源",2,0,1,1],["审计服务",2,1,2,1],["数据采集服务",1,1,2,1],["探针结果数据源",0,1,2,1],["上游业务数据源",3,0,0,0],["探针服务",4,0,2,0],["公网入口",1,0,0,0],["外部通道",2,4,0,0],["发布与部署",3,5,0,0],["跨服务",0,2,1,0],["归属待确认",7,2,3,0]]</script>
 <script>

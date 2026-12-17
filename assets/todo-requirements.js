@@ -138,6 +138,8 @@
     } else {
       identifiers.append(element('span', item.label, 'secondary'));
     }
+    // Lane is the accountable team from the issue, not an inferred individual.
+    if (item.record.lane) side.append(element('span', item.record.lane, 'lane'));
     side.append(identifiers);
     line.append(copy, side);
     li.append(line);
@@ -194,7 +196,7 @@
         status: record.history ? 'closed' : issues.length ? 'tracked' : 'unfiled',
         stages: stageById.get(record.id) ?? [],
         search: keyword([
-          definition.id, title, record.label, categoryNames.get(definition.group),
+          definition.id, title, record.label, record.lane, categoryNames.get(definition.group),
           definition.action, definition.detail ?? record.detail ?? '', ...issues.flat(),
           ...owners.flatMap(owner => [owner, ownership.get(owner)[1]]),
         ].join(' ')),
@@ -246,6 +248,7 @@
     search.type = 'search';
     search.placeholder = '搜索编号或关键词';
     searchField.append(search);
+    title.className = 'requirements-sr-only';
     heading.append(title, searchField);
 
     const filters = element('div', '', 'requirement-statuses');
