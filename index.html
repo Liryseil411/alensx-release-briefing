@@ -72,12 +72,13 @@ tbody tr:last-child td, tbody tr:last-child th { border-bottom:0; }
     <dl>
       <div>
         <dt>生产版本</dt>
-        <dd><strong><a href="https://github.com/hkaift-com/AlensX/issues/2003#issuecomment-7215827270">v1.14.0</a></strong> · <time datetime="2026-11-27">11 月 27 日</time>上线</dd>
+        <dd><strong><a href="https://github.com/hkaift-com/AlensX/issues/2456#issuecomment-7721283155">v1.15.2</a> + <a href="https://github.com/hkaift-com/AlensX/issues/2517#issuecomment-7757718182">12 月 16 日热修</a></strong> · <code>644f4a62</code></dd>
+        <dd class="context">经营洞察大店优化已上线。<a href="https://github.com/hkaift-com/AlensX/issues/2517#issuecomment-7800369065">12 月 17 日生产复测</a></dd>
       </div>
       <div>
         <dt>UAT 候选版本</dt>
-        <dd><strong><code>55cc0b3a</code></strong> · <time datetime="2026-12-10T10:50:00+08:00">12 月 10 日 10:50（香港时间）</time>已部署</dd>
-        <dd class="context">业务验收待回填，正式版号与上线日期待确认。<a href="./upcoming-2026-12-03.html">查看候选变更</a> · <a href="https://github.com/hkaift-com/AlensX/issues/2351#issuecomment-7573248132">UAT 部署回执</a></dd>
+        <dd><strong><code>30159806</code></strong> · <time datetime="2026-12-17T17:43:00+08:00">12 月 17 日 17:43（香港时间）</time>已部署，尚未放行</dd>
+        <dd class="context">本轮复测 13 张工单，4 张通过、4 张未通过、5 张部分验证。<a href="./upcoming-2026-12-03.html">查看候选变更</a> · <a href="https://github.com/hkaift-com/AlensX/issues/2620#issuecomment-7801837808">部署回执</a> · <a href="https://github.com/hkaift-com/AlensX/issues/2620#issuecomment-7802802278">复测记录</a></dd>
       </div>
     </dl>
   </section>
@@ -89,19 +90,21 @@ tbody tr:last-child td, tbody tr:last-child th { border-bottom:0; }
     <a href="#nov-09" data-period-link="nov-09">11/09–11/15</a>
     <a href="#nov-16" data-period-link="nov-16">11/16–11/22</a>
     <a href="#nov-23" data-period-link="nov-23">11/23–11/29</a>
-    <a href="#december" data-period-link="december" aria-current="location">12 月</a>
+    <a href="#dec-01" data-period-link="dec-01">12/01–12/13</a>
+    <a href="#dec-14" data-period-link="dec-14">12/14–12/17</a>
+    <a href="#december" data-period-link="december" aria-current="location">12 月全部</a>
   </nav>
   <section class="period" aria-labelledby="period-title">
     <h2 id="period-title">12 月 · 版本发布与验收</h2>
-    <ul class="highlights" id="period-highlights"><li>本月 UAT 覆盖试用、自动探测、授权工作流恢复、统一报告和企业短信。</li><li>最新候选 55cc0b3a 补齐商品诊断与工作台的审计建议、整稿发布预检和执行验证。</li></ul>
-    <ul class="releases" id="period-releases" aria-label="版本与日期"><li><strong>UAT 33ab9b22</strong><span>12/03</span></li><li><strong>UAT c53e3953</strong><span>12/07</span></li><li><strong>UAT 2b463a1d</strong><span>12/09</span></li><li><strong>UAT b64a394b</strong><span>12/10</span></li><li><strong>UAT 55cc0b3a</strong><span>12/10</span></li></ul>
-    <p class="context" id="period-note">12 月暂无正式生产发布。下表记录已部署的 UAT 版本和主要变更，最新候选的业务验收待回填。</p>
+    <ul class="highlights" id="period-highlights"><li>12 月 10 日上线 v1.15.0，商品诊断与工作台共用修复建议，支持整稿预检和执行验证。</li><li>12 月 11 日和 14 日两次修复免费试用，16 日加快大店经营洞察的加载、翻页与评分排序。</li><li>12 月 17 日两轮 UAT 重点验证工作台分批发布、报告、探测和访问权限。</li></ul>
+    <ul class="releases" id="period-releases" aria-label="版本与日期"><li><strong>UAT 30159806</strong><span>12/17</span></li><li><strong>UAT f5c415cd</strong><span>12/17</span></li><li><strong>热修 644f4a62</strong><span>12/16</span></li><li><strong>v1.15.2</strong><span>12/14</span></li><li><strong>v1.15.1</strong><span>12/11</span></li><li><strong>v1.15.0</strong><span>12/10</span></li><li><strong>UAT 55cc0b3a</strong><span>12/10</span></li><li><strong>UAT b64a394b</strong><span>12/10</span></li><li><strong>UAT 2b463a1d</strong><span>12/09</span></li><li><strong>UAT c53e3953</strong><span>12/07</span></li><li><strong>UAT 33ab9b22</strong><span>12/03</span></li></ul>
+    <p class="context" id="period-note">日期按香港时间的实际部署日列出。v1.15.2 于 12 月 15 日补打标签，16 日热修没有新版本号。UAT 记录单独列示。</p>
   </section>
   <div class="filters" role="group" aria-label="筛选发布功能">
     <label>版本 <select id="version-filter"><option value="">全部版本</option></select></label>
     <label>变更 <select id="change-filter"><option value="">全部变更</option></select></label>
     <label>影响范围 <select id="surface-filter"><option value="">全部范围</option></select></label>
-    <output id="results-count" aria-live="polite">显示 12 / 12 项</output>
+    <output id="results-count" aria-live="polite">显示 39 / 39 项</output>
   </div>
   <div class="table-wrap" tabindex="0" role="region" aria-label="版本功能对照">
   <table>
@@ -237,6 +240,33 @@ tbody tr:last-child td, tbody tr:last-child th { border-bottom:0; }
     <tr data-period="nov-23" data-version="v1.14.0" hidden><td class="version">v1.14.0</td><th scope="row">B10 手动探测 / B11 自动探测</th><td class="surface">平台共用能力</td><td class="kind">修复</td><td>Conversion、Impression 和正式探测提交按每批最多 500 条拆分。</td></tr>
     <tr data-period="nov-23" data-version="v1.14.0" hidden><td class="version">v1.14.0</td><th scope="row">D11 系统运行维护</th><td class="surface">平台共用能力</td><td class="kind">修复</td><td>探测数据表的重抽任务默认全局同时执行一项，减少重任务争抢数据库。</td></tr>
     <tr data-period="nov-23" data-version="v1.14.0" hidden><td class="version">v1.14.0</td><th scope="row">D11 系统运行维护</th><td class="surface">工程 / QA</td><td class="kind">新增</td><td>可从真实运行记录离线导出只读、默认脱敏的工作流仿真数据包，包含版本结构、队列与步骤耗时、回执和下游历史，供仿真与回归使用。</td></tr>
+    <tr data-period="december" data-version="UAT 30159806"><td class="version">UAT 30159806</td><th scope="row">B13 商品诊断 / B11 探测</th><td class="surface">网页端</td><td class="kind">修复</td><td>同款商品切换站点后，标题和搜索结果跟随站点。探测任务加载时不再先显示 0/0。两项已复测通过。 <a href="https://github.com/hkaift-com/AlensX/issues/2620#issuecomment-7802802278">复测记录</a></td></tr>
+    <tr data-period="december" data-version="UAT 30159806"><td class="version">UAT 30159806</td><th scope="row">B03 首页 / B07–B08 报告</th><td class="surface">网页端</td><td class="kind">修复</td><td>在首页和经营洞察打印合并诊断报告时，历史和更新两段正文均可完整分页。 <a href="https://github.com/hkaift-com/AlensX/pull/2643">#2643</a></td></tr>
+    <tr data-period="december" data-version="UAT 30159806"><td class="version">UAT 30159806</td><th scope="row">B21 任务中心</th><td class="surface">网页端</td><td class="kind">修复</td><td>刷新报告前按实际任务周期解释免费次数和本次积分，周额度用尽时不再误报日额度。 <a href="https://github.com/hkaift-com/AlensX/issues/2618">#2618</a></td></tr>
+    <tr data-period="december" data-version="UAT 30159806"><td class="version">UAT 30159806</td><th scope="row">A07–A08 免费试用</th><td class="surface">网页端</td><td class="kind">改进</td><td>只用本轮或有效复用任务的新资料。额度用尽时阻止新建诊断，低覆盖报告列出缺失回答数。剩余次数显示和部分品类的出题仍需修正。 <a href="https://github.com/hkaift-com/AlensX/issues/2620#issuecomment-7802802278">验收范围</a></td></tr>
+    <tr data-period="december" data-version="UAT 30159806"><td class="version">UAT 30159806</td><th scope="row">B02 店铺数据准备 / B19 商品配置</th><td class="surface">网页端 / 管理后台</td><td class="kind">修复</td><td>同一步骤并发重试时避免重复排队。商品执行记录与竞品列表按站点读取，返回列表保留筛选条件。跨站场景仍在补验。 <a href="https://github.com/hkaift-com/AlensX/pull/2652">#2652</a></td></tr>
+    <tr data-period="december" data-version="UAT 30159806"><td class="version">UAT 30159806</td><th scope="row">C03 充值 / D09 只读视角</th><td class="surface">管理后台</td><td class="kind">改进</td><td>按委派公司核对审批范围，限制只读视角下载已确认的改动清单。两项均待补充现场样本。 <a href="https://github.com/hkaift-com/AlensX/issues/2620#issuecomment-7802802278">复测范围</a></td></tr>
+    <tr data-period="december" data-version="UAT f5c415cd"><td class="version">UAT f5c415cd</td><th scope="row">B16–B18 工作台与发布</th><td class="surface">网页端</td><td class="kind">改进</td><td>对照原文、建议和修订稿，选择竞品建议作为参考。可按字段分批确认和提交，分批查看回执。 <a href="https://github.com/hkaift-com/AlensX/pull/2433">#2433</a></td></tr>
+    <tr data-period="december" data-version="UAT f5c415cd"><td class="version">UAT f5c415cd</td><th scope="row">B07–B08 经营报告</th><td class="surface">网页端</td><td class="kind">改进</td><td>刷新范围缩小时保留覆盖更广的历史报告，再叠加本次更新。长报告可分页打印。 <a href="https://github.com/hkaift-com/AlensX/pull/2570">#2570</a></td></tr>
+    <tr data-period="december" data-version="UAT f5c415cd"><td class="version">UAT f5c415cd</td><th scope="row">B02 店铺授权 Workflow</th><td class="surface">管理后台 / 平台共用能力</td><td class="kind">改进</td><td>大店首次审计和相关报告可分批处理。每日数据同步与套餐分析分别调度，审计收尾失败可恢复。 <a href="https://github.com/hkaift-com/AlensX/pull/2453">#2453</a></td></tr>
+    <tr data-period="december" data-version="UAT f5c415cd"><td class="version">UAT f5c415cd</td><th scope="row">B01 店铺授权 / B12 探测历史</th><td class="surface">网页端</td><td class="kind">改进</td><td>店铺名称跟随主站，广告账号另列。查询探测回答时核对授权站点和轮次。 <a href="https://github.com/hkaift-com/AlensX/pull/2604">#2604</a></td></tr>
+    <tr data-period="december" data-version="UAT f5c415cd"><td class="version">UAT f5c415cd</td><th scope="row">D01 小透助手</th><td class="surface">站内 Chatbot</td><td class="kind">改进</td><td>从对话跳转到业务页面时保留商品和站点。库存追问可先澄清商品，异常场景仍待修正。 <a href="https://github.com/hkaift-com/AlensX/pull/2502">#2502</a></td></tr>
+    <tr data-period="december" data-version="UAT f5c415cd"><td class="version">UAT f5c415cd</td><th scope="row">D06 ChatGPT 插件</th><td class="surface">ChatGPT 插件</td><td class="kind">改进</td><td>扩展授权范围内的商品诊断、修复方案与探测历史查询，真实客户端仍需补验。 <a href="https://github.com/hkaift-com/AlensX/pull/2607">#2607</a></td></tr>
+    <tr data-period="december" data-version="UAT f5c415cd"><td class="version">UAT f5c415cd</td><th scope="row">D11–D12 运行监控</th><td class="surface">管理后台</td><td class="kind">新增</td><td>集中查看服务状态和新店接入进度，记录故障处理过程。外部通知需另行配置和验收。 <a href="https://github.com/hkaift-com/AlensX/pull/2498">#2498</a></td></tr>
+    <tr data-period="december" data-version="UAT f5c415cd"><td class="version">UAT f5c415cd</td><th scope="row">A04–A05 注册与登录</th><td class="surface">平台共用能力</td><td class="kind">改进</td><td>大陆企业短信按操作选用模板，明确未送达时可补发一次。登录短信已在 UAT 复测，生产切换另行核实。 <a href="https://github.com/hkaift-com/AlensX/issues/2642#issuecomment-7801534241">短信复测</a></td></tr>
+    <tr data-period="december" data-version="热修 644f4a62"><td class="version">热修 644f4a62</td><th scope="row">B04–B06 经营洞察</th><td class="surface">网页端</td><td class="kind">改进</td><td>大店进入页面时先检查必要配置，切换标签时按需读取数据，减少整店重复查询。 <a href="https://github.com/hkaift-com/AlensX/issues/2517#issuecomment-7757718182">上线回执</a></td></tr>
+    <tr data-period="december" data-version="热修 644f4a62"><td class="version">热修 644f4a62</td><th scope="row">B04 销量 / B05 库存</th><td class="surface">网页端</td><td class="kind">改进</td><td>先显示摘要，再分页加载明细。评分按筛选后的商品整体排序，只补取当前页缺失的快照。 <a href="https://github.com/hkaift-com/AlensX/pull/2516">#2516</a></td></tr>
+    <tr data-period="december" data-version="热修 644f4a62"><td class="version">热修 644f4a62</td><th scope="row">C06 成员权限 / B04–B05 经营洞察</th><td class="surface">网页端</td><td class="kind">修复</td><td>成员只读取授权范围内的销量和库存。12 月 17 日多店对账通过，大店部分标签切换仍有等待。 <a href="https://github.com/hkaift-com/AlensX/issues/2519#issuecomment-7800360968">生产复测</a></td></tr>
+    <tr data-period="december" data-version="v1.15.2"><td class="version">v1.15.2</td><th scope="row">A07 试用商品资料</th><td class="surface">网页端</td><td class="kind">修复</td><td>读取所选站点的商品资料，等待本轮采集结果，避免旧快照导致新一轮提前失败。 <a href="https://github.com/hkaift-com/AlensX/issues/2456#issuecomment-7720924653">部署回执</a></td></tr>
+    <tr data-period="december" data-version="v1.15.2"><td class="version">v1.15.2</td><th scope="row">A08 试用进度与结果</th><td class="surface">网页端</td><td class="kind">改进</td><td>收到完成通知后结束等待。未收到通知时，回答超过 95% 且连续 30 秒没有新增，也可进入下一步。 <a href="https://github.com/hkaift-com/AlensX/issues/2456#issuecomment-7721283155">版本标签</a></td></tr>
+    <tr data-period="december" data-version="v1.15.2"><td class="version">v1.15.2</td><th scope="row">A07–A08 试用次数</th><td class="surface">网页端</td><td class="kind">修复</td><td>探测失败或运行中断时退回本轮次数。有效回答不足一半但仍生成报告时，标注「样本不足」，照常计 1 次。 <a href="https://github.com/hkaift-com/AlensX/pull/2441">计次规则</a></td></tr>
+    <tr data-period="december" data-version="v1.15.1"><td class="version">v1.15.1</td><th scope="row">A07–A08 免费试用</th><td class="surface">网页端</td><td class="kind">修复</td><td>修复商品缓存过期后，自动填充商品信息和一键诊断同时失败的问题。 <a href="https://github.com/hkaift-com/AlensX/issues/2386#issuecomment-7613049173">上线回执</a></td></tr>
+    <tr data-period="december" data-version="v1.15.0"><td class="version">v1.15.0</td><th scope="row">B13 商品诊断 / B16 工作台</th><td class="surface">网页端</td><td class="kind">改进</td><td>按商品和站点共用审计建议，在工作台逐条编辑并保存整稿快照。 <a href="https://github.com/hkaift-com/AlensX/issues/2358#issuecomment-7577467410">上线回执</a></td></tr>
+    <tr data-period="december" data-version="v1.15.0"><td class="version">v1.15.0</td><th scope="row">B17–B18 发布与验证</th><td class="surface">网页端</td><td class="kind">改进</td><td>确认、导出并预检可发布的整稿字段，局部文案仍需手动更新。执行验证区分手动和自动探测。 <a href="https://github.com/hkaift-com/AlensX/pull/2359">#2359</a></td></tr>
+    <tr data-period="december" data-version="v1.15.0"><td class="version">v1.15.0</td><th scope="row">B03 首页 / B07–B08 统一报告</th><td class="surface">网页端</td><td class="kind">新增</td><td>接入综合、可见性与转化报告的只读入口。实际可见范围取决于入口开关、店铺授权和可用报告。 <a href="https://github.com/hkaift-com/AlensX/issues/2357#issuecomment-7608663380">权限验证</a></td></tr>
+    <tr data-period="december" data-version="v1.15.0"><td class="version">v1.15.0</td><th scope="row">A07–A08 试用 / B11–B12 探测</th><td class="surface">网页端</td><td class="kind">改进</td><td>试用分阶段显示商品和回答采集进度。自动探测可补充本轮问题，历史记录可回看回答和商品提及。 <a href="https://github.com/hkaift-com/AlensX/pull/2359">#2359</a></td></tr>
+    <tr data-period="december" data-version="v1.15.0"><td class="version">v1.15.0</td><th scope="row">B02 店铺准备 / B14 竞品</th><td class="surface">管理后台</td><td class="kind">改进</td><td>核实已完成的步骤后可继续运行授权流程。按商品及站点跟踪竞品，补采缺失快照。 <a href="https://github.com/hkaift-com/AlensX/pull/2359">#2359</a></td></tr>
+    <tr data-period="december" data-version="v1.15.0"><td class="version">v1.15.0</td><th scope="row">B21 任务中心 / C05 签到</th><td class="surface">网页端</td><td class="kind">改进</td><td>按套餐开放任务，刷新报告前显示本次积分。当天首次登录后自动签到。 <a href="https://github.com/hkaift-com/AlensX/pull/2359">#2359</a></td></tr>
     <tr data-period="december" data-version="UAT 33ab9b22"><td class="version">UAT 33ab9b22</td><th scope="row">A07–A08 免费试用</th><td class="surface">网页端</td><td class="kind">改进</td><td>试用分阶段采集商品资料和问答，显示实际回答进度，使用旧资料时会提示。 <a href="https://github.com/hkaift-com/AlensX/issues/2121#issuecomment-7374890778">部署回执</a></td></tr>
     <tr data-period="december" data-version="UAT 33ab9b22"><td class="version">UAT 33ab9b22</td><th scope="row">B02 店铺授权 Workflow</th><td class="surface">管理后台</td><td class="kind">新增</td><td>已核实实际完成的失败步骤可标记成功并续跑。</td></tr>
     <tr data-period="december" data-version="UAT 33ab9b22"><td class="version">UAT 33ab9b22</td><th scope="row">B11–B12 自动探测和历史</th><td class="surface">网页端</td><td class="kind">改进</td><td>执行启用的系统配置，可补充本轮问题并查看回答和商品提及。</td></tr>
@@ -346,17 +376,49 @@ const periods = {
     "title": "12 月 · 版本发布与验收",
     "rowPeriod": "december",
     "tags": [
-      "UAT 33ab9b22",
-      "UAT c53e3953",
-      "UAT 2b463a1d",
+      "UAT 30159806",
+      "UAT f5c415cd",
+      "热修 644f4a62",
+      "v1.15.2",
+      "v1.15.1",
+      "v1.15.0",
+      "UAT 55cc0b3a",
       "UAT b64a394b",
-      "UAT 55cc0b3a"
+      "UAT 2b463a1d",
+      "UAT c53e3953",
+      "UAT 33ab9b22"
     ],
     "highlights": [
-      "本月 UAT 覆盖试用、自动探测、授权工作流恢复、统一报告和企业短信。",
-      "最新候选 55cc0b3a 补齐商品诊断与工作台的审计建议、整稿发布预检和执行验证。"
+      "12 月 10 日上线 v1.15.0，商品诊断与工作台共用修复建议，支持整稿预检和执行验证。",
+      "12 月 11 日和 14 日两次修复免费试用，16 日加快大店经营洞察的加载、翻页与评分排序。",
+      "12 月 17 日两轮 UAT 重点验证工作台分批发布、报告、探测和访问权限。"
     ],
-    "note": "12 月暂无正式生产发布。下表记录已部署的 UAT 版本和主要变更，最新候选的业务验收待回填。"
+    "note": "日期按香港时间的实际部署日列出。v1.15.2 于 12 月 15 日补打标签，16 日热修没有新版本号。UAT 记录单独列示。"
+  },
+  "dec-01": {
+    "title": "12/01–12/13 · 正式发布与试用修复",
+    "rowPeriod": "december",
+    "tags": ["v1.15.1", "v1.15.0", "UAT 55cc0b3a", "UAT b64a394b", "UAT 2b463a1d", "UAT c53e3953", "UAT 33ab9b22"],
+    "highlights": [
+      "12 月 10 日的候选版 55cc0b3a 随 v1.15.0 发布，统一诊断与工作台建议，补充报告和竞品采集能力。",
+      "12 月 11 日上线 v1.15.1，修复缓存过期后商品信息自动填充与试用诊断失败。"
+    ],
+    "note": "保留 12 月 3 日至 10 日五轮 UAT 记录，各项验收状态对应当时的候选版。"
+  },
+  "dec-14": {
+    "title": "12/14–12/17 · 本周发布与验收",
+    "rowPeriod": "december",
+    "tags": [
+      "UAT 30159806",
+      "UAT f5c415cd",
+      "热修 644f4a62",
+      "v1.15.2"
+    ],
+    "highlights": [
+      "12 月 14 日试用诊断减少无效等待，16 日经营洞察优化大店加载。",
+      "12 月 17 日 UAT 从 f5c415cd 更新至 30159806，仍在验收。"
+    ],
+    "note": "试用探测失败或中断会退回次数。样本不足但已生成报告时仍计 1 次。"
   }
 };
 const releaseDates = {
@@ -382,7 +444,13 @@ const releaseDates = {
   "UAT c53e3953": "12/07",
   "UAT 2b463a1d": "12/09",
   "UAT b64a394b": "12/10",
-  "UAT 55cc0b3a": "12/10"
+  "UAT 55cc0b3a": "12/10",
+  "UAT 30159806": "12/17",
+  "UAT f5c415cd": "12/17",
+  "热修 644f4a62": "12/16",
+  "v1.15.2": "12/14",
+  "v1.15.1": "12/11",
+  "v1.15.0": "12/10"
 };
 const periodLinks = [...document.querySelectorAll('[data-period-link]')];
 const periodTitle = document.querySelector('#period-title');
@@ -455,9 +523,10 @@ function showPeriod() {
   periodNote.textContent = period.note;
   periodNote.hidden = !period.note;
 
-  activeRows = rows.filter(row => row.period === period.rowPeriod);
+  activeRows = rows.filter(row => row.period === period.rowPeriod &&
+    (key === period.rowPeriod || row.versions.some(version => period.tags.includes(version))));
   for (const row of rows) {
-    if (row.period !== period.rowPeriod) row.element.hidden = true;
+    if (!activeRows.includes(row)) row.element.hidden = true;
   }
   const previousVersion = versionFilter.value;
   const available = new Set(activeRows.flatMap(row => row.versions));

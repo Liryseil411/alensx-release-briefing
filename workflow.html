@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Alens.X 店铺授权 Workflow 可视化流程图。">
+  <meta name="description" content="Alens.X 店铺授权 Workflow · 12 月 17 日 UAT 候选流程。查看首次授权、分批审计、报告生成和授权后的每日同步。">
   <meta name="robots" content="noindex">
   <title>店铺授权 Workflow · Alens.X</title>
   <link rel="stylesheet" href="./plan-navigation.css">
@@ -24,7 +24,8 @@
   <header class="workflow-header">
     <div>
       <h1 id="authorization-workflow-title">店铺授权 Workflow</h1>
-      <p class="workflow-intro">12 月 10 日候选版口径 · develop <code>55cc0b3a</code></p>
+      <p class="workflow-intro">本图为 <a style="color:var(--accent)" href="https://github.com/hkaift-com/AlensX/issues/2620#issuecomment-7801837808">12 月 17 日 UAT 候选版 <code>30159806</code></a>，仍在验收。<a style="color:var(--accent)" href="https://github.com/hkaift-com/AlensX/issues/2517#issuecomment-7757718182">生产版为 v1.15.2 + 12 月 16 日热修 <code>644f4a62</code></a>。</p>
+      <p class="workflow-intro">本轮重点是大店分批审计、重试时避免重复派发，以及<a style="color:var(--accent)" href="#stage-recurring">首次授权后的每日同步与套餐任务</a>。</p>
     </div>
     <a class="workflow-pdf" href="./assets/authorization-workflow-a3.pdf">12 月 3 日原图 PDF（A3 单页）</a>
   </header>
@@ -33,7 +34,7 @@
     <li><span class="legend-line" aria-hidden="true"></span>直接前置</li>
     <li><span class="legend-line is-conditional" aria-hidden="true"></span>启用 9.1 时走</li>
     <li><strong class="legend-gate">全部前置</strong> 每项均需满足</li>
-    <li>点击步骤名称查看负责人、服务器、接口和时间</li>
+    <li>点击步骤名称查看执行条件、时间和处理细节</li>
   </ul>
   <div class="workflow-graph">
     <svg class="workflow-edges" aria-hidden="true" focusable="false">
@@ -55,7 +56,7 @@
           <template>
             <dl class="step-fields">
                   <div><dt>负责人</dt><dd>Jerry</dd></div>
-                  <div><dt>服务器</dt><dd>192.168.2.123:8093</dd></div>
+                  <div><dt>服务器</dt><dd>Amazon 数据接入服务</dd></div>
                   <div><dt>API</dt><dd><code>POST /api/token_v1/create</code><br><code>POST /api/token_v1/status</code></dd></div>
                   <div><dt>Webhook</dt><dd>POST <code>/internal/v1/workflow/webhooks/amazon_ingestion</code></dd></div>
                   <div><dt>前置条件</dt><dd>SP 授权成功</dd></div>
@@ -71,7 +72,7 @@
           <template>
             <dl class="step-fields">
                   <div><dt>负责人</dt><dd>Jerry</dd></div>
-                  <div><dt>服务器</dt><dd>192.168.2.123:8093</dd></div>
+                  <div><dt>服务器</dt><dd>Amazon 数据接入服务</dd></div>
                   <div><dt>API</dt><dd><code>POST /api/token_v1/create</code><br><code>POST /api/token_v1/status</code></dd></div>
                   <div><dt>Webhook</dt><dd>POST <code>/internal/v1/workflow/webhooks/amazon_ingestion</code></dd></div>
                   <div><dt>前置条件</dt><dd>Ads 授权成功</dd></div>
@@ -88,16 +89,16 @@
           <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">2.1</span> 目录同步与快照</button></h3>
           <p class="step-condition">仅等 1.1 成功</p>
           <ul class="step-methods" aria-label="执行方式"><li class="method-db">查库</li></ul>
-          <p class="step-timing">读 SP 镜像，写在售目录和本轮快照</p>
+          <p class="step-timing">同步在售目录和本轮快照。同时重试同一失败任务时只派发一次</p>
           <template>
             <dl class="step-fields">
                   <div><dt>负责人</dt><dd>AlensX 后端 / Jerry（上游）</dd></div>
-                  <div><dt>服务器</dt><dd>SP/Ads MySQL 默认 192.168.2.123:3306</dd></div>
+                  <div><dt>服务器</dt><dd>SP/Ads MySQL</dd></div>
                   <div><dt>API</dt><dd>无</dd></div>
                   <div><dt>Webhook</dt><dd>无</dd></div>
                   <div><dt>前置条件</dt><dd>仅等 1.1 成功</dd></div>
             </dl>
-            <div class="step-execution"><p>读 SP 镜像，写本地 PostgreSQL 在售目录，并发布本轮 ASIN × 站点快照。</p></div>
+            <div class="step-execution"><p>读 SP 镜像，写本地 PostgreSQL 在售目录，并发布本轮 ASIN × 站点快照。</p><p>同一个失败步骤收到并发的重试请求时，系统只创建一个新任务。有效回执仍会保留。<a style="color:var(--accent)" href="https://github.com/hkaift-com/AlensX/pull/2586">重试规则</a></p></div>
           </template>
         </article>
         <article id="step-sales" class="workflow-step" data-gate="" data-from="sp">
@@ -140,7 +141,7 @@
           <template>
             <dl class="step-fields">
                   <div><dt>负责人</dt><dd>谢磊</dd></div>
-                  <div><dt>服务器</dt><dd>https://192.168.2.133:8768</dd></div>
+                  <div><dt>服务器</dt><dd>竞品服务</dd></div>
                   <div><dt>API</dt><dd><code>POST /competitors</code></dd></div>
                   <div><dt>Webhook</dt><dd>无</dd></div>
                   <div><dt>前置条件</dt><dd><strong>全部前置</strong> 1.1 与 1.2 均成功</dd></div>
@@ -173,16 +174,16 @@
           <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">3.1</span> 自家商品 Conversion</button></h3>
           <p class="step-condition">2.1 成功</p>
           <ul class="step-methods" aria-label="执行方式"><li class="method-api">提交 API</li><li class="method-db">查库</li><li class="method-hook">Webhook</li></ul>
-          <p class="step-timing">每 60 秒查库。等待 18 小时提醒，受理后继续等结果</p>
+          <p class="step-timing">每 60 秒查库，等待 18 小时提醒。重试后只认本次受理号</p>
           <template>
             <dl class="step-fields">
                   <div><dt>负责人</dt><dd>Richard</dd></div>
-                  <div><dt>服务器</dt><dd>192.168.2.124:8123</dd></div>
+                  <div><dt>服务器</dt><dd>探针服务</dd></div>
                   <div><dt>API</dt><dd><code>POST /amazon/api/fetch_product_conversion</code></dd></div>
                   <div><dt>Webhook</dt><dd>POST <code>/internal/v1/workflow/webhooks/conversion</code></dd></div>
                   <div><dt>前置条件</dt><dd>2.1 成功</dd></div>
             </dl>
-            <div class="step-execution"><p>每 60 秒查 MongoDB，异常后等 120 秒。轮询查齐才成功，配置回执时可提前查库确认。</p><p>明确未受理的条目由同一 job 每 15 分钟重试，直到受理。已受理或受理状态未知的条目继续等结果。</p><p>等待 18 小时提醒，之后每 24 小时最多提醒一次。管理员可在核验至少一条已落地记录后手动完成。</p></div>
+            <div class="step-execution"><p>每 60 秒查 MongoDB，异常后等 120 秒。轮询查齐后完成。若先收到本次成功回执，核实至少一条目标快照已入库即可完成，否则继续轮询。</p><p>明确未受理的条目由同一 job 每 15 分钟重试，直到受理。已受理或受理状态未知的条目继续等结果。</p><p>等待 18 小时提醒，之后每 24 小时最多提醒一次。管理员可在核验至少一条已落地记录后手动完成。</p><p>手动重试会生成新任务。旧任务的回执即使迟到，也不能推进新任务。<a style="color:var(--accent)" href="https://github.com/hkaift-com/AlensX/pull/2594">回执核对规则</a></p></div>
           </template>
         </article>
         <article id="step-factor" class="workflow-step" data-gate="" data-from="catalog">
@@ -225,7 +226,7 @@
           <template>
             <dl class="step-fields">
                   <div><dt>负责人</dt><dd>Kent</dd></div>
-                  <div><dt>服务器</dt><dd>192.168.5.130:8000</dd></div>
+                  <div><dt>服务器</dt><dd>竞品爬取服务</dd></div>
                   <div><dt>API</dt><dd><code>POST /api/crawl_webhook</code></dd></div>
                   <div><dt>Webhook</dt><dd>POST <code>/internal/v1/competitor-crawl/webhook</code></dd></div>
                   <div><dt>前置条件</dt><dd>2.5 成功</dd></div>
@@ -246,7 +247,7 @@
           <template>
             <dl class="step-fields">
                   <div><dt>负责人</dt><dd>AlensX 后端</dd></div>
-                  <div><dt>服务器</dt><dd>MongoDB（ADS_CRAWL_MONGO_URI）</dd></div>
+                  <div><dt>服务器</dt><dd>商品快照库（MongoDB）</dd></div>
                   <div><dt>API</dt><dd>按需调用环境中配置的 LLM</dd></div>
                   <div><dt>Webhook</dt><dd>无</dd></div>
                   <div><dt>前置条件</dt><dd>2.1 和 3.1 均成功</dd></div>
@@ -283,7 +284,7 @@
           <template>
             <dl class="step-fields">
                   <div><dt>负责人</dt><dd>Richard</dd></div>
-                  <div><dt>服务器</dt><dd>192.168.2.124:8123</dd></div>
+                  <div><dt>服务器</dt><dd>探针服务</dd></div>
                   <div><dt>API</dt><dd><code>POST /amazon/api/fetch_product_impression</code><br><code>GET /amazon/api/query_job_status</code></dd></div>
                   <div><dt>Webhook</dt><dd>POST <code>/internal/v1/workflow/webhooks/probe_analysis</code></dd></div>
                   <div><dt>前置条件</dt><dd><strong>全部前置</strong> 2.4 数据表、3.2 配置、6.1 探测词均就绪</dd></div>
@@ -300,7 +301,7 @@
           <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">8.1</span> 审计数据质量巡检</button></h3>
           <p class="step-condition"><strong>全部前置</strong> 2.1 目录快照、3.1 数据、7.1 探测均就绪</p>
           <ul class="step-methods" aria-label="执行方式"><li class="method-db">查库</li></ul>
-          <p class="step-timing">逐条巡检 Listing 和 Customers Say，记录达标情况。零达标时仍审计已枚举条目</p>
+          <p class="step-timing">逐条检查 Listing 和 Customers Say。即使全部未达标，仍按 10.1 的范围安排审计</p>
           <template>
             <dl class="step-fields">
                   <div><dt>负责人</dt><dd>AlensX 后端</dd></div>
@@ -309,7 +310,7 @@
                   <div><dt>Webhook</dt><dd>无</dd></div>
                   <div><dt>前置条件</dt><dd><strong>全部前置</strong> 2.1 目录快照、3.1 数据、7.1 探测均就绪</dd></div>
             </dl>
-            <div class="step-execution"><p>等 2.1 目录快照、3.1 Conversion 和 7.1 Impression。</p><p>逐条巡检 Listing 和 Customers Say，记录达标情况并保留告警。</p><p>有可审计条目就提交全量条目，零达标时同样继续。没有条目时记录目录原因。<a href="https://github.com/hkaift-com/AlensX/pull/2125">口径变更</a></p></div>
+            <div class="step-execution"><p>等 2.1 目录快照、3.1 Conversion 和 7.1 Impression。</p><p>逐条巡检 Listing 和 Customers Say，记录达标情况并保留告警。</p><p>只要有可审计条目，即使全部未达标也继续。巡检结果不决定首批范围。没有条目时记录目录原因。<a style="color:var(--accent)" href="https://github.com/hkaift-com/AlensX/pull/2125">口径变更</a></p></div>
           </template>
         </article>
         <article id="step-all-list" class="workflow-step" data-gate="" data-from="probe">
@@ -320,7 +321,7 @@
           <template>
             <dl class="step-fields">
                   <div><dt>负责人</dt><dd>谢磊</dd></div>
-                  <div><dt>服务器</dt><dd>https://192.168.2.133:8768</dd></div>
+                  <div><dt>服务器</dt><dd>竞品服务</dd></div>
                   <div><dt>API</dt><dd><code>POST /competitors</code></dd></div>
                   <div><dt>Webhook</dt><dd>无</dd></div>
                   <div><dt>前置条件</dt><dd>7.1 成功</dd></div>
@@ -341,7 +342,7 @@
           <template>
             <dl class="step-fields">
                   <div><dt>负责人</dt><dd>谢磊</dd></div>
-                  <div><dt>服务器</dt><dd>192.168.2.131:8767（可独立覆盖）</dd></div>
+                  <div><dt>服务器</dt><dd>审计服务（可独立覆盖）</dd></div>
                   <div><dt>API</dt><dd><code>POST /webhook/onboarding-ready</code></dd></div>
                   <div><dt>Webhook</dt><dd>POST <code>/internal/v1/audit-onboarding/webhook</code></dd></div>
                   <div><dt>前置条件</dt><dd><strong>条件放行</strong> 8.1 已完成，有可审计条目，且开关开启</dd></div>
@@ -357,7 +358,7 @@
           <template>
             <dl class="step-fields">
                   <div><dt>负责人</dt><dd>Kent</dd></div>
-                  <div><dt>服务器</dt><dd>192.168.5.130:8000</dd></div>
+                  <div><dt>服务器</dt><dd>竞品爬取服务</dd></div>
                   <div><dt>API</dt><dd><code>POST /api/crawl_webhook</code></dd></div>
                   <div><dt>Webhook</dt><dd>POST <code>/internal/v1/competitor-crawl/webhook</code></dd></div>
                   <div><dt>前置条件</dt><dd>8.2 成功</dd></div>
@@ -373,7 +374,7 @@
           <template>
             <dl class="step-fields">
                   <div><dt>负责人</dt><dd>Richard</dd></div>
-                  <div><dt>服务器</dt><dd>192.168.2.124:8123</dd></div>
+                  <div><dt>服务器</dt><dd>探针服务</dd></div>
                   <div><dt>API</dt><dd><code>POST /amazon/api/run_probe</code><br><code>GET /amazon/api/find_alexa_questions_by_job_id</code></dd></div>
                   <div><dt>Webhook</dt><dd>POST <code>/internal/v1/probe/competitor-qa/webhook</code></dd></div>
                   <div><dt>前置条件</dt><dd>8.2 成功</dd></div>
@@ -390,16 +391,16 @@
           <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">10.1</span> 类目审计</button></h3>
           <p class="step-condition"><strong>条件放行</strong> 8.1 已完成且有可审计条目。启用 9.1 时等回执确认</p>
           <ul class="step-methods" aria-label="执行方式"><li class="method-api">提交 / 查 API</li><li class="method-hook">Webhook</li><li class="method-db">查库</li></ul>
-          <p class="step-timing">202 后等回执。30 分钟无回调则查 API，间隔至少 5 分钟，最长 6 小时</p>
+          <p class="step-timing">在售 ASIN 超过 200 个时，默认先审计近四个完整周发货销售额排名前 200 的商品。其余商品留待周末处理。</p>
           <template>
             <dl class="step-fields">
                   <div><dt>负责人</dt><dd>谢磊</dd></div>
-                  <div><dt>服务器</dt><dd>192.168.2.131:8767</dd></div>
+                  <div><dt>服务器</dt><dd>审计服务</dd></div>
                   <div><dt>API</dt><dd><code>POST /profile</code><br><code>GET /job/{job_id}（异步批次）</code></dd></div>
                   <div><dt>Webhook</dt><dd>POST <code>/internal/v1/audit-batches/webhook</code></dd></div>
                   <div><dt>前置条件</dt><dd><strong>条件放行</strong> 8.1 已完成且有可审计条目。启用 9.1 时等回执确认</dd></div>
             </dl>
-            <div class="step-execution"><p>对 8.1 枚举的全量条目发起审计。默认 50 个 ASIN 一片，200 直接存结果。</p><p>202 等回执，30 分钟无回调后查 API。</p><p>同一批次间隔至少 5 分钟，最长 6 小时。</p><p>在途限额等 5 秒额外短重试 1 次。</p><p>无 job ID 的待投批次约每 60 秒按原快照补投。</p><p>重派前查库。低于 80% 重跑全量，80% 至不足 100% 补缺，100% 收口。</p></div>
+            <div class="step-execution"><p>派发前复核在售状态。默认以 200 个不同 ASIN 为上限，未超限时处理全部符合条件的条目。超限时，按最近四个完整周的发货销售额从高到低选取首批。没有可用销售额时按 ASIN 顺序取前 200 个。</p><p>上限可调整，设为零或负数即关闭分批。首批重试只覆盖本批商品。日常审计同步沿用原有范围。<a style="color:var(--accent)" href="https://github.com/hkaift-com/AlensX/pull/2453">分批规则</a></p><p>选定范围内默认每 50 个 ASIN 一片。收到 HTTP 200 时直接保存结果。</p><p>收到 HTTP 202 时等待回执，30 分钟无回调后查 API。</p><p>同一批次间隔至少 5 分钟，最长 6 小时。</p><p>在途限额等 5 秒额外短重试 1 次。</p><p>无 job ID 的待投批次约每 60 秒按原快照补投。</p><p>重派前核对本批结果。完成率低于 80% 时重跑本批，达到 80% 但尚未完成时只补缺项，全部齐备后结束。</p></div>
           </template>
         </article>
       </div>
@@ -448,16 +449,16 @@
           <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog"><span class="step-number">12.1</span> 重建诊断并请求报告</button></h3>
           <p class="step-condition"><strong>全部前置</strong> 有可用审计产出，已创建的透视、竞品和阻塞任务均为终态</p>
           <ul class="step-methods" aria-label="执行方式"><li class="method-db">查库</li><li class="method-api">提交 / 查 API</li><li class="method-hook">Webhook</li></ul>
-          <p class="step-timing">12 小时无回调主动拉一次。每份报告 error 最多再发 3 次</p>
+          <p class="step-timing">大店先生成首批商品的两份报告。12 小时无回调时主动查询，每份失败报告最多重发 3 次</p>
           <template>
             <dl class="step-fields">
                   <div><dt>负责人</dt><dd>AlensX 后端（重建） / 谢磊（报告）</dd></div>
-                  <div><dt>服务器</dt><dd>AlensX Worker / 192.168.2.131:8767</dd></div>
+                  <div><dt>服务器</dt><dd>AlensX Worker / 审计服务</dd></div>
                   <div><dt>API</dt><dd><code>POST /visibility</code><br><code>POST /seller-audit</code><br><code>GET /visibility</code><br><code>GET /seller-audit</code></dd></div>
                   <div><dt>Webhook</dt><dd>POST <code>/internal/v1/audit-reports/webhook</code></dd></div>
                   <div><dt>前置条件</dt><dd><strong>全部前置</strong> 有可用审计产出，已创建的透视、竞品和阻塞任务均为终态</dd></div>
             </dl>
-            <div class="step-execution"><p>正常收尾等已创建的 4.1 目录补齐、透视、竞品及其他阻塞任务结束。用可用审计产出重建诊断，再请求两份报告。</p><p>回调后 GET 拉 Markdown 和 JSON。已接单 12 小时无回调，主动拉一次。</p><p>每份报告 error 最多额外重发 3 次。首次发现即可发，后两次至少等 15、30 分钟。</p></div>
+            <div class="step-execution"><p>正常收尾等已创建的 4.1 目录补齐、透视、竞品及其他阻塞任务结束。用可用审计产出重建诊断，再请求两份报告。</p><p>回调后 GET 拉 Markdown 和 JSON。已接单 12 小时无回调，主动拉一次。</p><p>每份报告 error 最多额外重发 3 次。首次发现即可发，后两次至少等 15、30 分钟。</p><p>超过分批上限时，首轮报告优先覆盖发货销售额靠前的在售商品。首次授权流程只等待本轮报告，周末补批单独执行。<a style="color:var(--accent)" href="https://github.com/hkaift-com/AlensX/pull/2453">报告范围</a></p></div>
           </template>
         </article>
       </div>
@@ -469,7 +470,7 @@
           <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog">两份报告均就绪</button></h3>
           <p class="step-condition"><strong>全部前置</strong> 本轮 visibility 和 seller_audit 均 ready</p>
           <ul class="step-methods" aria-label="执行方式"><li class="method-db">查库</li></ul>
-          <p class="step-timing">约每 5 分钟检查。报告重试耗尽则失败</p>
+          <p class="step-timing">约每 5 分钟检查本轮报告，无需等周末补批。重试耗尽则失败</p>
           <template>
             <dl class="step-fields">
                   <div><dt>负责人</dt><dd>AlensX 后端</dd></div>
@@ -483,14 +484,59 @@
         </article>
       </div>
     </section>
+    <section class="workflow-stage" aria-labelledby="stage-recurring">
+      <h2 class="workflow-stage-title" id="stage-recurring">首次授权后 · 独立调度（UAT 候选）</h2>
+      <div class="workflow-row" style="--columns:3">
+        <article id="step-daily" class="workflow-step" data-gate="" data-from="">
+          <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog">基础数据每日同步</button></h3>
+          <p class="step-condition">授权有效的店铺，覆盖体验版和未勾选商品</p>
+          <ul class="step-methods" aria-label="执行方式"><li class="method-local">每日错峰</li><li class="method-hook">成功回执</li></ul>
+          <p class="step-timing">同步在售目录，更新销量、库存和广告数据。基础同步不扣次数或积分。</p>
+          <template>
+            <dl class="step-fields">
+              <div><dt>执行范围</dt><dd>首次流程已成功或带提醒结束的店铺</dd></div>
+              <div><dt>执行时间</dt><dd>平台按公司错峰安排。保留暂停和跳过下一次的设置。</dd></div>
+            </dl>
+            <div class="step-execution"><p>平台每天按授权范围更新基础数据。套餐变更不影响同步频率，客户无需在任务中心另行安排。</p><p>SP 数据到达后核对在售目录并更新经营数据，广告数据到达后更新广告统计和投放状态。系统忽略重复或更早的成功回执，失败后可重试。</p><p><a style="color:var(--accent)" href="https://github.com/hkaift-com/AlensX/pull/2449">每日同步</a> · <a style="color:var(--accent)" href="https://github.com/hkaift-com/AlensX/pull/2458">任务中心与计费</a></p></div>
+          </template>
+        </article>
+        <article id="step-planned" class="workflow-step" data-gate="" data-from="">
+          <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog">套餐分析与审计恢复</button></h3>
+          <p class="step-condition">按套餐频率、商品范围和任务排期执行</p>
+          <ul class="step-methods" aria-label="执行方式"><li class="method-api">任务到期</li><li class="method-local">本地重试</li></ul>
+          <p class="step-timing">基础同步不会提前触发采集、探测、审计或报告刷新。日常审计结果已保存时，可单独重试后续处理。</p>
+          <template>
+            <dl class="step-fields">
+              <div><dt>执行范围</dt><dd>各任务按计划独立判断是否到期。同轮到期时，先执行有依赖关系的上游任务。</dd></div>
+              <div><dt>恢复范围</dt><dd>日常审计及其手动触发批次中，成功或部分成功的批次。首次授权的审计另按 10.1 处理。</dd></div>
+            </dl>
+            <div class="step-execution"><p>审计结果已保存后，若诊断或可见性重建失败，系统保留已完成的结果，读取本地最新数据重试，无需再次提交审计。已处理批次收到迟到的失败回执时，保留原结果。</p><p>重试间隔从 1、2、4 分钟逐步延长，最多 60 分钟。开启自动调度后可自动恢复，也可人工补排。</p><p><a style="color:var(--accent)" href="https://github.com/hkaift-com/AlensX/pull/2449">套餐调度</a> · <a style="color:var(--accent)" href="https://github.com/hkaift-com/AlensX/pull/2524">审计恢复</a></p></div>
+          </template>
+        </article>
+        <article id="step-weekend" class="workflow-step" data-gate="" data-from="">
+          <h3 class="workflow-step-title"><button type="button" class="step-details" aria-haspopup="dialog">大店周末补批</button></h3>
+          <p class="step-condition">超过分批上限且仍有待处理商品的店铺</p>
+          <ul class="step-methods" aria-label="执行方式"><li class="method-api">默认周六 02:00（香港时间）</li></ul>
+          <p class="step-timing">只处理首批以外仍在售的商品。按套餐勾选范围补报告，另补首次授权时延后的审计。自动补批跳过体验版。</p>
+          <template>
+            <dl class="step-fields">
+              <div><dt>执行时间</dt><dd>默认每周六 02:00，平台可调整。关闭分批时跳过。</dd></div>
+              <div><dt>报告范围</dt><dd>剔除首批和已下架商品，再按当前套餐勾选范围补可见性、诊断两份报告。</dd></div>
+            </dl>
+            <div class="step-execution"><p>仅当首次授权时有商品延后审计，才补交这些商品的审计任务，并跳过当天已审计的条目。</p><p>报告请求受理且需补交的审计任务提交成功后，移除相应待办。提交失败时保留待办，留到下轮处理。</p><p><a style="color:var(--accent)" href="https://github.com/hkaift-com/AlensX/pull/2453">大店分批与周末补批</a></p></div>
+          </template>
+        </article>
+      </div>
+    </section>
   </div>
   <p class="workflow-note">通用 job 最多执行 3 次（含首次），两次重派分别等 10 秒和 20 秒，通用时限 24 小时。3.1、7.1、9.1 走长等待规则。</p>
+  <p class="workflow-note">历史版本 · <a style="color:var(--accent)" href="https://github.com/hkaift-com/AlensX/issues/2351#issuecomment-7573248132">12 月 10 日 UAT <code>55cc0b3a</code></a> 随 <a style="color:var(--accent)" href="https://github.com/hkaift-com/AlensX/issues/2358#issuecomment-7577467410">v1.15.0</a> 发布，当时首次审计覆盖全部可审计条目。</p>
   <dialog class="workflow-dialog" aria-labelledby="workflow-detail-title">
     <div class="dialog-header">
       <h2 id="workflow-detail-title"></h2>
       <form method="dialog"><button class="dialog-close" type="submit" autofocus aria-label="关闭步骤详情">×</button></form>
     </div>
-    <p class="dialog-note">服务器为代码默认值或组件名称，部署环境可覆盖。Webhook 地址以本环境 AlensX 后端为准。</p>
+    <p class="dialog-note">本图展示 UAT 候选流程。执行时间和分批上限为默认值，各环境可调整。</p>
     <div class="dialog-content"></div>
   </dialog>
 </main>

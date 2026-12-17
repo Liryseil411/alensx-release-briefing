@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Alens.X 候选版变化、12 月 3 日验收记录及 12 月 10 日增量补测状态。">
+<meta name="description" content="Alens.X 12 月 17 日候选版本、两轮 UAT 验收结果、本周生产发布和历史记录。">
 <meta name="robots" content="noindex">
-<title>12 月 10 日候选版本进度 · Alens.X</title>
+<title>12 月 17 日候选版本进度 · Alens.X</title>
 <link rel="stylesheet" href="./plan-navigation.css">
 <style>
 :root {
@@ -78,6 +78,10 @@ h3 { font-size:1.025rem; line-height:1.5; }
   background:var(--accent-surface);
 }
 .verification h2 { margin-bottom:0; }
+.history { margin-top:24px; }
+.history summary { color:var(--accent); cursor:pointer; font-weight:650; }
+.history-note { margin:8px 0 16px; color:var(--muted); }
+.history .release-header { border-top-color:var(--border); }
 @media (max-width:620px) {
   .release-facts,.release-items { grid-template-columns:1fr; }
   .release-facts { gap:8px; }
@@ -121,13 +125,103 @@ h3 { font-size:1.025rem; line-height:1.5; }
 </header>
 <main>
   <header class="release-header">
-    <p class="release-label">即将上线</p>
-    <h1>Alens.X 2026 年 12 月 10 日候选版本进度</h1>
-    <p class="lead">本轮增量涉及工作台修复建议与整稿发布、统一报告、竞品补采，以及诊断与探测历史。免费试用和店铺准备流程继续纳入验收。</p>
+    <p class="release-label">即将上线 · UAT 验收中</p>
+    <h1>Alens.X 2026 年 12 月 17 日候选版本进度</h1>
+    <p class="lead">本轮重点是分批发布商品改动、保留历史报告和加快探测进度显示。试用、店铺权限和库存问答仍有问题待修复，当前尚未放行。</p>
     <dl class="release-facts">
       <div>
         <dt>当前生产版本</dt>
-        <dd><a href="./">v1.14.0</a></dd>
+        <dd><a href="./#dec-14">v1.15.2 + 12 月 16 日热修</a> · <code>644f4a62</code></dd>
+      </div>
+      <div>
+        <dt>本轮 UAT 版本</dt>
+        <dd><a href="https://github.com/hkaift-com/AlensX/issues/2620#issuecomment-7801837808"><code>30159806</code></a> · 17:43 已部署</dd>
+      </div>
+      <div>
+        <dt>正式版本号与上线日期</dt>
+        <dd>待确认</dd>
+      </div>
+    </dl>
+  </header>
+
+  <section class="verification" aria-labelledby="latest-title">
+    <h2 id="latest-title">12 月 17 日验收进度</h2>
+    <p><strong>11:52 · 首轮 <a href="https://github.com/hkaift-com/AlensX/issues/2620#issuecomment-7794447783"><code>f5c415cd</code></a></strong>　全面验收共 362 项，152 项通过、31 项未通过，其余 179 项部分验证、受阻或另行跟进。<a href="https://github.com/hkaift-com/AlensX/issues/2620#issuecomment-7796856633">首轮记录</a></p>
+    <p><strong>17:43 · 更新至 <code>30159806</code></strong>　18:22 回填的 <a href="https://github.com/hkaift-com/AlensX/issues/2620#issuecomment-7802802278">13 张缺陷单复测</a>中，4 张通过、4 张未通过、5 张部分验证。本轮按工单统计，不能与首轮用例数相加。</p>
+    <p><strong>已通过</strong>　商品标题和搜索按站点区分、合并报告完整打印、探测进度及时显示、任务刷新费用提示。</p>
+    <p><strong>仍未通过</strong>　成员的店铺可见范围、试用剩余次数显示、库存追问的异常处理、试用问题与品类的匹配。</p>
+    <p><strong>部分验证</strong>　试用新资料、站点执行记录与竞品、审批范围、只读视角导出限制、缺失回答数量提示。部分场景还需现场样本。</p>
+  </section>
+
+  <section aria-labelledby="candidate-seller">
+    <h2 id="candidate-seller">卖家端候选变化</h2>
+    <ul class="release-items" role="list">
+      <li>
+        <h3>工作台与发布</h3>
+        <p>对照原文、建议和修订稿，选择要引用的竞品建议。按字段分批确认、预检和提交，逐批查看回执，并保留尚未提交的草稿。<a href="https://github.com/hkaift-com/AlensX/pull/2433">发布流程</a></p>
+      </li>
+      <li>
+        <h3>商品诊断与配置</h3>
+        <p>同一件商品在不同站点使用当地标题和搜索词。执行记录及竞品按所选站点查询，返回商品列表保留筛选条件。</p>
+      </li>
+      <li>
+        <h3>经营洞察与报告</h3>
+        <p>刷新范围变小时保留原有的完整报告，并叠加最新结果。从首页或经营洞察打印合并报告时，历史和更新两段都可完整分页。<a href="https://github.com/hkaift-com/AlensX/pull/2570">报告范围</a></p>
+      </li>
+      <li>
+        <h3>免费试用</h3>
+        <p>使用本轮或有效复用任务的新资料，额度用完后阻止创建诊断。回答不足时补充缺失数量。跨月退次按原扣次月份处理。</p>
+      </li>
+      <li>
+        <h3>探测与任务中心</h3>
+        <p>探测任务加载时不再先显示 0/0。历史回答按站点和轮次查询。刷新报告前，按实际周期解释免费次数和本次费用。</p>
+      </li>
+      <li>
+        <h3>小透助手</h3>
+        <p>从对话跳转到业务页面时保留商品与站点。库存追问会结合当前商品，未指定商品时先澄清。异常情况下仍需核对回答范围。</p>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="candidate-ops">
+    <h2 id="candidate-ops">运营与插件候选变化</h2>
+    <ul class="release-items" role="list">
+      <li>
+        <h3>店铺授权 Workflow</h3>
+        <p>大店首次审计和相关报告按批次处理。每日同步与套餐分析分别调度，已完成的审计批次可在恢复时保留。<a href="./workflow.html">查看流程图</a></p>
+      </li>
+      <li>
+        <h3>运行监控与审批</h3>
+        <p>后台集中显示服务状态、新店接入进度和故障处理记录。委派审批与只读视角正在补验，外部告警投递需另行确认。</p>
+      </li>
+      <li>
+        <h3>注册与登录短信</h3>
+        <p>大陆企业短信根据操作类型选择模板，明确未送达时可补发一次。登录短信模板已在 UAT 复测通过，生产切换仍需确认。<a href="https://github.com/hkaift-com/AlensX/issues/2642#issuecomment-7801534241">复测记录</a></p>
+      </li>
+      <li>
+        <h3>ChatGPT 插件</h3>
+        <p>在授权范围内查询商品诊断、修复方案和探测历史。真实客户端的筛选、翻页与原始问答仍需补验。<a href="https://github.com/hkaift-com/AlensX/issues/2660">跟进记录</a></p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="verification" aria-labelledby="prod-title">
+    <h2 id="prod-title">本周已上线</h2>
+    <p><strong>12 月 14 日 · v1.15.2</strong>　试用减少无效等待，按所选站点读取资料。探测失败或中断时退回次数，样本不足但生成报告时仍计 1 次。</p>
+    <p><strong>12 月 16 日 · 经营洞察热修</strong>　大店按需加载销售与库存明细，按授权范围排序和翻页。<a href="https://github.com/hkaift-com/AlensX/issues/2517#issuecomment-7800369065">生产复测</a> · <a href="./#december">查看 12 月全部发布</a></p>
+  </section>
+
+  <details class="history" id="dec-10">
+    <summary>历史记录 · 12 月 10 日候选版及 12 月 3 日验收</summary>
+    <p class="history-note">以下为当时的候选快照。<code>55cc0b3a</code> 已于 12 月 10 日随 <a href="https://github.com/hkaift-com/AlensX/issues/2358#issuecomment-7577467410">v1.15.0</a> 上线，开关和验收状态以各项后续记录为准。</p>
+  <header class="release-header">
+    <p class="release-label">历史快照</p>
+    <h2>Alens.X 2026 年 12 月 10 日候选版本进度</h2>
+    <p class="lead">本轮增量涉及工作台修复建议与整稿发布、统一报告、竞品补采，以及诊断与探测历史。免费试用和店铺准备流程继续纳入验收。</p>
+    <dl class="release-facts">
+      <div>
+        <dt>当时生产版本</dt>
+        <dd><a href="./#nov-23">v1.14.0</a></dd>
       </div>
       <div>
         <dt>本轮 UAT 版本</dt>
@@ -217,6 +311,7 @@ h3 { font-size:1.025rem; line-height:1.5; }
     <p><strong>12 月 3 日 UAT 记录</strong>　已验证卖家登录与会话、诊断质量筛选、销量环比和报告刷新报价。免费试用、自动探测完整流程、管理端及插件尚需补验，小透与经营洞察页面的数据一致性需复测。<a href="https://github.com/hkaift-com/AlensX/issues/2121">原测试单</a></p>
     <p><strong>12 月 10 日增量补测</strong>　<code>55cc0b3a</code> 于香港时间 10:50 部署到 UAT，业务验收结果待回填。补测关注工作台统一建议与整稿发布预检、统一报告、企业短信、竞品补采、新品沙盘可见性和独立插件。<a href="https://github.com/hkaift-com/AlensX/issues/2351#issuecomment-7573248132">部署回执</a> · <a href="https://github.com/hkaift-com/AlensX/issues/2351">本轮测试单</a></p>
   </section>
+  </details>
 </main>
 </body>
 </html>
