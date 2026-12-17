@@ -84,6 +84,7 @@ dialog .dialog-header h2 { font-size:18px }
 .p-features .find { width:clamp(240px,24vw,365px) }
 .p-features .toolbar .updates { margin-left:auto }
 .p-features .toolbar .feature-todo-toggle { gap:8px }
+.p-features .toolbar label:has([data-column-filter]) { font-size:13px }
 .p-features .feature-todo-toggle input {
   appearance:none; width:30px; height:18px; padding:2px; border:none; border-radius:10px;
   background:#adbdc2; cursor:pointer; display:inline-block; position:relative;
@@ -101,7 +102,7 @@ dialog .dialog-header h2 { font-size:18px }
 .feature-table .evidence-col,.feature-table tr:not(.module-row) > :last-child { display:none }
 .feature-table th + th,.feature-table th + td,.feature-table td + td,.feature-row th { border-inline:0 }
 .feature-table thead th { padding:0 7px; height:46px; vertical-align:middle; color:#425860; background:var(--subtle); font-size:13px; border-color:var(--border) }
-.feature-table thead th:first-child,.feature-row th,.module-row th { padding-left:18px }
+.feature-table thead th:first-child,.feature-table .feature-row th,.module-row th { padding-left:18px }
 .feature-table thead th:nth-child(n+3),.feature-table td[data-channel] { text-align:center }
 .column-tool { display:inline-flex; gap:6px; align-items:center; position:relative; padding:10px 0; cursor:pointer }
 .column-tool .column-label { margin:0 }
@@ -113,18 +114,18 @@ dialog .dialog-header h2 { font-size:18px }
 .filtered .column-tool::after,.column-tool:hover::after { background:var(--accent) }
 .column-tool:focus-within { outline:2px solid var(--accent); outline-offset:1px }
 .feature-table .column-tool select { position:absolute; inset:0; height:100%; opacity:0; cursor:pointer; min-width:100%; color:var(--text); background:#fff }
-.feature-table .module-row th { background:#edf6f3; color:#246359; font-weight:600; font-size:13px; border-block:0 1px; border-color:#dbeae6; padding-block:8px }
+.feature-table .module-row th { background:#edf6f3; color:#246359; font-weight:600; font-size:13px; border-bottom:1px solid #dbeae6; padding-block:8px }
 .module-row th span::after { content:attr(data-count); font-size:12px; color:#567872; margin-left:10px; font-weight:400 }
 .feature-row:nth-child(odd),.feature-row { --row-background:var(--surface) }
 .feature-table .feature-row:hover,.feature-table .feature-row:focus-within { --row-background:#f7fbfa }
 .feature-row td,.feature-row th { padding:12px 8px; border-color:#e7edee; vertical-align:middle; font-size:14px; line-height:1.55 }
-.feature-row .feature-name { color:var(--text); font-weight:600; display:inline; line-height:1.55 }
-.feature-name:hover { color:var(--accent) }
+.feature-row .feature-name { color:#1b4646; font-weight:600; display:inline; line-height:1.55 }
+.feature-row .feature-name:hover { color:var(--accent) }
 .feature-row .feature-id { color:#73868d; width:32px; font-size:12px; font-weight:400; margin-right:4px; font-family:ui-monospace, SFMono-Regular, Consolas, monospace }
 .feature-row .feature-brief { display:block; color:#43585f; overflow:visible }
 .feature-row td[data-channel] { color:var(--muted); font-size:13px; padding-inline:4px }
 .feature-row .empty-state { color:#bac7ca }
-.feature-row .status-text[data-state=supported]::before { content:''; display:inline-block; width:11px; height:6px; border:solid var(--fixed); border-width:0 0 2px 2px; transform:translateY(-3px) rotate(-45deg) }
+.feature-row td[data-status="已支持"] .status-text::before { content:''; display:inline-block; width:11px; height:6px; border:solid var(--fixed); border-width:0 0 2px 2px; transform:translateY(-3px) rotate(-45deg) }
 .feature-row [data-state=preview] .status-text { color:#366b8a }
 .feature-row .feature-write-marker { margin:3px 0 2px 6px; font-weight:500; color:#43616b; background:#f4f7f8; border-color:#dfe6e8; font-size:11px }
 .feature-row .feature-candidate { display:none }
@@ -132,6 +133,7 @@ dialog .dialog-header h2 { font-size:18px }
 .with-updates .feature-candidate strong { position:absolute; clip-path:inset(50%); width:1px; overflow:hidden }
 .feature-row .feature-project { color:var(--muted) }
 .feature-row .feature-project strong { display:none }
+.feature-row .feature-name:focus-visible { outline-offset:3px }
 .feature-row .feature-todo-marker { width:20px; height:20px; vertical-align:middle }
 
 /* Backlog and planning */
@@ -344,6 +346,7 @@ body:has(#flow-board.expanded) { overflow:hidden }
   .feature-table .description-col { width:210px }
   .feature-row .feature-id { display:block }
   .feature-table .feature-row :is(td,th) { padding-block:10px }
+  .feature-table .feature-row th { padding-inline:9px 5px }
   .feature-table thead th { height:40px }
   .feature-row .feature-write-marker { margin-left:0; padding-inline:4px; line-height:1.4 }
   .table-scroll { border-radius:7px }
