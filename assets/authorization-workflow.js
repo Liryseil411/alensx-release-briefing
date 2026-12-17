@@ -68,7 +68,7 @@ function merge(inputs, outputs) {
 
 function drawEdges() {
   paths.replaceChildren();
-  if (!diagramWidth.matches) return;
+  if (!diagramWidth.matches || graph.querySelector(".workflow-stage").hidden) return;
 
   const bounds = graph.getBoundingClientRect();
   const positions = new Map(steps.map(card => [card.id.slice(5), point(card, bounds)]));
@@ -191,14 +191,37 @@ document.addEventListener('keydown', event => {
     syncFull();
   }
 });
-function highlightStage() {
-  const recurring = location.hash === '#stage-recurring';
+const stages = [...graph.querySelectorAll('.workflow-stage')];
+const recurringStage = graph.querySelector('[aria-labelledby="stage-recurring"]');
+
+function selectStage() {
+  const target = document.getElementById(location.hash.slice(1));
+  const all = location.hash === '#flow-all';
+  const recurring = recurringStage.contains(target);
+  const selected = all ? '#flow-all' : recurring ? '#stage-recurring' : '#stage-1';
+  for (const stage of stages) stage.hidden = !all && (stage === recurringStage) !== recurring;
+  board.classList.toggle('recurring-only', recurring && !all);
   for (const link of board.querySelectorAll('.seg a')) {
-    if ((link.hash === '#stage-recurring') === recurring) link.setAttribute('aria-current','location');
+    if (link.hash === selected) link.setAttribute('aria-current','location');
     else link.removeAttribute('aria-current');
   }
+  resizeDiagram();
+  viewport.scrollLeft = 0;
+  if (target && graph.contains(target) && location.hash !== selected) {
+    target.scrollIntoView({block:'center'});
+  } else if (document.fullscreenElement || board.classList.contains('expanded')) {
+    board.scrollTop = 0;
+  } else {
+    window.scrollTo(0,0);
+  }
 }
-window.addEventListener('hashchange', highlightStage);
+board.querySelector('.seg').addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (link && link.hash === location.hash) {
+    event.preventDefault();
+    selectStage();
+  }
+});
+window.addEventListener('hashchange', selectStage);
 new ResizeObserver(resizeDiagram).observe(viewport);
-highlightStage();
-resizeDiagram();
+selectStage();

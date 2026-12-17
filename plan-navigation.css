@@ -79,7 +79,7 @@ dialog .dialog-header { z-index:2 }
 dialog .dialog-header h2 { font-size:18px }
 
 /* Coverage matrix */
-.p-features main { height:calc(100dvh - 65px); padding-block:20px; min-height:420px }
+.p-features main { height:calc(100dvh - 65px); padding-block:18px 8px; min-height:420px }
 .p-features .toolbar { margin:0 0 16px; gap:10px 14px }
 .p-features .find { width:clamp(240px,24vw,365px) }
 .p-features .toolbar .updates { margin-left:auto }
@@ -136,6 +136,14 @@ dialog .dialog-header h2 { font-size:18px }
 .feature-row .feature-name:focus-visible { outline-offset:3px }
 .feature-row .feature-todo-marker { width:20px; height:20px; vertical-align:middle }
 
+.matrix-key { display:flex; flex-wrap:wrap; justify-content:space-between; color:var(--muted); font-size:12px; padding-top:7px }
+.matrix-key b { color:var(--fixed) }
+.feature-table .feature-row .feature-name { overflow-wrap:anywhere }
+.table-scroll { scroll-padding-block-start:50px }
+@media(max-width:620px) {
+  .matrix-key { font-size:11px; gap:0 10px }
+}
+
 /* Backlog and planning */
 #review > .stack { gap:20px !important }
 .requirements-categories { top:18px }
@@ -147,7 +155,23 @@ dialog .dialog-header h2 { font-size:18px }
 .requirements-view .requirements-search { flex-basis:320px }
 .requirement-item { padding-block:14px }
 .requirement-item:hover { background:#fafcfc }
-.requirement-item .lane { font-size:13px; color:var(--muted); margin-right:8px }
+.requirement-item-line { grid-template-columns:minmax(0,1fr) 92px 84px minmax(125px,17%); align-items:center; gap:12px }
+.task-columns { background:var(--subtle); padding:8px 18px; font-size:13px; color:var(--muted); font-weight:600; border-block:1px solid var(--border) }
+.task-columns span:last-child { text-align:right }
+.requirement-status-group + .requirement-status-group { border-top:1px solid var(--border) }
+.task-lane,.task-state { color:var(--muted); font-size:13px }
+.task-state::before { content:''; display:inline-block; margin-right:6px; width:7px; height:7px; background:#8998a0; border-radius:50% }
+[data-requirement-status=tracked] .task-state::before { background:#138574 }
+[data-requirement-status=unfiled] .task-state::before { background:#c58b32 }
+.requirement-item-side a { white-space:normal }
+@media(max-width:1050px) {
+  .task-columns { display:none }
+  .requirement-item-line { display:flex; flex-wrap:wrap; gap:6px 12px }
+  .requirement-copy { width:100% }
+  .task-lane::before { content:'主责 · ' }
+  .requirement-item-side { margin-left:auto }
+  .requirement-statuses { border-bottom:1px solid var(--border) }
+}
 .requirement-item .requirement-item-side { max-width:300px; align-items:center }
 .requirement-item-side .requirement-links { justify-content:end }
 .requirement-status-group h3 { background:var(--subtle); color:#415861; font-size:13px }
@@ -214,15 +238,22 @@ dialog .dialog-header h2 { font-size:18px }
 .p-upcoming .verification { padding:0; background:none; border:0 }
 .retest,.rounds { color:var(--accent); font-size:14px }
 .rounds summary { width:fit-content }
-.test-report { margin:12px 0; background:var(--surface); border-radius:9px; border:1px solid var(--border) }
-.test-report > div { display:grid; grid-template-columns:128px 1fr; align-items:baseline; gap:12px; padding:12px 18px }
-.test-report > div + div { border-top:1px solid var(--border) }
-.test-report strong { font-size:14px; display:flex; justify-content:space-between; align-items:baseline; padding-right:20px }
-.test-report strong b { font-size:17px }
-.test-report .fail { color:var(--open) }
-.test-report .pending { color:var(--partial) }
-.test-report .pass { color:var(--fixed) }
-.verification .test-report p { margin:0; font-size:14px; color:var(--text) }
+.results { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:12px 0; padding-block:15px; background:var(--surface); border-radius:9px; border:1px solid var(--border) }
+.results details { padding:0 20px; font-size:14px }
+.results details + details { border-left:1px solid var(--border) }
+.results summary { font-weight:650 }
+.results summary b { font-size:18px; margin-left:5px }
+.results .failed summary { color:var(--open) }
+.results .pending summary { color:var(--partial) }
+.results .passed summary { color:var(--fixed) }
+.results ul { padding-left:17px; margin:6px 0 0; line-height:1.75 }
+.results li::marker { color:#91a5a9 }
+.results small { color:var(--muted); font-size:12px }
+@media(max-width:760px) {
+  .results { grid-template-columns:1fr; padding:0 14px }
+  .results details { padding:10px 0 }
+  .results details + details { border-left:0; border-top:1px solid var(--border) }
+}
 .release-items li { padding:16px 20px }
 .release-items li h3 { font-size:15px }
 .release-items p,.p-upcoming .verification p { font-size:14px; line-height:1.75 }
@@ -278,6 +309,23 @@ body:has(#flow-board.expanded) { overflow:hidden }
 .workflow-stage + .workflow-stage { margin-top:32px }
 .workflow-step .step-condition,.workflow-step .step-timing { font-size:14px }
 
+
+.flow-notes { margin-top:16px; font-size:14px; color:var(--accent) }
+.flow-notes .workflow-note { margin:8px 0 }
+.recurring-only .workflow-stage[aria-labelledby=stage-recurring] { border:0; margin-top:0; padding-top:16px }
+.recurring-only .workflow-legend { display:none }
+#flow-window .workflow-graph { margin-inline:auto }
+@media(min-width:851px) {
+  .mast { position:sticky; top:0 }
+  .requirements-categories { top:82px }
+  .period-rail { position:sticky; top:82px; max-height:calc(100dvh - 98px); overflow:auto; scrollbar-width:thin }
+  #flow-board:not(:fullscreen):not(.expanded) .flow-tools { top:65px }
+  html { scroll-padding-top:80px }
+}
+@media(max-width:620px) {
+  .flow-tools .seg { font-size:13px }
+  .flow-tools .seg a { font-size:13px; padding-inline:8px }
+}
 
 /* Narrow screens */
 @media(max-width:1020px) {
@@ -371,8 +419,6 @@ body:has(#flow-board.expanded) { overflow:hidden }
   .p-upcoming h1,.workflow-header h1 { font-size:21px }
   .p-upcoming .release-facts > div { display:flex; align-items:baseline; gap:6px 14px; flex-wrap:wrap }
   .p-upcoming .release-facts dd { font-size:14px; margin:0 }
-  .test-report > div { grid-template-columns:1fr; padding:10px 14px; gap:2px }
-  .test-report strong { justify-content:start; gap:8px }
   .release-items li { padding:12px 14px }
   .p-upcoming section { margin-top:18px }
   .issue-head { display:none }
@@ -411,7 +457,7 @@ body:has(#flow-board.expanded) { overflow:hidden }
   .p-todo .requirements-category[aria-pressed=true],.p-todo .requirements-status[aria-pressed=true] { background:var(--accent-surface) }
 }
 @media print {
-  .mast,body .flow-tools,.incident-tools,.p-features .toolbar,#active-filters,.period-rail,.log-main .filters,.link-button { display:none !important }
+  .matrix-key,.mast,body .flow-tools,.incident-tools,.p-features .toolbar,#active-filters,.period-rail,.log-main .filters,.link-button { display:none !important }
   .sr:is(h1) { position:static !important; height:auto; width:auto; clip-path:none; margin-bottom:12px !important }
   .p-features main { height:auto; padding:0 }
   .p-features .table-scroll,#flow-window,.log-main .table-wrap { overflow:visible; max-height:none }
@@ -420,6 +466,7 @@ body:has(#flow-board.expanded) { overflow:hidden }
   .feature-table .column-tool::after { display:none }
   .feature-row .feature-candidate { display:block }
   .history-layout { display:block }
+  .workflow-stage[hidden] { display:block !important }
   .workflow-graph { width:auto !important; zoom:1 !important }
   .incident,.log-section article,.feature-row { break-inside:avoid }
   #recent[hidden],#archive[hidden] { display:block !important }

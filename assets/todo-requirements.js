@@ -131,6 +131,10 @@
     }
     copy.append(title, element('p', item.action, 'requirement-action'));
 
+    const lane = element('span', item.record.lane || '—', 'task-lane');
+    lane.title = '主责';
+    const states = { tracked: '已有 Issue', unfiled: '未开单', closed: '已关闭' };
+    const state = element('span', states[item.status], 'task-state');
     const side = element('div', '', 'requirement-item-side');
     const identifiers = element('div', '', 'requirement-links');
     if (item.issues.length) {
@@ -138,10 +142,8 @@
     } else {
       identifiers.append(element('span', item.label, 'secondary'));
     }
-    // Lane is the accountable team from the issue, not an inferred individual.
-    if (item.record.lane) side.append(element('span', item.record.lane, 'lane'));
     side.append(identifiers);
-    line.append(copy, side);
+    line.append(copy, lane, state, side);
     li.append(line);
 
     const details = displayDetails(item);
@@ -298,7 +300,7 @@
       const section = element('section', '', 'requirement-status-group');
       const list = element('ul', '', 'requirement-items');
       list.append(...items.map(item => displayItem(item, showCategory)));
-      section.append(element('h3', label), list);
+      section.append(element('h3', label, category === archiveKey ? '' : 'sr'), list);
       content.append(section);
     }
 
@@ -324,6 +326,10 @@
       });
 
       const content = document.createDocumentFragment();
+      const columns = element('div', '', 'requirement-item-line task-columns');
+      columns.setAttribute('aria-hidden', 'true');
+      for (const text of ['事项', '主责', '状态', '工单与详情']) columns.append(element('span', text));
+      content.append(columns);
       let visible = 0;
       if (history) {
         const archiveOrder = [...new Set(archived.map(item => item.group))];
@@ -342,6 +348,7 @@
           visible += inState.length;
         }
       }
+      if (!visible) columns.remove();
       if (!visible) content.append(element('p', '没有符合筛选条件的事项。', 'requirements-empty'));
       counts.textContent = '显示 ' + visible + ' 项';
       results.replaceChildren(content);

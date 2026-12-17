@@ -27,13 +27,16 @@
       expand.setAttribute('aria-expanded', String(open));
     }
     function syncSection() {
-      const archived = ['#archive','#snapshot','#chart','#server-title','#category-title','#focus-title'].includes(location.hash);
+      const target = document.getElementById(location.hash.slice(1));
+      const archived = document.getElementById('archive').contains(target);
       document.getElementById('recent').hidden = archived;
       document.getElementById('archive').hidden = !archived;
       for (const link of incidentNav.children) {
         if ((link.hash === '#archive') === archived) link.setAttribute('aria-current','page');
         else link.removeAttribute('aria-current');
       }
+      if (!target || target.id === 'recent' || target.id === 'archive') window.scrollTo(0, 0);
+      else target.scrollIntoView();
     }
     expand.addEventListener('click', () => {
       const open = !items.every(item => item.open);

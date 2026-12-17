@@ -111,8 +111,8 @@ h3 { font-size:1.025rem; line-height:1.5; }
   .release-header,.release-items li,.verification { break-inside:avoid; }
 }
 </style>
-<link rel="stylesheet" href="./plan-navigation.css?v=5">
-<script defer src="./assets/briefing.js?v=5"></script>
+<link rel="stylesheet" href="./plan-navigation.css?v=6">
+<script defer src="./assets/briefing.js?v=6"></script>
 </head>
 <body class="p-upcoming">
 <header class="mast"><div class="mast-inner">
@@ -130,7 +130,7 @@ h3 { font-size:1.025rem; line-height:1.5; }
   </div></header>
 <main>
   <header class="release-header">
-    <div class="title-line"><h1><time datetime="2026-12-17">12 月 17 日</time>候选版本</h1><span class="uat-state">UAT 验收中，尚未放行</span></div>
+    <div class="title-line"><h1><time datetime="2026-12-17">12 月 17 日</time> 候选版本</h1><span class="uat-state">UAT 验收中，尚未放行</span></div>
     <p class="lead">商品改动可分批发布，历史报告保留完整内容，探测进度显示更快。</p>
     <dl class="release-facts">
       <div>
@@ -150,10 +150,20 @@ h3 { font-size:1.025rem; line-height:1.5; }
 
   <section class="verification" aria-labelledby="latest-title">
     <div class="title-line"><h2 id="latest-title">缺陷复测</h2><a class="retest" href="https://github.com/hkaift-com/AlensX/issues/2620#issuecomment-7802802278">13 张工单 · 18:22</a></div>
-    <div class="test-report">
-      <div class="fail"><strong>未通过 <b>4</b></strong><p>成员的店铺可见范围、试用剩余次数显示、库存追问的异常处理、试用问题与品类的匹配。</p></div>
-      <div class="pending"><strong>部分验证 <b>5</b></strong><p>试用新资料、站点执行记录与竞品、审批范围、只读视角导出限制、缺失回答数量提示。部分场景还需现场样本。</p></div>
-      <div class="pass"><strong>已通过 <b>4</b></strong><p>商品标题和搜索按站点区分、合并报告完整打印、探测进度及时显示、任务刷新费用提示。</p></div>
+    <div class="results">
+      <details class="failed" open>
+        <summary>未通过 <b>4</b></summary>
+        <ul><li>成员可见的店铺范围</li><li>试用剩余次数显示</li><li>库存追问异常处理</li><li>试用问题与品类匹配</li></ul>
+      </details>
+      <details class="pending" open>
+        <summary>部分验证 <b>5</b></summary>
+        <ul><li>试用新资料</li><li>站点执行记录与竞品</li><li>审批范围</li><li>只读视角导出限制</li><li>缺失回答数量提示</li></ul>
+        <small>部分场景还需现场样本。</small>
+      </details>
+      <details class="passed" open>
+        <summary>已通过 <b>4</b></summary>
+        <ul><li>商品标题和搜索按站点区分</li><li>合并报告完整打印</li><li>探测进度及时显示</li><li>任务刷新费用提示</li></ul>
+      </details>
     </div>
     <details class="rounds"><summary>首轮验收与复测记录</summary>
       <p><strong>11:52 · 首轮 <a href="https://github.com/hkaift-com/AlensX/issues/2620#issuecomment-7794447783"><code>f5c415cd</code></a></strong>　全面验收共 362 项，152 项通过、31 项未通过，其余 179 项部分验证、受阻或另行跟进。<a href="https://github.com/hkaift-com/AlensX/issues/2620#issuecomment-7796856633">首轮记录</a></p>

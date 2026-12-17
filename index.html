@@ -51,8 +51,8 @@ tbody tr:last-child td, tbody tr:last-child th { border-bottom:0; }
 #period-note { margin-top:8px; }
 @media (max-width:700px) { .periods a:last-child { margin-inline-start:0; } }
 </style>
-<link rel="stylesheet" href="./plan-navigation.css?v=5">
-<script defer src="./assets/briefing.js?v=5"></script>
+<link rel="stylesheet" href="./plan-navigation.css?v=6">
+<script defer src="./assets/briefing.js?v=6"></script>
 </head>
 <body class="p-index">
 <header class="mast"><div class="mast-inner">
@@ -89,9 +89,9 @@ tbody tr:last-child td, tbody tr:last-child th { border-bottom:0; }
   <aside class="period-rail">
     <h2>2026 年</h2>
   <nav class="periods" aria-label="选择发布时段">
-    <a href="#december" data-period-link="december" aria-current="location">12 月全部</a>
-    <a href="#dec-14" data-period-link="dec-14">12/14–12/17</a>
+    <a href="#dec-14" data-period-link="dec-14" aria-current="location">12/14–12/17</a>
     <a href="#dec-01" data-period-link="dec-01">12/01–12/13</a>
+    <a href="#december" data-period-link="december">12 月全部</a>
     <a href="#nov-23" data-period-link="nov-23">11/23–11/29</a>
     <a href="#nov-16" data-period-link="nov-16">11/16–11/22</a>
     <a href="#nov-09" data-period-link="nov-09">11/09–11/15</a>
@@ -508,7 +508,8 @@ function buildTimeline() {
   const groups = new Map();
   for (const {element, versions, kind} of activeRows) {
     if (element.hidden) continue;
-    const label = versionFilter.value || versions.join(' · ');
+    // Show one entry per change, with all associated versions in its metadata.
+    const label = versionFilter.value || [...versions].sort((a,b) => dateOf(b).localeCompare(dateOf(a)))[0];
     if (!groups.has(label)) groups.set(label, []);
     groups.get(label).push({element, kind, versions});
   }
@@ -535,7 +536,7 @@ function buildTimeline() {
       const meta = document.createElement('span');
       meta.className = 'log-meta';
       meta.textContent = kind + ' · ' + element.cells[2].textContent +
-        (versionFilter.value && versions.length > 1 ? ' · ' + versions.join(' / ') : '');
+        (versions.length > 1 ? ' · ' + versions.join(' / ') : '');
       title.append(element.cells[1].textContent, meta);
       const text = document.createElement('p');
       text.append(...element.cells[4].cloneNode(true).childNodes);
@@ -589,7 +590,7 @@ function applyFilters() {
 function showPeriod() {
   const hash = location.hash.slice(1);
   const requestedPeriod = hash === 'meeting' ? 'nov-23' : hash;
-  const key = Object.hasOwn(periods, requestedPeriod) ? requestedPeriod : 'december';
+  const key = Object.hasOwn(periods, requestedPeriod) ? requestedPeriod : 'dec-14';
   const period = periods[key];
   for (const link of periodLinks) {
     if (link.dataset.periodLink === key) link.setAttribute('aria-current', 'location');
@@ -602,7 +603,8 @@ function showPeriod() {
     item.textContent = text;
     return item;
   }));
-  periodReleases.replaceChildren(...period.tags.map(tag => {
+  const orderedTags = [...period.tags].sort((a,b) => releaseDates[b].localeCompare(releaseDates[a]));
+  periodReleases.replaceChildren(...orderedTags.map(tag => {
     const item = document.createElement('li');
     const version = document.createElement('strong');
     version.textContent = tag;
@@ -624,13 +626,14 @@ function showPeriod() {
     if (!activeRows.includes(row)) row.element.hidden = true;
   }
   const available = new Set(activeRows.flatMap(row => row.versions));
-  const orderedVersions = [...new Set([...period.tags, ...available])].filter(version => available.has(version));
+  const orderedVersions = [...new Set([...orderedTags, ...available])].filter(version => available.has(version));
   versionFilter.replaceChildren(new Option('全部版本', ''), ...orderedVersions.map(version => new Option(version, version)));
   versionFilter.value = '';
   for (const button of periodReleases.querySelectorAll('button')) {
     button.disabled = !available.has(button.value);
   }
   applyFilters();
+  if (window.scrollY > 0) window.scrollTo(0,0);
 }
 
 versionFilter.addEventListener('change', applyFilters);

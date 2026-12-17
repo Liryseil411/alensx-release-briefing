@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Alens.X 店铺授权 Workflow · 12 月 17 日 UAT 候选流程。查看首次授权、分批审计、报告生成和授权后的每日同步。">
+  <meta name="description" content="Alens.X 店铺授权流程 · 12 月 17 日 UAT 候选流程。查看首次授权、分批审计、报告生成和授权后的每日同步。">
   <meta name="robots" content="noindex">
   <title>授权流程 · Alens.X</title>
     <link rel="stylesheet" href="./assets/authorization-workflow.css">
-  <script defer src="./assets/authorization-workflow.js?v=5"></script>
-<link rel="stylesheet" href="./plan-navigation.css?v=5">
-<script defer src="./assets/briefing.js?v=5"></script>
+  <script defer src="./assets/authorization-workflow.js?v=6"></script>
+<link rel="stylesheet" href="./plan-navigation.css?v=6">
+<script defer src="./assets/briefing.js?v=6"></script>
 </head>
 <body class="p-workflow">
 <header class="mast"><div class="mast-inner">
@@ -39,6 +39,7 @@
       <nav class="seg" aria-label="流程阶段">
         <a href="#stage-1" aria-current="location">首次授权</a>
         <a href="#stage-recurring">日常同步与套餐任务</a>
+        <a href="#flow-all">全部</a>
       </nav>
       <div class="zoom-tools" role="group" aria-label="流程图显示方式">
         <button id="zoom-out" aria-label="缩小">−</button>
@@ -56,7 +57,7 @@
     <li>点击步骤查看执行细节</li>
   </ul>
   <div id="flow-window" role="region" aria-label="店铺授权流程图" tabindex="0">
-  <div class="workflow-graph">
+  <div class="workflow-graph" id="flow-all">
     <svg class="workflow-edges" aria-hidden="true" focusable="false">
       <defs>
         <marker id="workflow-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
@@ -550,8 +551,11 @@
     </section>
   </div>
   </div>
+  <details class="flow-notes">
+  <summary>重试规则与历史版本</summary>
   <p class="workflow-note">通用 job 最多执行 3 次（含首次），两次重派分别等 10 秒和 20 秒，通用时限 24 小时。3.1、7.1、9.1 走长等待规则。</p>
   <p class="workflow-note">历史版本 · <a style="color:var(--accent)" href="https://github.com/hkaift-com/AlensX/issues/2351#issuecomment-7573248132">12 月 10 日 UAT <code>55cc0b3a</code></a> 随 <a style="color:var(--accent)" href="https://github.com/hkaift-com/AlensX/issues/2358#issuecomment-7577467410">v1.15.0</a> 发布，当时首次审计覆盖全部可审计条目。</p>
+  </details>
   <dialog class="workflow-dialog" aria-labelledby="workflow-detail-title">
     <div class="dialog-header">
       <h2 id="workflow-detail-title"></h2>
